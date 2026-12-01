@@ -96,7 +96,7 @@ a{color:inherit}
   <div class="wrap">
     <h2 id="h-ach">Key achievements</h2>
     <div class="ach">
-      <div><div class="num">5</div><b>Global partner integrations</b><span>Apple, Google, Amazon, Boku and JetBlue across in-app purchase, reseller and affiliate models</span></div>
+      <div><div class="num">10+</div><b>Global partners onboarded</b><span>Including Apple, Google, Amazon, Verizon, Instacart, Showmax, Boku and JetBlue</span></div>
       <div><div class="num">Austria</div><b>Customer migration to WOW Austria</b><span>Led analysis for moving active customers, their subscriptions and payments onto a new platform</span></div>
       <div><div class="num">AI</div><b>Personalisation with Data Science</b><span>Workstream lead for Next Best Action: roadblocks, upsell and model integration</span></div>
       <div><div class="num">0 → live</div><b>Peacock gift cards launched</b><span>From first requirements through a brand-new partner to go-live</span></div>
@@ -108,7 +108,7 @@ a{color:inherit}
 
 <section class="band map" aria-labelledby="h-map">
   <div class="wrap">
-    <h2 id="h-map">Project map: 22 projects across six themes</h2>
+    <h2 id="h-map">Project map: <span id="pc">23</span> projects across six themes</h2>
     <p>Pick a theme below to see the detail of each project.</p>
     <div class="cols" id="cols"></div>
   </div>
@@ -164,6 +164,7 @@ const themes=[
 const P=[
  {th:"partners",t:"Apple, Google and Amazon integrations",w:"Sky",d:"Lead analyst for in-app purchase integrations: reviewed partner APIs in Postman, agreed contracts and data mappings, and defined billing and entitlement flows.",r:"Integrations delivered, with product managers supported in technical talks with partners.",g:["APIs","Billing","Entitlements"]},
  {th:"partners",t:"Boku and JetBlue partnerships",w:"Sky",d:"Analysis for reseller and affiliate models, covering API contracts, data mappings and how customers are billed and entitled.",r:"Integrations covering reseller and affiliate models.",g:["Reseller","Affiliate"]},
+ {th:"partners",t:"Verizon, Instacart and Showmax",w:"Sky",d:"Analysis to onboard further partners, including Verizon, Instacart and Showmax, covering partner APIs, data mappings, billing and entitlements.",r:"Partners onboarded, taking the total to more than 10.",g:["Partners","Onboarding"]},
  {th:"partners",t:"Peacock gift cards",w:"Sky",d:"Took the capability from first requirements through onboarding SVS as a new partner, covering purchase, redemption, account journeys and customer communications.",r:"Gift cards launched end to end.",g:["New capability","Go-live"]},
  {th:"partners",t:"Gifting options assessment",w:"Sky",d:"Assessed gifting options with ePay, Fandango and SkyShowtime to inform what to build next.",r:"Options assessed side by side for the business.",g:["Discovery"]},
  {th:"partners",t:"Partner integration guide",w:"Sky",d:"Wrote a standard process, estimation approach and reference guide for bringing on payment partners.",r:"Used by Product, Project Management, Engineering and Data Governance.",g:["Process","Standards"]},
@@ -187,6 +188,7 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const name=k=>themes.find(t=>t.k===k).n;
+document.getElementById('pc').textContent=P.length;
 document.getElementById('cols').innerHTML=themes.map(t=>{const ps=P.filter(p=>p.th===t.k);return `<div class="col"><span class="cnt">${ps.length}</span><h3>${esc(t.n)}</h3><ul>${ps.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul></div>`}).join('');
 const fl=document.getElementById('filters'),grid=document.getElementById('grid'),count=document.getElementById('count');
 let cur="all";
