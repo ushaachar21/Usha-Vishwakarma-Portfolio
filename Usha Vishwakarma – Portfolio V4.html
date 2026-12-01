@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usha Vishwakarma – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a master portfolio any recruiter can scan in a minute, whatever the role
+   IDEA a set of role files: one tab per role I've played, each with outcomes, activities and owned/led projects
+   PICTURE the role switcher and the active role's outcomes panel, big and first
+   COLOUR cobalt #1240e0 strip, white ground, black ink, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk for titles and figures, Inter for text
+   LAYOUT laptop: strip, role tabs, outcomes + activities, 3-column project cards, career; phone: one column, tabs scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf7);--soft:light-dark(#4a5170,#a3abcb);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d4dcf6,#26305a);--cob:#1240e0;--cobink:light-dark(#1240e0,#8ea6ff);--own:light-dark(#0b0d14,#e8ebf7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.2vw,52px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:8px;text-wrap:balance}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.strip .role{font-size:19px;margin:12px 0 0;color:#dfe6ff;max-width:52ch}
+.contact{display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-weight:500}
+.contact a,.contact span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:var(--cob);font-weight:600;text-decoration:none}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:-1px}
+.figs div{background:var(--bg);padding:16px 20px}
+.figs .num{font-size:clamp(26px,3vw,34px);font-weight:700;color:var(--cobink)}
+.figs b{display:block;margin-top:2px;font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:22px;scrollbar-width:thin}
+.tab{flex:none;min-height:52px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Space Grotesk",Inter,sans-serif;cursor:pointer;text-align:left}
+.tab small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.tab[aria-selected=true] small{color:#dfe6ff}
+.panel{margin-top:14px}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:var(--zone);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.head p{font-size:17px}
+.out{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.out li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;line-height:1.35}
+.out li span{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.lbl{font:600 15px Inter,sans-serif;color:var(--soft);margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.act{font-size:14px;padding:4px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.card h4{font:600 14px Inter,sans-serif;color:var(--cobink);margin:4px 0 0}
+.card .ctx{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.pcount{font-size:14px;color:var(--soft);margin:10px 0 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft);font-weight:500}
+.badge{font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-Owned{background:var(--cob);color:#fff}
+.b-Led{border:1.5px solid var(--cob);color:var(--cobink)}
+.b-Contributed{border:1px solid var(--line);color:var(--soft)}
+.card p{margin:0;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:3px 0}
+.card .res{background:var(--zone);border-radius:8px;padding:10px 12px;font-size:15px;font-weight:600}
+.map{background:var(--zone)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.step{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.step b,.skills b{display:block}
+.yr{font-family:"Space Grotesk",sans-serif;font-weight:700;white-space:nowrap;color:var(--cobink)}
+.skills{display:grid;gap:10px}
+.skills div{border-top:1px solid var(--line);padding-top:10px}
+.foot{background:var(--cob);color:#fff}
+.foot p{color:#dfe6ff}
+.small{font-size:13px;color:#c9d4ff;margin-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.strip .wrap,.head,.two{grid-template-columns:minmax(0,1fr)}.contact{align-items:flex-start}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.acc{display:grid;gap:12px;margin-top:14px}
+.grp{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.grp>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;min-height:56px}
+.grp>summary::-webkit-details-marker,.sub>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible,.sub>summary:focus-visible{outline:3px solid #ffb800;outline-offset:2px;border-radius:12px}
+.grp>summary h3{font-size:20px}
+.grp>summary .one{grid-column:1/-1;color:var(--soft);font-size:15px}
+.grp>summary .right{display:flex;align-items:center;gap:10px}
+.chev{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;transition:transform .2s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.body{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.body h4{font:600 14px Inter,sans-serif;color:var(--cobink);margin:12px 0 4px}
+.body ul{margin:0;padding-left:18px}.body li{margin:3px 0}
+.res2{background:var(--zone);border-radius:8px;padding:10px 12px;font-weight:600;margin-top:6px}
+.subs{display:grid;gap:8px;margin-top:6px}
+.sub{border:1px solid var(--line);border-radius:10px;background:var(--zone)}
+.sub>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+.sub>div{padding:0 14px 12px;font-size:15px}
+.sub ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+.org{font-size:13px;color:var(--soft);font-weight:500}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tbtn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:800px){.body{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.grp>summary{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="wrap">
+    <div>
+      <h1>Usha Vishwakarma</h1>
+      <p class="role">Business Analyst, Product Owner and Delivery Lead. More than 20 years turning complex products, partners and data into work teams can deliver.</p>
+    </div>
+    <div class="contact">
+      <a class="btn" href="mailto:ushaachar21@gmail.com">Email me</a>
+      <span>ushaachar21@gmail.com</span>
+      <a href="https://www.linkedin.com/in/ushaachar">linkedin.com/in/ushaachar</a>
+      <span>Surrey, UK</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="h-roles">
+  <div class="wrap">
+    <div class="figs">
+      <div><div class="num">20+</div><b>Years in delivery</b></div>
+      <div><div class="num">5</div><b>Roles played</b></div>
+      <div><div class="num">10+</div><b>Global partners integrated</b></div>
+      <div><div class="num">10</div><b>People led</b></div>
+    </div>
+    <h2 id="h-roles" style="margin-top:34px">The roles I've played</h2>
+    <p style="color:var(--soft)">Pick a role to see what I did in it, the outcomes, and the projects I owned or led.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Roles"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band map" aria-labelledby="h-how">
+  <div class="wrap two">
+    <div>
+      <h2 id="h-how">How I work</h2>
+      <div class="skills">
+        <div><b>Discovery to delivery</b>Workshops, impact assessment, user stories with clear acceptance criteria, UAT and launch readiness.</div>
+        <div><b>Stakeholders and partners</b>Product, Commercial, Architecture, Engineering, Data Science, Cyber, Legal, Data Governance and external partners.</div>
+        <div><b>Technical depth</b>REST APIs, Postman, SQL, Kafka and event-driven systems, data mapping. I started as a developer.</div>
+        <div><b>Agile delivery</b>Scrum and SAFe, PI planning, backlog refinement and dependency management in Jira, Confluence and Azure DevOps.</div>
+        <div><b>Qualifications</b>BE Computer Science · PRINCE2 Foundation · Google Cloud Introduction to Generative AI.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Career</h2>
+      <div id="path"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for my next role in business analysis, product ownership or delivery leadership.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="mailto:ushaachar21@gmail.com">ushaachar21@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/ushaachar">LinkedIn</a></div>
+    <p class="small">Work at Sky and previous employers is described in general terms; no confidential details are shared.</p>
+  </div>
+</footer>
+
+<script>
+window.ROLES=[
+ {k:"product-owner",n:"Product Owner",s:"Products, roadmaps, backlogs",
+  sum:"I've owned products from first idea to live service: writing the business case, setting the roadmap, prioritising the backlog and deciding what ships. At Sky I do much of the Technical Product Owner work day to day: triage, impact assessment, MVP scoping and deciding when a spike is needed.",
+  out:[["Replaced a costly third-party system","An in-house e-learning platform, still in use and recognised by the director"],["NHS agency portal, idea to live service","My idea, taken through build and go-live"],["Accelerated NHS course launch","Delivered to a tight deadline, bringing in additional revenue"]],
+  acts:["Business cases","Product roadmaps","Backlog prioritisation","MVP scoping","Spikes","Release decisions","Live service"],
+  p:[
+   {o:"Owned",t:"E-learning platform",w:"Health and Safety Group",one:"Owned the learning platform for NHS, healthcare and public-sector customers, from business case to live service.",
+    c:"The business relied on a costly third-party learning system to deliver its training. I made the case to build our own and then owned the product end to end.",
+    a:["Wrote the business case and got the director's approval","Set the roadmap and ran monthly roadmap reviews with marketing and finance","Prioritised the backlog and ran two-week sprints","Owned the live service and customer issues"],
+    r:"Replaced the costly third-party system; still in use and recognised by the director.",
+    subs:[["Business case","Made the case to replace the third-party system with an in-house platform."],["Roadmap and backlog","Monthly roadmap reviews; backlog refined and delivered in two-week sprints."],["Integrations","APIs connecting business systems with Moodle, so bookings, learners and courses stayed in step."],["Live service","Production support for NHS, healthcare and public-sector learners."]]},
+   {o:"Owned",t:"NHS agency portal",w:"Health and Safety Group",one:"My idea for a client portal for NHS agencies, delivered from first conversation to go-live.",
+    c:"I saw the chance to give NHS agencies their own client portal, and took the idea from first conversation to a live service.",
+    a:["Came up with the idea and made the case for it","Worked with stakeholders on requirements and design","Led the development team through build","Took it to go-live and supported it as a live service"],
+    r:"A live client portal for NHS agencies.",subs:[]},
+   {o:"Led",t:"Accelerated NHS course launch",w:"Health and Safety Group",one:"Delivered a new NHS course to a tight deadline.",
+    c:"A new NHS course had to reach the market quickly.",
+    a:["Planned and prioritised the work","Coordinated development, marketing and finance","Tracked results through sales and revenue dashboards"],
+    r:"Additional revenue for the business.",subs:[]},
+   {o:"Led",t:"Triage and spikes",w:"Sky",one:"Point of contact for my squad's incoming requests, bugs and enhancements.",
+    c:"Requests reach the squad from many teams. They need sorting, sizing and a decision before anyone builds.",
+    a:["Run triage and impact assessment sessions","Estimate and agree priority with stakeholders","Propose a time-boxed spike when the risk is high"],
+    r:"Effort committed only once scope and value are clear.",
+    subs:[["Recommendation API spike","Product wanted to commit to dates while Engineering wasn't confident in the recommendation APIs. I brought them together and proposed a spike first, so the decision rested on evidence."]]},
+   {o:"Led",t:"Iceberg CMS assessments",w:"Sky",one:"Facilitated build-or-integrate and MVP decisions for four ideas on Iceberg, Sky's content management system (CMS).",
+    c:"Iceberg is the CMS behind Sky's website content. Several ideas for it were competing for the same platform team, so each needed an impact assessment before anyone built anything.",
+    a:["Facilitated impact assessments","Compared build and integrate options","Agreed MVP scope and where a spike was needed"],
+    r:"MVP scope agreed before build.",
+    subs:[["Editorial blog","Build or integrate options and MVP scoping."],["Automated release notes","Impact assessment and approach."],["Offers automation","Impact assessment and dependencies."],["Personalised homepage","Spike first, before committing to build."]]},
+   {o:"Contributed",t:"Internal commercial tools",w:"Sky",one:"Helped build two in-house tools that give commercial teams control without engineering changes.",
+    c:"Commercial teams depended on engineering for every offer and catalogue change.",
+    a:["Requirements and user stories","Data definitions for products, pricing and entitlements","Worked with engineers through delivery"],
+    r:"Commercial teams can launch offers and manage the catalogue themselves.",
+    subs:[["Offer management tool","Lets commercial teams create, schedule and launch offers themselves."],["Catalogue tool","One source of product, pricing and entitlement data across markets, replacing scattered manual updates."]]}
+  ]},
+ {k:"business-analyst",n:"Lead Business Analyst",s:"Requirements, partners, journeys",
+  sum:"I lead analysis inside agile delivery teams on Sky's streaming and subscription platforms, including NOW and Peacock. I'm the bridge between business stakeholders, partners and engineers, taking unclear problems through discovery workshops to user stories, acceptance criteria, UAT and release.",
+  out:[["10+ global partners integrated","Including Apple, Google, Amazon, Roku, Verizon, Instacart, Showmax, Boku and JetBlue"],["Led the WOW Austria to NOW migration","Owner and lead analyst: catalogue, accounts, subscriptions, entitlements and payments"],["Paid sharing and passkeys","Roadblocks, OTP and passwordless sign-in"]],
+  acts:["Discovery workshops","Requirements","User stories and acceptance criteria","API analysis in Postman","Data mapping","Impact assessment","UAT"],
+  p:[
+   {o:"Led",t:"Partner integrations",w:"Sky",one:"Led the technical analysis for 10+ partners across in-app purchase, reseller and affiliate models.",
+    c:"Customers can buy NOW and Peacock through app stores, devices and partners. Each partner has its own APIs and billing model, which must connect to Sky's subscription platform.",
+    a:["Reviewed partner APIs in Postman","Agreed API contracts and data mappings","Defined billing and entitlement flows, including edge cases","Wrote user stories and acceptance criteria for engineers","Supported product managers in technical conversations with partners"],
+    r:"Partners live on the platform, with a repeatable way to add the next one.",
+    subs:[["Apple","In-app purchase through the App Store: partner APIs, data mapping, billing and entitlements."],["Google","In-app purchase through Google Play: partner APIs, data mapping, billing and entitlements."],["Amazon","In-app purchase through Amazon: partner APIs, data mapping, billing and entitlements."],["Roku","Subscriptions on Roku devices: partner APIs, data mapping, billing and entitlements."],["Boku","Reseller model: API contract, data mapping, and how resold customers are billed and entitled."],["JetBlue","Affiliate model: how customers who come through the airline partnership are signed up and entitled."],["Verizon","Partner onboarding: APIs, data mapping, billing and entitlements."],["Instacart","Partner onboarding: APIs, data mapping, billing and entitlements."],["Showmax","Partner onboarding: APIs, data mapping, billing and entitlements."]]},
+   {o:"Led",t:"Paid sharing",w:"Sky",one:"Led analysis from discovery workshops to release, across the roadblocks and verification steps customers see.",
+    c:"Paid sharing changes how accounts are shared outside a household, so every rule, message and edge case affects real customers.",
+    a:["Defined sharing rules, entitlements and billing","Challenged incomplete requirements","Coordinated architecture discussion on API responses, offers and treatments","Supported testing enhancements and experiments"],
+    r:"Released with the edge cases covered across the customer journey.",
+    subs:[["Dismissible roadblock","A roadblock message customers can dismiss and continue past."],["One-time passcode (OTP)","Verification by one-time passcode, including the experiments run on it."],["Update Household","The journey for customers to update which household their account belongs to."],["Testing enhancements","Improvements to how paid sharing journeys are tested before release."]]},
+   {o:"Led",t:"Passkey authentication",w:"Sky",one:"Shaped the requirements for passwordless sign-in.",
+    c:"Customers needed a more secure, simpler way to sign in than a password.",
+    a:["Defined security requirements, user journeys and edge cases","Worked with engineers on the integration approach","Supported the rollout plan"],
+    r:"Customers can sign in securely without a password.",subs:[]},
+   {o:"Owned",t:"WOW Austria to NOW migration",w:"Sky",one:"Owned and led the migration of active WOW customers in Austria onto NOW, as lead analyst.",
+    c:"Active customers had to move to a new platform without losing their products, subscriptions or payments.",
+    a:["Led requirements and impact analysis across every customer data area","Owned the data mapping for catalogue and entitlements","Sequenced the work across several teams","Managed the impact on customers through to launch"],
+    r:"Led the migration from planning through to launch.",
+    subs:[["Products, offers and catalogue","Mapped what each customer had to its equivalent on NOW."],["Accounts and subscriptions","Migration of customer account data and active subscriptions."],["Entitlements and payments","Making sure customers kept access and were billed correctly."],["Freeze and decommissioning","Change freeze around the move, then switching off the old platform."]]},
+   {o:"Led",t:"Gifting",w:"Sky",one:"Launched Peacock gift cards end to end and assessed what to build next.",
+    c:"Sky wanted to let customers give Peacock as a gift.",
+    a:["Requirements from first workshops","Onboarded a new supplier","Business acceptance testing through to go-live"],
+    r:"Gift cards launched end to end.",
+    subs:[["Peacock gift cards with SVS","Purchase, redemption, account journeys and customer communications, with SVS as a new supplier."],["Gifting options","Compared ePay, Fandango and SkyShowtime options side by side for the business."]]},
+   {o:"Led",t:"Customer communications",w:"Sky",one:"Analysis for messaging, notifications and regulated customer emails.",
+    c:"Messages to customers need the right audience, timing and rules, and some are regulated.",
+    a:["Use cases and suppression rules","Data pipelines and client implementation","Impact assessments","Raised operational questions early"],
+    r:"Recognised by MarTech stakeholders for preparation and early risk spotting.",
+    subs:[["Braze messaging","In-app and commercial messaging through the Braze SDK."],["Teen profile notifications","Suppressing notifications for teen profiles."],["Price-change emails","Recovered an older requirement and took it through solution design to the roadmap."],["Location-aware messages","A transactional message using city and country signals, taken into solution design."]]},
+   {o:"Led",t:"Notification platform modernisation",w:"The Access Group",one:"Ran discovery for moving a notification platform from a monolith to modular services.",
+    c:"The platform needed to move to modular services without disrupting existing customers.",
+    a:["Ran discovery workshops","Wrote user stories, acceptance criteria, wireframes and technical specifications","Ran backlog refinement, sprint planning and PI planning in Jira and Azure DevOps"],
+    r:"A development-ready backlog.",subs:[]}
+  ]},
+ {k:"workstream-lead",n:"Workstream and Delivery Lead",s:"Cross-team coordination",
+  sum:"On cross-team work I coordinate the people, dependencies and decisions across Data Science, Architecture, SRE, Cyber, Legal and partner teams, and I set up ways of working that other teams adopt.",
+  out:[["Partner integration process became the team standard","Used by Product, Project Management, Engineering and Data Governance"],["Personalisation workstream led","Next Best Action with Data Science and Architecture"],["AI web change approved","Through SRE, Cyber and Legal review"]],
+  acts:["Dependency management","PI planning","Stakeholder alignment","Risk spotting","Process design","Governance reviews"],
+  p:[
+   {o:"Led",t:"Next Best Action personalisation",w:"Sky",one:"Workstream lead for personalisation with Data Science and Architecture.",
+    c:"Sky wanted to show each customer the most relevant next step, using Data Science models.",
+    a:["Coordinated discovery and impact assessment","Ran solution workshops with Data Science and Architecture","Took initiatives through high-level and low-level solution"],
+    r:"Initiatives moved into solution design and delivery.",
+    subs:[["Dynamic content","Personalised content driven by model output."],["Roadblocks for free and lapsing users","Templates, variants, metadata and content ownership in client apps."],["Upsell in checkout","Taken into low-level solution design."],["Model integration","How Data Science models plug into customer journeys."]]},
+   {o:"Owned",t:"Partner integration process",w:"Sky",one:"Created the repeatable process the team now uses for every new partner.",
+    c:"Every partner integration was being treated as brand new.",
+    a:["Wrote a standard process","Created an estimation approach","Wrote a reference guide"],
+    r:"Adopted by Product, Project Management, Engineering and Data Governance.",subs:[]},
+   {o:"Led",t:"AI crawler web change",w:"Sky",one:"Coordinated a change to how AI crawlers and agents can reach the website.",
+    c:"The change touched security, legal and site reliability.",
+    a:["Brought together SRE, Cyber and Legal","Managed the review and sign-off"],
+    r:"Approved through security and legal review.",subs:[]},
+   {o:"Contributed",t:"Upgrades and add-ons",w:"Sky",one:"Followed upgrade features through analytics, UAT and launch readiness.",
+    c:"New ways for customers to upgrade and add to their subscription.",
+    a:["Solution design","Analytics requirements","UAT and launch readiness"],
+    r:"Features taken to launch readiness.",
+    subs:[["Upgrade capabilities","Customers moving to a higher tier."],["Incremental add-ons","Extras customers can add to a subscription."]]},
+   {o:"Led",t:"Cross-programme impact",w:"Sky",one:"Assessed the impact of a major change programme on commerce platform availability.",
+    c:"Two workstreams depended on the same platform.",
+    a:["Mapped the dependencies","Clarified readiness and ownership"],
+    r:"Ownership agreed before effort was committed.",subs:[]},
+   {o:"Contributed",t:"Retention retry cycle",w:"Sky",one:"Personalising the payment retry cycle to keep customers.",
+    c:"Customers whose payments fail can be kept with the right retries and messages.",
+    a:["Requirements","Data and model dependencies","Transactional communications"],
+    r:"Journey defined with its data dependencies.",subs:[]}
+  ]},
+ {k:"technology-lead",n:"Technology and Team Lead",s:"Architecture, teams, live service",
+  sum:"At Health and Safety Group I reported to the director and ran technology: architecture, hosting, integrations, suppliers and budget, while leading a development team and an offshore DevOps team.",
+  out:[["10 people led","A six-person development team and a four-person offshore DevOps team"],["Live service for NHS and public-sector customers","Production issues triaged and fixed fast"],["Dashboards leaders used to invest","Course sales, profit, occupancy, revenue and ROI"]],
+  acts:["Architecture","Team leadership","Production support","APIs and integrations","Supplier management","IT budget","Dashboards"],
+  p:[
+   {o:"Led",t:"Development and DevOps teams",w:"Health and Safety Group",one:"Led and coached a six-person development team and a four-person offshore DevOps team.",
+    c:"One in-house team and one offshore team had to deliver and run the platform together.",
+    a:["Set priorities and standards","Ran two-week sprints","Coached the team through delivery"],
+    r:"A team that built and ran the live platform.",subs:[]},
+   {o:"Owned",t:"Platform architecture",w:"Health and Safety Group",one:"Designed and built the learning platform's architecture, integrations and hosting.",
+    c:"The new platform had to connect to the business systems already in use.",
+    a:["Chose the architecture and hosting","Built integrations with business systems","Owned technical direction"],
+    r:"An in-house platform in place of a costly third-party system.",
+    subs:[["Laravel and Moodle","The platform's core build."],["APIs","Connecting business systems with Moodle."],["Progressive web app","Microservices delivered as a progressive web app."]]},
+   {o:"Owned",t:"Live service",w:"Health and Safety Group",one:"Responsible for production support and issues.",
+    c:"NHS and public-sector customers relied on the platform for staff training.",
+    a:["Checked impact and got the team on fixes","Kept the director and customer teams informed","Found root causes and prevented repeats"],
+    r:"Learners and customers kept working.",subs:[]},
+   {o:"Owned",t:"Dashboards and finance model",w:"Health and Safety Group",one:"Built the reporting leaders used to decide where to invest.",
+    c:"Leaders needed one view of how training was selling.",
+    a:["Defined the measures","Built the dashboards and model"],
+    r:"Used by leaders to decide where to invest.",
+    subs:[["Training dashboard","Course sales, profit, occupancy and e-learning sales."],["Finance dashboards","Sales, revenue and ROI."],["Finance consolidation model","Built for the finance team."]]},
+   {o:"Owned",t:"Suppliers and IT budget",w:"Health and Safety Group",one:"Managed technology suppliers and the IT budget.",
+    c:"Technology spend and suppliers sat with me.",
+    a:["Supplier management","Budget tracking"],
+    r:"Technology run within budget.",subs:[]}
+  ]},
+ {k:"ai",n:"AI and Innovation",s:"AI in products and daily work",
+  sum:"I use AI in my daily work and help bring it into products, from personalisation models to how AI agents reach the website.",
+  out:[["Reusable AI agents","Built to cut manual process work for the team"],["AI in products","Personalisation models and recommendation APIs"],["Google Cloud certified","Introduction to Generative AI"]],
+  acts:["AI agents","Prompt design","Model integration","Spikes","Governance"],
+  p:[
+   {o:"Owned",t:"AI agents for analysis",w:"Sky",one:"Built reusable AI agents and prompts that cut manual process work.",
+    c:"A lot of analysis time went on repeatable research and documentation.",
+    a:["Built agents and prompts","Shared them with the team"],
+    r:"Less manual process work for the team.",
+    subs:[["Augment, Cursor and GitHub Copilot","Reusable agents and prompts that speed up research, requirements and documentation."]]},
+   {o:"Led",t:"Next Best Action personalisation",w:"Sky",one:"Workstream lead integrating Data Science models into customer journeys.",
+    c:"See the Workstream and Delivery Lead tab for the full detail.",
+    a:["Model integration","Roadblocks and upsell"],
+    r:"Initiatives moved into solution design.",subs:[]},
+   {o:"Led",t:"Recommendation API spike",w:"Sky",one:"Ran a spike on recommendation APIs before committing roadmap work.",
+    c:"Engineering wasn't yet confident in the recommendation APIs.",
+    a:["Proposed and scoped the spike","Brought Product and Engineering together"],
+    r:"The decision rested on evidence.",subs:[]},
+   {o:"Led",t:"AI crawler web change",w:"Sky",one:"Coordinated access for AI crawlers and agents.",
+    c:"See the Workstream and Delivery Lead tab for the full detail.",
+    a:["SRE, Cyber and Legal review"],
+    r:"Approved through review.",subs:[]}
+  ]}
+];
+
+{
+const ROLES=window.ROLES;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=ROLES.map(r=>`<button class="tab" type="button" role="tab" id="t-${r.k}" data-k="${r.k}" aria-controls="panel" aria-selected="false" tabindex="-1">${esc(r.n)}<small>${esc(r.s)}</small></button>`).join('');
+const sub=s=>`<details class="sub"><summary>${esc(s[0])}<span class="chev" aria-hidden="true">▾</span></summary><div>${esc(s[1])}</div></details>`;
+const grp=(p,i)=>`<details class="grp" id="g-${i}"${i===0?' open':''}><summary><div><span class="org">${esc(p.w)}</span><h3>${esc(p.t)}</h3></div><span class="right"><span class="badge b-${p.o}">${p.o}</span><span class="chev" aria-hidden="true">▾</span></span><span class="one">${esc(p.one)}</span></summary>
+<div class="body"><div><h4>Context</h4><p>${esc(p.c)}</p><h4>What I did</h4><ul>${p.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><h4>Outcome</h4><div class="res2">${esc(p.r)}</div></div>
+<div>${p.subs.length?`<h4>Key projects (${p.subs.length})</h4><div class="subs">${p.subs.map(sub).join('')}</div>`:''}</div></div></details>`;
+const show=k=>{
+ const r=ROLES.find(x=>x.k===k)||ROLES[0];
+ tabs.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.k===r.k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+ panel.setAttribute('aria-labelledby','t-'+r.k);
+ const n=r.p.reduce((t,p)=>t+Math.max(1,p.subs.length),0);
+ panel.innerHTML=`<div class="panel"><div class="head"><div><h3 style="font-size:24px;margin-bottom:10px">${esc(r.n)}</h3><p>${esc(r.sum)}</p><p class="lbl" style="margin-top:14px">What I did</p><div class="acts">${r.acts.map(a=>`<span class="act">${esc(a)}</span>`).join('')}</div></div><div><p class="lbl">Key outcomes</p><ul class="out">${r.out.map(o=>`<li>${esc(o[0])}<span>${esc(o[1])}</span></li>`).join('')}</ul></div></div>
+ <div class="legend"><span><span class="badge b-Owned">Owned</span> accountable end to end</span><span><span class="badge b-Led">Led</span> led the work or workstream</span><span><span class="badge b-Contributed">Contributed</span> key team member</span></div>
+ <div class="tools"><button class="tbtn" type="button" id="openall">Open all</button><button class="tbtn" type="button" id="closeall">Close all</button></div>
+ <p class="pcount">${r.p.length} project areas, ${n} projects. Open an area to see the work inside it.</p>
+ <div class="acc">${r.p.map(grp).join('')}</div></div>`;
+ const all=v=>panel.querySelectorAll('details').forEach(d=>d.open=v);
+ document.getElementById('openall').addEventListener('click',()=>all(true));
+ document.getElementById('closeall').addEventListener('click',()=>all(false));
+};
+const fromHash=()=>{const h=location.hash.slice(1);show(ROLES.some(r=>r.k===h)?h:ROLES[0].k)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;history.replaceState(null,'','#'+b.dataset.k);show(b.dataset.k)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const all=[...tabs.querySelectorAll('.tab')];const i=all.indexOf(document.activeElement);if(i<0)return;const n=all[(i+(e.key==='ArrowRight'?1:all.length-1))%all.length];n.focus();n.click()});
+addEventListener('hashchange',fromHash);
+fromHash();
+const path=[
+ ["2023 – now","Senior Technical Analyst, Sky UK","NOW and Peacock streaming and subscription platforms: partners, authentication, migration and personalisation."],
+ ["2022 – 2023","Technical Business Analyst, The Access Group","Notification platform modernisation."],
+ ["2017 – 2022","Technology Lead, Development & Operations, Health and Safety Group","E-learning platform and NHS agency portal; led development and DevOps teams."],
+ ["Before 2017","Team lead and developer","Hoist Group, LEO Learning, Premier IT (NHS), The Open University, Sikkim Manipal University."]
+];
+document.getElementById('path').innerHTML=path.map(p=>`<div class="step"><span class="yr">${esc(p[0])}</span><div><b>${esc(p[1])}</b>${esc(p[2])}</div></div>`).join('');
+}
+
+</script>
+</body>
+</html>
