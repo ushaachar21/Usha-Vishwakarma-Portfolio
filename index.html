@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usha Vishwakarma Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a project portfolio a recruiter scans in a minute, then filters
+   IDEA an engineering datasheet: a cobalt title strip, then a dense, exact grid of project panels by theme
+   PICTURE the project map: six themed columns of project chips across 20 years, then the filterable project grid
+   COLOUR cobalt #1240e0 strip, white ground, black ink, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk for titles and figures, Inter for text
+   LAYOUT laptop: strip with name and contact, six achievement panels, theme filters, 3-column project grid; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf7);--soft:light-dark(#4a5170,#a3abcb);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d4dcf6,#26305a);--cob:#1240e0;--cobink:light-dark(#1240e0,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.2vw,52px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:8px;text-wrap:balance}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.strip .role{font-size:19px;margin:12px 0 0;color:#dfe6ff;max-width:46ch}
+.contact{display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-weight:500}
+.contact a,.contact span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:var(--cob);font-weight:600;text-decoration:none}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
+.ach div{background:var(--bg);padding:18px 20px}
+.ach .num{font-size:clamp(28px,3.4vw,38px);font-weight:700;color:var(--cobink)}
+.ach b{display:block;margin-top:4px}
+.ach span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.map{background:var(--zone)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.col h3{font-size:16px;line-height:1.2}
+.col .cnt{font-family:"Space Grotesk",sans-serif;font-size:32px;font-weight:700;color:var(--cobink);line-height:1}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.col li{padding-left:12px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--cobink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.count{color:var(--soft);font-size:14px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);font-weight:500}
+.card .theme{color:var(--cobink)}
+.card p{margin:0;font-size:15px}
+.card .res{margin-top:auto;background:var(--zone);border-radius:8px;padding:10px 12px;font-size:15px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.path{display:grid}
+.step{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.step b{display:block}
+.yr{font-family:"Space Grotesk",sans-serif;font-weight:700;white-space:nowrap;color:var(--cobink)}
+.skills{display:grid;gap:10px}
+.skills div{border-top:1px solid var(--line);padding-top:10px}
+.skills b{display:block}
+.foot{background:var(--cob);color:#fff}
+.foot p{color:#dfe6ff}
+.small{font-size:13px;color:var(--soft)}
+.foot .small{color:#c9d4ff}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.contact{align-items:flex-start}.ach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.ach{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="wrap">
+    <div>
+      <h1>Usha Vishwakarma</h1>
+      <p class="role">Senior Technical Business Analyst and Product Owner. Nearly 20 years turning complex products, partners and data into work teams can deliver.</p>
+    </div>
+    <div class="contact">
+      <a class="btn" href="mailto:ushaachar21@gmail.com">Email me</a>
+      <span>ushaachar21@gmail.com</span>
+      <a href="https://www.linkedin.com/in/ushaachar">linkedin.com/in/ushaachar</a>
+      <span>Staines-upon-Thames area, UK</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="h-ach">
+  <div class="wrap">
+    <h2 id="h-ach">Key achievements</h2>
+    <div class="ach">
+      <div><div class="num">5</div><b>Global partner integrations</b><span>Apple, Google, Amazon, Boku and JetBlue across in-app purchase, reseller and affiliate models</span></div>
+      <div><div class="num">Austria</div><b>Customer migration to WOW Austria</b><span>Led analysis for moving active customers, their subscriptions and payments onto a new platform</span></div>
+      <div><div class="num">AI</div><b>Personalisation with Data Science</b><span>Workstream lead for Next Best Action: roadblocks, upsell and model integration</span></div>
+      <div><div class="num">0 → live</div><b>Peacock gift cards launched</b><span>From first requirements through a brand-new partner to go-live</span></div>
+      <div><div class="num">NHS</div><b>Built and ran an e-learning platform</b><span>Replaced a costly third-party system; used by NHS, healthcare and public-sector customers</span></div>
+      <div><div class="num">10</div><b>People led</b><span>A six-person development team and a four-person offshore DevOps team</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band map" aria-labelledby="h-map">
+  <div class="wrap">
+    <h2 id="h-map">Project map: 22 projects across six themes</h2>
+    <p>Pick a theme below to see the detail of each project.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="band" id="projects" aria-labelledby="h-proj">
+  <div class="wrap">
+    <h2 id="h-proj">Projects</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by theme"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band map" aria-labelledby="h-how">
+  <div class="wrap two">
+    <div>
+      <h2 id="h-how">How I work</h2>
+      <div class="skills">
+        <div><b>Discovery and analysis</b>Workshops, triage, impact assessment and estimation, user stories with clear acceptance criteria.</div>
+        <div><b>Stakeholders and partners</b>Product, Commercial, Architecture, Engineering, Data Science, MarTech, Legal, Cyber, Data Governance and external partners.</div>
+        <div><b>Technical depth</b>REST APIs, Postman, SQL, Kafka and event-driven systems, data mappings. I started as a developer.</div>
+        <div><b>Agile delivery</b>SAFe, PI planning, Scrum, dependency management, UAT and launch readiness.</div>
+        <div><b>AI in daily work</b>Reusable AI agents and prompts in Cursor, GitHub Copilot and Augment. Google Cloud Introduction to Generative AI.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Career</h2>
+      <div class="path" id="path"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for my next role in business analysis, product ownership or customer adoption, ideally on AI-enabled products, close to Staines or hybrid.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="mailto:ushaachar21@gmail.com">ushaachar21@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/ushaachar">LinkedIn</a></div>
+    <p class="small" style="margin-top:16px">Work at Sky is described in general terms; no confidential details are shared.</p>
+  </div>
+</footer>
+
+<script>
+{
+const themes=[
+ {k:"partners",n:"Partners and payments"},
+ {k:"personal",n:"Personalisation and retention"},
+ {k:"comms",n:"Customer communications"},
+ {k:"platform",n:"Platforms and migration"},
+ {k:"ai",n:"AI, content and governance"},
+ {k:"lead",n:"Products I built and led"}
+];
+const P=[
+ {th:"partners",t:"Apple, Google and Amazon integrations",w:"Sky",d:"Lead analyst for in-app purchase integrations: reviewed partner APIs in Postman, agreed contracts and data mappings, and defined billing and entitlement flows.",r:"Integrations delivered, with product managers supported in technical talks with partners.",g:["APIs","Billing","Entitlements"]},
+ {th:"partners",t:"Boku and JetBlue partnerships",w:"Sky",d:"Analysis for reseller and affiliate models, covering API contracts, data mappings and how customers are billed and entitled.",r:"Integrations covering reseller and affiliate models.",g:["Reseller","Affiliate"]},
+ {th:"partners",t:"Peacock gift cards",w:"Sky",d:"Took the capability from first requirements through onboarding SVS as a new partner, covering purchase, redemption, account journeys and customer communications.",r:"Gift cards launched end to end.",g:["New capability","Go-live"]},
+ {th:"partners",t:"Gifting options assessment",w:"Sky",d:"Assessed gifting options with ePay, Fandango and SkyShowtime to inform what to build next.",r:"Options assessed side by side for the business.",g:["Discovery"]},
+ {th:"partners",t:"Partner integration guide",w:"Sky",d:"Wrote a standard process, estimation approach and reference guide for bringing on payment partners.",r:"Used by Product, Project Management, Engineering and Data Governance.",g:["Process","Standards"]},
+ {th:"personal",t:"Next Best Action",w:"Sky",d:"Workstream lead: coordinated discovery, impact assessment, solution shaping and workshops with Data Science and Architecture across dynamic content, roadblocks, upsell and model integration.",r:"Initiatives moved through high-level and low-level solution stages.",g:["Data Science","Models","Workshops"]},
+ {th:"personal",t:"Paid Sharing",w:"Sky",d:"Supported testing enhancements, Update Household, one-time-passcode experiments and roadblocks. Challenged incomplete requirements and coordinated architecture discussion on API responses, offers and treatments.",r:"Requirement gaps challenged and architecture options worked through.",g:["Experimentation","APIs"]},
+ {th:"personal",t:"Personalised roadblocks",w:"Sky",d:"Shaped requirements for roadblocks shown to free and lapsing users in client apps, including templates, variants, metadata and content ownership.",r:"Requirements shaped for templates, variants and content ownership.",g:["Retention","Client apps"]},
+ {th:"personal",t:"Personalise the Retry Cycle",w:"Sky",d:"Retention work covering requirements, data and model dependencies, and transactional communications.",r:"Retention journey defined with its data dependencies.",g:["Retention","Data"]},
+ {th:"personal",t:"Upsell in checkout and upgrades",w:"Sky",d:"Took NxBA upsell in checkout into low-level solution, and followed Upgrade Capabilities and Incremental Add-ons through analytics, UAT and launch readiness.",r:"Upsell and upgrade features taken to launch readiness.",g:["Checkout","UAT"]},
+ {th:"comms",t:"Braze commercial messaging",w:"Sky",d:"Analysed Braze SDK commercial messaging and in-app notifications: use cases, suppression, data pipelines and client implementation.",r:"Recognised by MarTech stakeholders for preparation and early risk spotting.",g:["Braze","MarTech"]},
+ {th:"comms",t:"Bulk price-increase emails",w:"Sky",d:"Recovered an older requirement, recommended a fresh impact assessment, and supported solution design through to roadmapping.",r:"Taken from an old requirement through solution design to roadmapping.",g:["Regulated","Impact assessment"]},
+ {th:"comms",t:"Teen profile notifications",w:"Sky",d:"Analysed notification suppression for teen profiles, raising implementation and operational questions across Braze and client apps.",r:"Implementation and operational questions raised early.",g:["Safeguarding"]},
+ {th:"comms",t:"Location-aware messages",w:"Sky",d:"Moved a transactional communication using city and country signals through triage into high-level solution.",r:"Ready for solution design.",g:["Location data"]},
+ {th:"platform",t:"WOW Austria market migration",w:"Sky",d:"Led requirements and impact analysis for moving active customers: products, offers, catalogue, account data, subscriptions, entitlements, payments, freeze and decommissioning.",r:"Supported planning through migration and launch.",g:["Migration","Data"]},
+ {th:"platform",t:"Notification platform to services",w:"The Access Group",d:"Ran discovery workshops and turned outcomes into user stories, acceptance criteria, wireframes and technical specifications for a move from a monolith to modular services.",r:"Development-ready backlog in Jira and Azure DevOps.",g:["Discovery","Microservices"]},
+ {th:"platform",t:"Commerce change impact",w:"Sky",d:"Assessed cross-workstream impacts on Change Plan Re-imagine and Commerce platform availability, clarifying readiness and ownership before effort was committed.",r:"Effort committed only once ownership was clear.",g:["Dependencies"]},
+ {th:"ai",t:"AI crawler web change",w:"Sky",d:"Coordinated a change allowing major AI crawlers and user-initiated agents, across SRE, Cyber and Legal review.",r:"Change coordinated through SRE, Legal and Cyber review.",g:["AI","Legal","Cyber"]},
+ {th:"ai",t:"Iceberg CMS impact assessments",w:"Sky",d:"Facilitated assessments for an editorial blog, automated release notes, offers automation and a personalised homepage.",r:"MVP scope and spikes agreed before build.",g:["CMS","MVP"]},
+ {th:"ai",t:"AI agents for analysis",w:"Sky",d:"Built reusable AI agents and prompts in Augment, Cursor and GitHub Copilot to speed up research, requirements and documentation.",r:"Faster analysis and documentation in daily work.",g:["AI tools","Productivity"]},
+ {th:"lead",t:"E-learning platform",w:"Health and Safety Group",d:"Wrote the business case, then designed and built a learning platform on Laravel and Moodle, owning architecture, integrations, hosting, roadmap and the live service.",r:"Replaced a costly third-party system; still in use and recognised by the director.",g:["Business case","Architecture","Leadership"]},
+ {th:"lead",t:"NHS agency portal and course launch",w:"Health and Safety Group",d:"Came up with and built a client portal for NHS agencies, delivered an accelerated NHS course launch, and built dashboards for sales, revenue and ROI.",r:"Additional revenue from the fast course launch.",g:["NHS","Dashboards"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name=k=>themes.find(t=>t.k===k).n;
+document.getElementById('cols').innerHTML=themes.map(t=>{const ps=P.filter(p=>p.th===t.k);return `<div class="col"><span class="cnt">${ps.length}</span><h3>${esc(t.n)}</h3><ul>${ps.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul></div>`}).join('');
+const fl=document.getElementById('filters'),grid=document.getElementById('grid'),count=document.getElementById('count');
+let cur="all";
+try{const s=localStorage.getItem('uv-theme');if(s&&(s==="all"||themes.some(t=>t.k===s)))cur=s}catch(e){}
+fl.innerHTML=[{k:"all",n:"All projects"}].concat(themes).map(t=>`<button class="chip" type="button" id="f-${t.k}" data-k="${t.k}" aria-pressed="false">${esc(t.n)}</button>`).join('');
+const render=()=>{
+ fl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cur)));
+ const list=cur==="all"?P:P.filter(p=>p.th===cur);
+ count.textContent=`Showing ${list.length} of ${P.length} projects`;
+ grid.innerHTML=list.map(p=>`<article class="card"><div class="meta"><span class="theme">${esc(name(p.th))}</span><span>${esc(p.w)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="res">${esc(p.r)}</div><div class="tags">${p.g.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`).join('');
+};
+fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('uv-theme',cur)}catch(err){}render()});
+render();
+const path=[
+ ["2023 – now","Senior Technical Analyst, Sky UK","Global Commerce: partners, payments, migration, personalisation and customer communications."],
+ ["2022 – 2023","Technical Business Analyst, The Access Group","Notification platform modernisation."],
+ ["2017 – 2022","Technology Lead, Health and Safety Group","Built and ran the e-learning platform and NHS portal; led development and DevOps teams."],
+ ["Earlier","Team lead and developer","Hoist Group, LEO Learning, Premier IT (NHS), The Open University, Sikkim Manipal University."]
+];
+document.getElementById('path').innerHTML=path.map(p=>`<div class="step"><span class="yr">${esc(p[0])}</span><div><b>${esc(p[1])}</b>${esc(p[2])}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
