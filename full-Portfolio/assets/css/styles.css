@@ -74,7 +74,7 @@ li{margin:4px 0}
 .roles li{margin:0;font-size:15px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 
 /* metrics board */
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:34px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:34px}
 .board div{background:var(--card);padding:18px 18px 16px}
 .fig{font-size:clamp(30px,3.4vw,40px);font-weight:700;color:var(--acc)}
 .board b{display:block;margin-top:6px;font-size:16px}
@@ -192,7 +192,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 @media(max-width:1000px){
   .board{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .board div:last-child{grid-column:1/-1}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
   .tl::before{display:none}
