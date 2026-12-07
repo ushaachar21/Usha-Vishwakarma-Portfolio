@@ -134,6 +134,15 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .it>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
 .it>div{padding:0 14px 12px;font-size:16px}
 
+/* role match */
+.match{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.mrow:first-child{border-top:0}
+.mrow:nth-child(even){background:var(--panel)}
+.ask{font-weight:600}
+.ev{color:var(--soft)}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr);gap:4px}}
+
 /* skills dashboard */
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-top:14px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}

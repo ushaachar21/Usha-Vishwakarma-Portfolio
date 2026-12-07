@@ -57,7 +57,12 @@ li{margin:4px 0}
 /* hero */
 .hero{padding:clamp(40px,6vw,76px) 0 clamp(32px,4vw,48px)}
 .kicker{font-weight:600;color:var(--acc);margin-bottom:14px;font-size:17px}
-.hero .lead{margin-top:18px;max-width:62ch;color:var(--ink);font-size:20px}
+.disc{font-weight:600;font-size:18px;color:var(--soft);margin-top:12px}
+.hero .lead{margin-top:20px;max-width:60ch;color:var(--ink);font:600 22px/1.4 "Space Grotesk",Inter,sans-serif}
+.about{margin-top:14px;max-width:70ch}
+.about p{color:var(--soft);margin-bottom:12px}
+.about .motto{color:var(--ink);font-weight:600}
+.focus{margin:18px 0 6px;max-width:60ch;font:600 19px/1.45 Inter,sans-serif;border-left:4px solid var(--accbg);padding-left:14px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 24px;color:var(--soft);font-size:15px}
 .facts span{display:inline-flex;align-items:center;gap:6px}
 .facts svg{width:16px;height:16px;color:var(--acc)}
@@ -74,7 +79,7 @@ li{margin:4px 0}
 .fig{font-size:clamp(30px,3.4vw,40px);font-weight:700;color:var(--acc)}
 .board b{display:block;margin-top:6px;font-size:16px}
 .board span{display:block;color:var(--soft);font-size:14px;margin-top:2px;line-height:1.4}
-.board .fig{font-size:clamp(30px,3.4vw,40px);color:var(--acc);margin:0;line-height:1.05}
+.board .fig{font-size:clamp(24px,2.5vw,32px);overflow-wrap:anywhere;color:var(--acc);margin:0;line-height:1.05}
 
 /* ownership badges */
 .badge{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--soft)}
@@ -128,6 +133,15 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .it{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .it>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
 .it>div{padding:0 14px 12px;font-size:16px}
+
+/* role match */
+.match{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.mrow:first-child{border-top:0}
+.mrow:nth-child(even){background:var(--panel)}
+.ask{font-weight:600}
+.ev{color:var(--soft)}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* skills dashboard */
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-top:14px}
