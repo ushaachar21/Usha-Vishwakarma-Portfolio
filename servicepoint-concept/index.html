@@ -167,6 +167,19 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .demo>div:last-child{border-bottom:0;padding-bottom:0}
 .demo .btn{align-self:flex-start;padding:8px 12px}
 
+/* architecture */
+.arch{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.layer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.layer.core{background:var(--acc-bg);border-color:#b6d5f8}
+.layer.ext{background:#f7f8fb}
+.lname{font-weight:700;font-size:13px;color:var(--ink);display:flex;align-items:center}
+.boxes{display:flex;flex-wrap:wrap;gap:8px}
+.box{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-weight:600;font-size:13px}
+.box.wide{flex:2 1 300px}
+.box small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
+.arrow{text-align:center;color:#9aa4b8;font-size:12px;line-height:1}
+@media (max-width:980px){.layer{grid-template-columns:minmax(0,1fr)}}
+
 /* dashboard */
 .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
@@ -226,6 +239,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   <button class="tab" role="tab" id="t-pax" aria-controls="p-pax" aria-selected="false" tabindex="-1">Passenger view</button>
   <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1">Revenue dashboard</button>
   <button class="tab" role="tab" id="t-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API</button>
+  <button class="tab" role="tab" id="t-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Architecture</button>
   <span class="spacer"></span>
   <button class="reset" id="resetDemo" type="button">Reset demo data</button>
  </div>
@@ -241,6 +255,25 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   <p class="lead">Across a large airport, colleagues provide small paid services every day, such as returning lost property, issuing lost car park tickets and storing luggage. Where there is no system, these are recorded on paper or not at all. ServicePoint is a concept for a lightweight digital service that gives passengers a quick card payment and a receipt, gives colleagues a two-tap way to log the service, and gives managers and Finance a live, reconciled view of what was earned.</p>
  </div>
  <p class="notice" style="margin-top:18px">This is a concept prototype built to explore requirements. All services, prices and figures are illustrative, and payments are simulated. It is not an official system of any organisation.</p>
+
+ <section class="card" style="border-left:4px solid var(--acc)">
+  <h2>Problem statement</h2>
+  <p style="margin:0 0 10px">Colleagues across the airport provide small paid services every day, such as returning lost property, issuing lost car park tickets and storing luggage, but there is <b>no consistent digital way to record, charge for and report them</b>.</p>
+  <div class="grid g3 small">
+   <div><b>Who is affected</b><br>Passengers, frontline colleagues, team managers and Finance.</div>
+   <div><b>The impact</b><br>Revenue that can't be evidenced, manual reconciliation, cash risk, no data for staffing decisions and an inconsistent passenger experience.</div>
+   <div><b>A good solution would</b><br>Record every service digitally, let passengers pay by card with a receipt, and give managers and Finance live, reconciled data.</div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Why act now</h2>
+  <div class="grid g3 small">
+   <div class="card"><b>Strategic fit</b><br>Supports the move to a digitally integrated, data-led airport and a more consistent passenger experience.</div>
+   <div class="card"><b>Cost of doing nothing</b><br>Unrecorded revenue, audit and data protection risk, and colleague time spent on paperwork continue.</div>
+   <div class="card"><b>Low-risk start</b><br>A small, contained MVP at one location proves value quickly before any wider rollout.</div>
+  </div>
+ </section>
 
  <section>
   <h2>The problem today</h2>
@@ -535,6 +568,80 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   </div>
  </div>
 </section>
+<!-- ================= ARCHITECTURE ================= -->
+<section class="panel" id="p-arch" role="tabpanel" aria-labelledby="t-arch" hidden>
+ <span class="kicker">Potential technical architecture · for discussion</span>
+ <h2 style="font-size:24px;margin:6px 0 8px">How ServicePoint could be built for real</h2>
+ <p class="muted" style="max-width:880px">An illustrative target architecture. Final technology choices would follow the organisation's enterprise architecture, security and integration standards and be agreed with architects. Product names are examples of each type of component, not recommendations.</p>
+
+ <div class="arch" role="img" aria-label="Layered architecture: channels, API gateway and identity, ServicePoint services, events and data, external integrations">
+  <div class="layer"><div class="lname">1 · Channels</div>
+   <div class="boxes"><div class="box">Colleague handheld app<small>Managed devices, offline-capable</small></div><div class="box">Passenger web and app<small>QR pay, lost items, bag updates</small></div><div class="box">Manager and Finance dashboards<small>Reporting and reconciliation</small></div><div class="box">Card terminals<small>Certified, encrypted at the point of entry</small></div></div></div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="layer"><div class="lname">2 · Access</div>
+   <div class="boxes"><div class="box wide">API gateway<small>Single secure entry point: authentication, throttling, versioning, monitoring</small></div><div class="box">Identity<small>Staff single sign-on; optional passenger sign-in</small></div></div></div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="layer core"><div class="lname">3 · ServicePoint services</div>
+   <div class="boxes"><div class="box">Service catalogue and pricing</div><div class="box">Transactions</div><div class="box">Payments adapter</div><div class="box">Receipts and notifications</div><div class="box">Lost property and matching</div><div class="box">Reporting</div></div></div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="layer"><div class="lname">4 · Events and data</div>
+   <div class="boxes"><div class="box">Operational database<small>Transactions, reports, audit trail</small></div><div class="box">Event bus<small>"Payment completed", "item found", "bag on belt"</small></div><div class="box">Analytics data platform<small>Feeds dashboards and forecasting</small></div></div></div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="layer ext"><div class="lname">5 · External systems</div>
+   <div class="boxes"><div class="box">Payment provider<small>Authorisation, tokenisation, settlement</small></div><div class="box">Finance system (ERP)<small>Daily export and reconciliation</small></div><div class="box">Airport operations platform<small>Flights, reclaim belt allocation</small></div><div class="box">Airline and ground handler baggage messages</div><div class="box">Email, SMS and push services</div></div></div>
+ </div>
+
+ <h3 style="font-size:18px;margin:26px 0 10px">Potential technology stack and why</h3>
+ <div class="card" style="padding:0;overflow:auto">
+  <table>
+   <thead><tr><th style="width:18%">Layer</th><th style="width:30%">Example options</th><th>Why this choice</th></tr></thead>
+   <tbody>
+    <tr><td><b>Colleague app</b></td><td>Progressive web app or cross-platform mobile (e.g. React / React Native) on managed devices</td><td>One codebase for different devices; works offline and syncs later, which matters where airside Wi-Fi drops; devices managed and locked down centrally.</td></tr>
+    <tr><td><b>Passenger experience</b></td><td>Responsive web page opened by QR; features added to the existing airport app</td><td>No download needed to pay; reuse the app passengers already have rather than launching a new one.</td></tr>
+    <tr><td><b>Dashboards</b></td><td>The organisation's existing BI tool (e.g. Power BI) on the analytics platform</td><td>Managers and Finance already know it; no new licences; governed data in one place.</td></tr>
+    <tr><td><b>API gateway</b></td><td>Cloud API management (e.g. Azure API Management)</td><td>One secure front door for every channel and partner, with monitoring, rate limits and versioning.</td></tr>
+    <tr><td><b>Identity and access</b></td><td>Enterprise identity provider (e.g. Microsoft Entra ID); OAuth 2.0 / OpenID Connect; role-based access</td><td>Colleagues use existing single sign-on; access limited by role and location; full audit of who did what.</td></tr>
+    <tr><td><b>Application services</b></td><td>Containerised services or a modular application (e.g. .NET, Java or Node.js) on a managed cloud platform</td><td>Scales at peak times; each part (payments, lost property, reporting) can change independently; uses the skills the organisation's engineers already have.</td></tr>
+    <tr><td><b>Payments</b></td><td>Certified payment provider and card terminals (e.g. Adyen, Worldpay, Stripe)</td><td>Keeps card data out of our systems and reduces PCI DSS scope; supports contactless, Apple Pay and Google Pay; buy, don't build, for specialist compliance.</td></tr>
+    <tr><td><b>Database</b></td><td>Managed relational database (e.g. Azure SQL or PostgreSQL)</td><td>Transactions need consistency and an audit trail; managed service handles backups and failover.</td></tr>
+    <tr><td><b>Events</b></td><td>Message or event bus (e.g. Azure Service Bus, Event Grid or Kafka)</td><td>Loose coupling: when a payment completes, receipts, dashboards and Finance react without the app calling each system directly; reliable retries.</td></tr>
+    <tr><td><b>Notifications</b></td><td>Email, SMS and push services (e.g. Azure Communication Services, Twilio)</td><td>Reliable delivery at scale; delivery tracking (a gap in many current tools).</td></tr>
+    <tr><td><b>Finance integration</b></td><td>Scheduled export or API into the finance system (e.g. SAP)</td><td>Removes manual re-keying; automatic reconciliation; unmatched items flagged.</td></tr>
+    <tr><td><b>Operations and baggage data</b></td><td>Integration with the airport operations platform and airline baggage messages, under data-sharing agreements</td><td>Belt allocation and bag events already exist in other systems; reuse them rather than re-capture.</td></tr>
+    <tr><td><b>Delivery and run</b></td><td>CI/CD pipelines (e.g. Azure DevOps or GitHub Actions); infrastructure as code (e.g. Terraform or Bicep); monitoring (e.g. Azure Monitor)</td><td>Safe, repeatable releases; quick rollback; live alerts for a 24/7 service.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card">
+   <h3 style="font-size:16px;margin-bottom:8px">Key architecture principles</h3>
+   <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
+    <li><b>Reuse before buy, buy before build:</b> use existing platforms (identity, BI, operations data) and buy specialist parts (payments).</li>
+    <li><b>API-first:</b> every channel uses the same documented APIs.</li>
+    <li><b>Offline-tolerant:</b> devices queue safely; idempotency keys stop double charges.</li>
+    <li><b>Secure by design:</b> no card data stored; least-privilege access; full audit trail.</li>
+    <li><b>Privacy by design:</b> minimum personal data, retention rules, impact assessment.</li>
+    <li><b>Observable:</b> monitoring and alerts, because the airport never closes.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3 style="font-size:16px;margin-bottom:8px">This prototype vs a production build</h3>
+   <table>
+    <thead><tr><th></th><th>Prototype</th><th>Production</th></tr></thead>
+    <tbody>
+     <tr><td>Purpose</td><td>Test the idea and requirements</td><td>Run a live, secure service</td></tr>
+     <tr><td>Technology</td><td>Static HTML, CSS, JavaScript</td><td>Per enterprise standards</td></tr>
+     <tr><td>API</td><td>Simulated in the browser</td><td>Real services behind a gateway</td></tr>
+     <tr><td>Payments</td><td>Simulated</td><td>Certified payment provider</td></tr>
+     <tr><td>Data</td><td>Illustrative, in the browser</td><td>Managed database and analytics</td></tr>
+     <tr><td>Cost and time</td><td>Days, free hosting</td><td>Months, budgeted</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
 </main>
 <div id="tip" role="tooltip"></div>
 
@@ -1276,7 +1383,7 @@ document.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", 
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
-const map = {overview:"t-overview", staff:"t-staff", pax:"t-pax", dash:"t-dash", api:"t-api"};
+const map = {overview:"t-overview", staff:"t-staff", pax:"t-pax", dash:"t-dash", api:"t-api", arch:"t-arch"};
 show(map[start] || "t-overview");
 })();
 </script>
