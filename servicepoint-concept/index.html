@@ -210,6 +210,15 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .pax2[data-mode="web"] .tile.wide{grid-column:auto;min-height:92px}
 .pax2[data-mode="web"] .phead{padding:18px 28px}
 @media (max-width:980px){.staff[data-mode] , .pax2[data-mode]{grid-template-columns:minmax(0,1fr)}.staff[data-mode="web"] .svc{grid-template-columns:repeat(2,minmax(0,1fr))}.pax2[data-mode="web"] .tiles{grid-template-columns:1fr 1fr}.staff[data-mode="web"] .side{grid-template-columns:minmax(0,1fr)}}
+.tools2{justify-content:flex-end;margin-bottom:12px}
+.tools2 .demotog{padding:7px 12px;font-size:13.5px}
+.tools2 .demotog[aria-expanded="true"]{background:var(--acc-bg);border-color:#b6d5f8;color:var(--acc-ink)}
+.infoicon{width:34px;height:34px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:italic 700 17px Georgia,serif;cursor:pointer}
+.infoicon:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pax2[data-demo="closed"] .democ{display:none}
+.pax2[data-demo="closed"][data-mode="web"]{grid-template-columns:minmax(0,1fr)}
+.pax2[data-demo="closed"][data-mode="phone"]{grid-template-columns:minmax(0,420px)}
+.pax2[data-mode="web"]{justify-content:stretch}
 /* info panels */
 .info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
 .info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -309,7 +318,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
  <div class="wrap tabs" role="tablist">
   <button class="tab" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
   <button class="tab" role="tab" id="t-staff" aria-controls="p-staff" aria-selected="false" tabindex="-1">Staff app</button>
-  <button class="tab" role="tab" id="t-pax" aria-controls="p-pax" aria-selected="false" tabindex="-1">Passenger view</button>
+  <button class="tab" role="tab" id="t-pax" aria-controls="p-pax" aria-selected="false" tabindex="-1">Passenger app</button>
   <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1">Revenue dashboard</button>
   <button class="tab" role="tab" id="t-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API</button>
   <button class="tab" role="tab" id="t-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Architecture</button>
@@ -481,7 +490,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
  <section class="card">
   <h2>About this prototype</h2>
   <p class="small">Built as a static web prototype (HTML, CSS and JavaScript) with a simulated API that follows the API specification in the API tab. The aim is to test the idea and the requirements quickly and cheaply, not to build production software. A production build would follow the organisation's architecture, security and integration standards, with the API specification as the hand-off to engineering.</p>
-  <p class="small"><b>Try it:</b> log a service in the <i>Staff app</i>, pay a request in the <i>Passenger view</i>, then see it appear in the <i>Revenue dashboard</i>.</p>
+  <p class="small"><b>Try it:</b> log a service in the <i>Staff app</i>, pay a request in the <i>Passenger app</i>, then see it appear in the <i>Revenue dashboard</i>.</p>
  </section>
 </section>
 
@@ -524,14 +533,14 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= PASSENGER ================= -->
 <section class="panel" id="p-pax" role="tabpanel" aria-labelledby="t-pax" hidden>
- <div class="paxbar">
-  <span class="kicker">Passenger app</span>
-  <button class="linkbtn" type="button" data-help="h-pax">What does the passenger app do? Read the guide →</button>
-  <div class="seg viewsw" role="group" aria-label="Passenger app view"><button type="button" data-pview="phone" aria-pressed="true">Phone</button><button type="button" data-pview="web" aria-pressed="false">Web</button></div>
+ <div class="paxbar tools2">
+  <button class="btn ghost demotog" id="demoTog" type="button" aria-expanded="false" aria-controls="demoPanel">Demo controls</button>
+  <div class="seg" role="group" aria-label="Passenger app view"><button type="button" data-pview="phone" aria-pressed="false">Phone</button><button type="button" data-pview="web" aria-pressed="true">Web</button></div>
+  <button class="infoicon" type="button" data-help="h-pax" aria-label="What does the passenger app do? Open the guide" title="What does the passenger app do?">i</button>
  </div>
- <div class="pax2" id="paxWrap" data-mode="phone">
+ <div class="pax2" id="paxWrap" data-mode="web" data-demo="closed">
   <div class="phone"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>servicepoint.example/help</span></div><div class="screen" id="phone"></div></div>
-  <aside class="card democ" aria-label="Demo controls">
+  <aside class="card democ" id="demoPanel" aria-label="Demo controls">
    <h3>Demo controls</h3>
    <p class="small muted">Trigger the updates other systems would send.</p>
    <div class="dgrp"><span class="dl">Lost property</span><button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
@@ -708,9 +717,9 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <h3>Pay for a service</h3>
    <p>Scan the QR code shown by staff, check the service and price, and pay. You get an instant e-receipt.</p>
    <h3>Phone and web</h3>
-   <p>Passengers can use the same features on their phone or on a computer. Use the <b>Phone / Web</b> switch at the top of the Passenger view tab.</p>
+   <p>Passengers can use the same features on their phone or on a computer. Use the <b>Phone / Web</b> switch at the top right of the Passenger app tab. The <b>i</b> button opens this guide.</p>
    <h3>Demo controls</h3>
-   <p>In this prototype, the buttons beside the phone stand in for other systems: a staff member logging a found item, the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
+   <p>Select <b>Demo controls</b> at the top of the Passenger app tab to show them. In this prototype, these buttons stand in for other systems: a staff member logging a found item, the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
    <h3>Notifications</h3>
    <p>Tap the <b>bell</b> to see all updates. A red number shows unread notifications.</p>
    <h3>Who provides each update</h3>
@@ -744,8 +753,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
     <li><b>Overview:</b> the problem statement and why act now.</li>
     <li><b>Staff app:</b> log a lost property return and take payment; point out the API activity.</li>
     <li><b>Staff app:</b> send a left luggage payment to the passenger's phone (QR).</li>
-    <li><b>Passenger view:</b> pay the request; then report a lost item, log a match, confirm and pay.</li>
-    <li><b>Passenger view:</b> track a bag to Belt 7; show a missed connection.</li>
+    <li><b>Passenger app:</b> pay the request; then report a lost item, log a match, confirm and pay.</li>
+    <li><b>Passenger app:</b> track a bag to Belt 7; show a missed connection.</li>
     <li><b>Revenue dashboard:</b> choose Today, show the new transactions, the heatmap and the finance export.</li>
     <li><b>Architecture:</b> how it would be built, and "reuse before buy, buy before build".</li>
    </ol>
@@ -1074,7 +1083,7 @@ function renderStaff(){
     else if (kind==="qr") b.innerHTML = `<div class="result ok"><h3>Ask the passenger to scan this code</h3>
         ${qrSvg(tx.id)}
         <p class="small" style="margin:0">${esc(s.name)} · <b>${gbp2(tx.amount)}</b> · request <span class="mono">${tx.id}</span></p>
-        <p class="small muted" style="margin:6px 0 0">Open the <b>Passenger view</b> tab to see what the passenger sees.</p></div>
+        <p class="small muted" style="margin:6px 0 0">Open the <b>Passenger app</b> tab to see what the passenger sees.</p></div>
         <button class="btn" id="again" type="button" style="margin-top:14px">New transaction</button>`;
     else b.innerHTML = `<div class="result bad"><h3>✕ Payment declined</h3><p class="small" style="margin:0">${esc(msg)}</p></div>
         <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="again" type="button">Try again</button></div>`;
@@ -1664,6 +1673,10 @@ document.querySelectorAll("[data-pview]").forEach(b => b.addEventListener("click
   $("#paxWrap").dataset.mode = b.dataset.pview;
   document.querySelectorAll("[data-pview]").forEach(x => x.setAttribute("aria-pressed", x===b));
 }));
+$("#demoTog").addEventListener("click", () => {
+  const w = $("#paxWrap"), open = w.dataset.demo!=="open";
+  w.dataset.demo = open ? "open" : "closed"; $("#demoTog").setAttribute("aria-expanded", open);
+});
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
