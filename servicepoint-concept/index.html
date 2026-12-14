@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ServicePoint | Concept prototype by Usha Vishwakarma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314284b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#14284b; --ink-2:#3d4a63; --soft:#66718a; --line:#e3e7ef; --bg:#f5f7fb; --card:#ffffff;
+  --acc:#257de0; --acc-ink:#1b64be; --acc-bg:#eaf3fe;
+  --good:#0aac23; --good-ink:#006c10; --warn:#fbb315; --warn-ink:#8a5a00; --serious:#f18a59; --crit:#dc3c3d; --crit-ink:#b42324;
+  --radius:14px; --shadow:0 1px 2px rgba(20,40,75,.06),0 4px 16px rgba(20,40,75,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.2px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;color:var(--ink);font-size:14px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#dfe6f3}
+.top .by{margin-left:auto;font-size:13px;color:#c8d2e4}
+.tabsbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{border:0;background:none;padding:14px 14px 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.tab:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tabs .spacer{flex:1}
+.reset{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:13px;color:var(--soft);cursor:pointer}
+main{padding:26px 0 60px}
+.panel[hidden]{display:none}
+.notice{background:#fff7e6;border:1px solid #f5dca6;color:#6b4a00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
+.muted{color:var(--soft)}
+.small{font-size:13px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+.btn.primary{background:var(--acc)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.st-good{color:var(--good-ink)} .st-good .dot{background:var(--good)}
+.st-warn{color:var(--warn-ink)} .st-warn .dot{background:var(--warn)}
+.st-serious{color:#9a4615} .st-serious .dot{background:var(--serious)}
+.st-crit{color:var(--crit-ink)} .st-crit .dot{background:var(--crit)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+
+/* overview */
+.hero h1{font-size:clamp(26px,3.2vw,36px);margin:6px 0 10px}
+.hero p.lead{font-size:17px;color:var(--ink-2);max-width:820px;margin:0}
+.ov h2{font-size:20px;margin-bottom:12px}
+.ov h3{font-size:16px;margin-bottom:6px}
+.ov p,.ov li{color:var(--ink-2)}
+.ov ul{padding-left:18px;margin:6px 0}
+.ov section{margin-top:26px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.who b{display:block;margin-bottom:4px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc-bg);color:var(--acc-ink);font-weight:700;font-size:12px;margin-bottom:6px}
+.flow.bad div::before{background:#fdeaea;color:var(--crit-ink)}
+.story{border-left:3px solid var(--acc);padding:8px 12px;background:#fff;border-radius:0 10px 10px 0;margin-bottom:10px}
+.story p{margin:0 0 4px}
+.story ul{margin:0;font-size:13px}
+
+/* staff app */
+.staff{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.device{background:#0f1d38;border-radius:26px;padding:14px;box-shadow:var(--shadow)}
+.screen{background:#fff;border-radius:16px;overflow:hidden}
+.sbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--acc-bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sbar strong{font-size:15px}
+.sbar select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
+.net{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.switch{position:relative;width:42px;height:24px;border-radius:999px;background:var(--good);border:0;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked="false"]{background:#9aa4b8}
+.switch[aria-checked="false"]::after{left:3px}
+.sbody{padding:16px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.svc button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;min-height:86px}
+.svc button:hover{border-color:var(--acc)}
+.svc button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-bg);box-shadow:inset 0 0 0 1px var(--acc)}
+.svc .nm{font-weight:600;font-size:13.5px;display:block}
+.svc .pr{font-weight:700;color:var(--acc-ink);display:block;margin-top:6px}
+.svc .cat{font-size:11.5px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.fields label{font-size:12.5px;font-weight:600;color:var(--ink-2);display:block}
+.fields input,.fields select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay label{border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.pay input{accent-color:var(--acc)}
+.totalrow{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.totalrow .amt{font-size:24px;font-weight:700}
+.totalrow .btn{margin-left:auto}
+.result{border-radius:12px;padding:16px;margin-top:4px}
+.result.ok{background:#ecf8ee;border:1px solid #bfe6c6}
+.result.off{background:#fff7e6;border:1px solid #f5dca6}
+.result.bad{background:#fdeeee;border:1px solid #f3c3c3}
+.result h3{font-size:17px;margin-bottom:6px}
+.qr{width:120px;height:120px;border:6px solid #fff;outline:1px solid var(--line);margin:8px 0}
+.side h3{font-size:15px;margin-bottom:10px}
+.log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0f1d38;color:#d6e2f7;border-radius:12px;padding:12px;max-height:280px;overflow:auto}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.08);display:flex;gap:8px}
+.log .m{color:#8fc1ff;min-width:44px} .log .s2{color:#7ee09a} .log .s4{color:#ffb0a8} .log .t{color:#8090ad}
+.recent div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+
+/* passenger */
+.pax{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:26px;align-items:start}
+.phone{background:#0f1d38;border-radius:36px;padding:12px;box-shadow:var(--shadow)}
+.phone .screen{border-radius:26px;min-height:600px;display:flex;flex-direction:column}
+.phead{padding:16px 18px;background:var(--ink);color:#fff}
+.phead small{color:#c8d2e4}
+.pbody{padding:18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:14px}
+.pcard .big{font-size:30px;font-weight:700}
+.pline{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0}
+.pbody .btn{width:100%}
+
+/* dashboard */
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 12px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filters select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-weight:600;font-size:13.5px}
+.filters .note{margin-left:auto;font-size:12.5px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:18px}
+.kpis div{background:#fff;padding:16px}
+.kpis .lbl{font-size:12.5px;color:var(--soft);font-weight:600}
+.kpis .val{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpis .sub{font-size:12px;color:var(--soft)}
+.chart h3{font-size:15px}
+.chart .cap{font-size:12.5px;color:var(--soft);margin:2px 0 10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tools{float:right}
+.linkbtn{border:0;background:none;color:var(--acc-ink);font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.legendseq{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--soft);margin-top:8px}
+.legendseq span.sw{width:18px;height:10px;border-radius:2px;display:inline-block}
+#tip{position:fixed;pointer-events:none;z-index:50;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,40,75,.15);border-radius:8px;padding:7px 10px;font-size:12.5px;color:var(--ink);opacity:0;transition:opacity .08s;max-width:240px}
+#tip b{display:block}
+
+/* api */
+.ep{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.ep summary{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.ep summary::-webkit-details-marker{display:none}
+.verb{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;min-width:52px;text-align:center}
+.v-get{background:#e6f1fd;color:#1b64be} .v-post{background:#e7f7ee;color:#0a6b2b}
+.ep .path{font-family:ui-monospace,Menlo,monospace;font-weight:600}
+.ep .desc{color:var(--soft);font-size:13px;margin-left:auto}
+.ep .body{padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:auto;font-size:12px;margin:6px 0 0;max-height:320px}
+.try{margin-top:8px}
+
+@media (max-width:980px){
+  .staff,.pax,.g2,.g3,.ep .body{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="logo"><b>SP</b>ServicePoint</div>
+  <span class="pill">Concept prototype · illustrative data</span>
+  <span class="by">Usha Vishwakarma</span>
+ </div>
+</header>
+<nav class="tabsbar" aria-label="Prototype sections">
+ <div class="wrap tabs" role="tablist">
+  <button class="tab" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
+  <button class="tab" role="tab" id="t-staff" aria-controls="p-staff" aria-selected="false" tabindex="-1">Staff app</button>
+  <button class="tab" role="tab" id="t-pax" aria-controls="p-pax" aria-selected="false" tabindex="-1">Passenger view</button>
+  <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1">Revenue dashboard</button>
+  <button class="tab" role="tab" id="t-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API</button>
+  <span class="spacer"></span>
+  <button class="reset" id="resetDemo" type="button">Reset demo data</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="panel ov" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+ <div class="hero">
+  <span class="kicker">Concept · new digital service</span>
+  <h1>A simple way to record, charge and report small on-site services</h1>
+  <p class="lead">Across a large airport, colleagues provide small paid services every day, such as returning lost property, issuing lost car park tickets and storing luggage. Where there is no system, these are recorded on paper or not at all. ServicePoint is a concept for a lightweight digital service that gives passengers a quick card payment and a receipt, gives colleagues a two-tap way to log the service, and gives managers and Finance a live, reconciled view of what was earned.</p>
+ </div>
+ <p class="notice" style="margin-top:18px">This is a concept prototype built to explore requirements. All services, prices and figures are illustrative, and payments are simulated. It is not an official system of any organisation.</p>
+
+ <section>
+  <h2>The problem today</h2>
+  <div class="grid g3">
+   <div class="card"><h3>No single record</h3><p class="small">Payments are written in books or spreadsheets, or not recorded. There is no audit trail and revenue can leak.</p></div>
+   <div class="card"><h3>Manual reconciliation</h3><p class="small">Finance re-keys figures from several teams each month. It is slow, error-prone and late.</p></div>
+   <div class="card"><h3>No data for decisions</h3><p class="small">Managers cannot see peak times or demand by location, so staffing and pricing rely on guesswork.</p></div>
+   <div class="card"><h3>Cash handling risk</h3><p class="small">Cash in drawers creates discrepancies, fraud risk and end-of-shift counting time.</p></div>
+   <div class="card"><h3>Inconsistent experience</h3><p class="small">Passengers may be unable to pay by card, prices can vary between locations, and there is often no receipt.</p></div>
+   <div class="card"><h3>Personal data on paper</h3><p class="small">Names and contact details in notebooks create a data protection risk.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Who uses it</h2>
+  <div class="who">
+   <div><b>Passenger</b><span class="small muted">Pays by card or on their own phone and gets an instant e-receipt.</span></div>
+   <div><b>Colleague</b><span class="small muted">Logs a service on a handheld device in seconds, even when the network drops.</span></div>
+   <div><b>Team manager</b><span class="small muted">Sees demand by hour and location to plan staffing.</span></div>
+   <div><b>Finance</b><span class="small muted">Receives a daily automated export, already matched to payments.</span></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Current state vs future state</h2>
+  <h3 class="muted" style="margin:10px 0 8px">Today</h3>
+  <div class="flow bad">
+   <div>Passenger asks for a service at a desk</div>
+   <div>Colleague quotes a price from memory or a printed list</div>
+   <div>Cash taken; card often not possible</div>
+   <div>Details written in a book; no receipt</div>
+   <div>Finance re-keys totals at month end</div>
+  </div>
+  <h3 class="muted" style="margin:16px 0 8px">With ServicePoint</h3>
+  <div class="flow">
+   <div>Colleague selects the service on a handheld device</div>
+   <div>Correct price for that location shown automatically</div>
+   <div>Passenger pays by card, contactless or on their phone (QR)</div>
+   <div>E-receipt sent; record created with location, time and colleague</div>
+   <div>Daily export to Finance; live dashboard for managers</div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Service blueprint</h2>
+  <div class="card" style="padding:0;overflow:auto">
+   <table>
+    <thead><tr><th>Layer</th><th>Ask for service</th><th>Pay</th><th>Receipt</th><th>After the service</th></tr></thead>
+    <tbody>
+     <tr><td><b>Passenger (frontstage)</b></td><td>Explains need at a desk</td><td>Taps card or scans QR</td><td>Receives e-receipt</td><td>Can query or request a refund with the receipt number</td></tr>
+     <tr><td><b>Colleague (frontstage)</b></td><td>Selects service, adds reference</td><td>Starts payment on device</td><td>Confirms success</td><td>Handles exceptions: refund or void with a reason</td></tr>
+     <tr><td><b>Backstage</b></td><td>Price lookup by location</td><td>Payment authorised by a certified provider</td><td>Transaction stored with an audit trail</td><td>Exceptions flagged for review</td></tr>
+     <tr><td><b>Support systems</b></td><td>Service catalogue</td><td>Payment provider (tokenised; no card data stored)</td><td>Email or SMS service</td><td>Finance system, dashboard, identity and access</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section>
+  <h2>Key user stories</h2>
+  <div class="grid g2">
+   <div>
+    <div class="story"><p><b>Log a service.</b> As a colleague, I want to log a service and its price on a handheld device, so that every transaction is recorded without paperwork.</p><ul><li>Given I select a service, when my location is set, then the price for that location is shown.</li><li>Given the network is unavailable, when I log a service, then it is saved and synced automatically later.</li></ul></div>
+    <div class="story"><p><b>Pay by card or phone.</b> As a passenger, I want to pay by card or on my phone and get a receipt, so that I don't need cash and have proof of payment.</p><ul><li>Given a payment is approved, then a receipt number is shown and an e-receipt is sent if I give an email.</li><li>Given a payment is declined, then the colleague sees a clear message and can retry or choose another method.</li></ul></div>
+    <div class="story"><p><b>Handle exceptions.</b> As a colleague, I want to refund or void a transaction with a reason, so that mistakes are corrected with an audit trail.</p><ul><li>Given I refund a payment, then the reason, colleague and time are recorded and the item appears in the exceptions list.</li></ul></div>
+   </div>
+   <div>
+    <div class="story"><p><b>Reconcile automatically.</b> As a Finance analyst, I want transactions exported to the finance system each day, so that reconciliation is fast and accurate.</p><ul><li>Given the daily export runs, then every completed transaction for that day is marked as reconciled or flagged as unmatched.</li></ul></div>
+    <div class="story"><p><b>See demand.</b> As a team manager, I want to see transactions by hour and location, so that I can plan staffing for peak times.</p><ul><li>Given I filter by location and period, then revenue, volume and the peak-hour view update.</li></ul></div>
+    <div class="story"><p><b>Control prices centrally.</b> As a service owner, I want to manage the service catalogue and prices in one place, so that prices are consistent at every location.</p><ul><li>Given a price changes, then every device uses the new price from the effective date.</li></ul></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="grid g2">
+  <div class="card">
+   <h2>Options appraisal</h2>
+   <table>
+    <thead><tr><th>Option</th><th>Summary</th></tr></thead>
+    <tbody>
+     <tr><td>Do nothing</td><td>No cost; revenue leakage, risk and lack of data continue.</td></tr>
+     <tr><td>Buy</td><td>Off-the-shelf point-of-sale product. Fast and compliant, but may not fit airport processes; licence cost and vendor lock-in.</td></tr>
+     <tr><td>Build</td><td>Exact fit and owned data, but longer to deliver and payment compliance is specialist.</td></tr>
+     <tr><td><b>Hybrid (recommended)</b></td><td>Use a certified payment provider for payments; configure or build the service catalogue, recording and reporting layer around it.</td></tr>
+    </tbody>
+   </table>
+   <p class="small muted" style="margin-top:10px">Options scored against cost, time to value, fit, integration, security and compliance, scalability, support and lock-in.</p>
+  </div>
+  <div class="card">
+   <h2>Measures of success</h2>
+   <ul>
+    <li>100% of in-scope services recorded digitally</li>
+    <li>Month-end reconciliation time reduced from days to hours</li>
+    <li>Cash variances reduced</li>
+    <li>Share of card and contactless payments increased</li>
+    <li>Passenger complaints about these services reduced</li>
+    <li>Staffing aligned to observed peak demand</li>
+   </ul>
+   <h2 style="margin-top:18px">MVP and roadmap</h2>
+   <ul>
+    <li><b>MVP:</b> one service type, one location, card payments, digital records, daily export to Finance.</li>
+    <li><b>Phase 2:</b> more services and locations, live dashboard, refunds and exceptions workflow.</li>
+    <li><b>Phase 3:</b> pay-ahead online, integration with wider operational systems, demand forecasting.</li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Non-functional requirements</h2>
+  <div class="grid g3 small">
+   <div><b>Availability</b><br>Operates 24/7; offline mode with automatic sync.</div>
+   <div><b>Payment security</b><br>Certified payment provider; card data tokenised and never stored.</div>
+   <div><b>Data protection</b><br>Minimal personal data, defined retention, impact assessment before launch.</div>
+   <div><b>Performance</b><br>Transaction logged and paid within seconds at peak.</div>
+   <div><b>Audit</b><br>Every create, refund and void recorded with colleague, time and reason.</div>
+   <div><b>Accessibility</b><br>Screens and receipts meet WCAG 2.2 AA.</div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>About this prototype</h2>
+  <p class="small">Built as a static web prototype (HTML, CSS and JavaScript) with a simulated API that follows the API specification in the API tab. The aim is to test the idea and the requirements quickly and cheaply, not to build production software. A production build would follow the organisation's architecture, security and integration standards, with the API specification as the hand-off to engineering.</p>
+  <p class="small"><b>Try it:</b> log a service in the <i>Staff app</i>, pay a request in the <i>Passenger view</i>, then see it appear in the <i>Revenue dashboard</i>.</p>
+ </section>
+</section>
+
+<!-- ================= STAFF ================= -->
+<section class="panel" id="p-staff" role="tabpanel" aria-labelledby="t-staff" hidden>
+ <div class="staff">
+  <div class="device">
+   <div class="screen">
+    <div class="sbar">
+     <strong>ServicePoint</strong>
+     <label class="small">Location
+      <select id="sTerminal" aria-label="Location"></select>
+     </label>
+     <span class="small muted">Colleague <span class="mono">STF-1042</span></span>
+     <div class="net"><span id="netLbl">Online</span><button class="switch" id="netSw" role="switch" aria-checked="true" aria-label="Network connection"></button></div>
+    </div>
+    <div class="sbody" id="staffBody"></div>
+   </div>
+  </div>
+  <aside class="side grid">
+   <div class="card">
+    <h3>Logged at this device today</h3>
+    <div class="recent" id="recent"></div>
+    <p class="small muted" id="queueNote" style="margin:8px 0 0"></p>
+   </div>
+   <div class="card">
+    <h3>API activity</h3>
+    <p class="small muted" style="margin:-4px 0 8px">Calls the prototype makes to the simulated API, as engineering would see them.</p>
+    <div class="log" id="apiLog" aria-live="polite"></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- ================= PASSENGER ================= -->
+<section class="panel" id="p-pax" role="tabpanel" aria-labelledby="t-pax" hidden>
+ <div class="pax">
+  <div class="phone"><div class="screen" id="phone"></div></div>
+  <div>
+   <span class="kicker">Passenger view</span>
+   <h2 style="font-size:24px;margin:6px 0 10px">Pay on your own phone</h2>
+   <p class="muted">When the colleague chooses <b>Passenger's phone (QR)</b> in the Staff app, the device shows a QR code. The passenger scans it and lands on this page: a simple mobile page showing what they're paying for and where, with a one-tap payment and an instant e-receipt. No app download and no account needed.</p>
+   <div class="card" style="margin-top:16px">
+    <h3 style="font-size:15px;margin-bottom:8px">Why this matters</h3>
+    <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
+     <li>Contact-free payment, useful when a card terminal is unavailable</li>
+     <li>The passenger sees the price and service before paying, which builds trust</li>
+     <li>The receipt carries a reference for queries and refunds</li>
+     <li>The payment links back to the colleague's record automatically</li>
+    </ul>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3 style="font-size:15px;margin-bottom:8px">Open payment requests</h3>
+    <div id="reqList" class="small"></div>
+    <button class="btn ghost" id="demoReq" type="button" style="margin-top:10px">Create an example request</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash" hidden>
+ <div class="filters">
+  <div class="seg" role="group" aria-label="Period" id="fPeriod">
+   <button type="button" data-v="1" aria-pressed="false">Today</button>
+   <button type="button" data-v="7" aria-pressed="false">7 days</button>
+   <button type="button" data-v="30" aria-pressed="true">30 days</button>
+  </div>
+  <select id="fTerminal" aria-label="Location"></select>
+  <span class="note">Illustrative data · updates live from the Staff app</span>
+ </div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid g2">
+  <div class="card chart" style="grid-column:1/-1">
+   <div class="tools"><button class="linkbtn" data-table="trend" type="button">View as table</button></div>
+   <h3 id="trendTitle">Revenue by day</h3><p class="cap" id="trendCap">Completed transactions, £</p>
+   <div id="cTrend"></div><div id="tTrend" hidden></div>
+  </div>
+  <div class="card chart">
+   <h3>Revenue by service</h3><p class="cap">Completed transactions, £</p>
+   <div id="cSvc"></div>
+  </div>
+  <div class="card chart">
+   <h3>Revenue by location</h3><p class="cap">Completed transactions, £</p>
+   <div id="cTerm"></div>
+  </div>
+  <div class="card chart" style="grid-column:1/-1">
+   <h3>When are we busiest?</h3><p class="cap">Average transactions per hour by day of week, last 30 full days. Use this to plan staffing.</p>
+   <div id="cHeat"></div>
+  </div>
+  <div class="card chart">
+   <h3>Reconciliation with Finance</h3><p class="cap">Completed transactions in the selected period</p>
+   <div id="recon"></div>
+  </div>
+  <div class="card chart">
+   <h3>Exceptions to review</h3><p class="cap">Refunds, voids, price overrides and cash variances</p>
+   <div id="exc" style="max-height:320px;overflow:auto"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= API ================= -->
+<section class="panel" id="p-api" role="tabpanel" aria-labelledby="t-api" hidden>
+ <span class="kicker">API specification · v0.1 draft</span>
+ <h2 style="font-size:24px;margin:6px 0 8px">ServicePoint API</h2>
+ <p class="muted" style="max-width:860px">The contract between the colleague device, the passenger page, the dashboard and back-office systems. In this prototype each endpoint is simulated in the browser; <b>Try it</b> calls the simulated version and shows the real response.</p>
+ <div class="grid g3" style="margin:16px 0 20px">
+  <div class="card small"><b>Authentication</b><br>OAuth 2.0. Colleague devices use the organisation's identity provider; system-to-system calls use client credentials.</div>
+  <div class="card small"><b>Payments</b><br>Card data never reaches this API. The payment provider returns a token and an authorisation result.</div>
+  <div class="card small"><b>Reliability</b><br><code>Idempotency-Key</code> header on all POSTs, so offline retries never charge twice.</div>
+ </div>
+ <div id="eps"></div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card">
+   <h3 style="font-size:16px;margin-bottom:8px">Data model</h3>
+   <table>
+    <thead><tr><th>Entity</th><th>Key fields</th></tr></thead>
+    <tbody>
+     <tr><td><b>Service</b></td><td class="mono">code, name, category, price, currency, locations[], effectiveFrom</td></tr>
+     <tr><td><b>Transaction</b></td><td class="mono">id, serviceCode, location, amount, listPrice, quantity, reference, colleagueId, channel, status, createdAt</td></tr>
+     <tr><td><b>Payment</b></td><td class="mono">id, transactionId, method, providerToken, result, authorisedAt</td></tr>
+     <tr><td><b>Receipt</b></td><td class="mono">number, transactionId, deliveredTo, sentAt</td></tr>
+     <tr><td><b>Exception</b></td><td class="mono">transactionId, type, reason, colleagueId, at</td></tr>
+     <tr><td><b>FinanceExport</b></td><td class="mono">date, transactionCount, total, status, unmatched[]</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="card">
+   <h3 style="font-size:16px;margin-bottom:8px">Status codes</h3>
+   <table>
+    <tbody>
+     <tr><td class="mono">200 / 201</td><td>Success / created</td></tr>
+     <tr><td class="mono">400</td><td>Validation error, e.g. unknown service code</td></tr>
+     <tr><td class="mono">401 / 403</td><td>Not signed in / not allowed at this location</td></tr>
+     <tr><td class="mono">402</td><td>Payment declined by provider</td></tr>
+     <tr><td class="mono">409</td><td>Duplicate idempotency key (already processed)</td></tr>
+     <tr><td class="mono">503</td><td>Payment provider unavailable; retry or use another method</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------- reference data ---------- */
+const LOCATIONS = ["T2","T3","T4","T5"];
+const LOC_NAME = {T2:"Terminal 2",T3:"Terminal 3",T4:"Terminal 4",T5:"Terminal 5"};
+const SERVICES = [
+  {code:"LP-SML", name:"Lost property return: small item", cat:"Lost property", price:5, ref:"Lost property ref"},
+  {code:"LP-ELC", name:"Lost property return: electronics", cat:"Lost property", price:25, ref:"Lost property ref"},
+  {code:"CP-LTK", name:"Car park lost ticket", cat:"Parking", price:30, ref:"Vehicle registration"},
+  {code:"LL-BAG", name:"Left luggage (per bag, 24h)", cat:"Luggage", price:15, ref:"Bag tag", qty:true},
+  {code:"PT-BUG", name:"Porter or buggy service", cat:"Assistance add-on", price:20, ref:"Pick-up point"},
+  {code:"FT-WLK", name:"Walk-up Fast Track", cat:"Security", price:15, ref:"Flight number", qty:true}
+];
+const SVC = Object.fromEntries(SERVICES.map(s => [s.code, s]));
+const METHOD_NAME = {card:"Card", contactless:"Contactless", cash:"Cash", qr:"Passenger's phone"};
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp = (n, d=0) => "£" + Number(n).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const gbp2 = n => gbp(n, 2);
+const pad = n => String(n).padStart(2,"0");
+const dkey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const store = {
+  get(k, f){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch(e){ return f; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
+};
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function pick(r, items, weights){ let x=r()*weights.reduce((a,b)=>a+b,0); for(let i=0;i<items.length;i++){ x-=weights[i]; if(x<=0) return items[i]; } return items[items.length-1]; }
+
+/* ---------- seeded history (fictional) ---------- */
+const NOW = new Date();
+const TODAY = dkey(NOW);
+function seed(){
+  const r = mulberry32(20261211);
+  const hourW = [1,1,1,1,2,5,9,10,9,7,6,6,6,6,7,8,9,9,8,6,5,4,3,2];
+  const svcW = [22,12,14,22,12,18];
+  const locW = [22,25,18,35];
+  const out = [];
+  for (let back=29; back>=0; back--){
+    const d = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()-back);
+    const dow = d.getDay();
+    let n = 62 + Math.round(r()*22) + (dow===5||dow===0 ? 22 : 0) + (dow===6 ? 10 : 0);
+    let seq = 0;
+    for (let i=0;i<n;i++){
+      const hour = pick(r, [...Array(24).keys()], hourW);
+      if (back===0 && hour > NOW.getHours()) continue;
+      const s = pick(r, SERVICES, svcW);
+      const loc = pick(r, LOCATIONS, locW);
+      const qty = s.qty ? (r()<.75?1:2) : 1;
+      let amount = s.price*qty, override=false;
+      if (r()<.012){ amount = Math.round(amount*1.4); override=true; }
+      const method = pick(r, ["card","contactless","cash","qr"], [44,33,13,10]);
+      const rs = r();
+      const status = rs<.02 ? "refunded" : rs<.03 ? "voided" : "completed";
+      const cashVar = method==="cash" && status==="completed" && r()<.06;
+      const ts = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hour, Math.floor(r()*60));
+      out.push({ id:"TX-"+dkey(d).replace(/-/g,"")+"-"+pad(++seq)+pad(i%100), date:dkey(d), hour, dow,
+        location:loc, serviceCode:s.code, quantity:qty, amount, listPrice:s.price*qty, method, status,
+        override, cashVariance:cashVar, reconciled: back>0 && !cashVar, channel: method==="qr"?"passenger":"staff",
+        colleagueId:"STF-"+(1000+Math.floor(r()*40)), createdAt:ts.toISOString(), source:"seed" });
+    }
+  }
+  return out;
+}
+let SEED = seed();
+const all = () => {
+  const exported = new Set(store.get("sp_exported", []));
+  return SEED.concat(store.get("sp_live", [])).map(t => (t.date===TODAY && exported.has(TODAY) && !t.cashVariance) ? {...t, reconciled:true} : t);
+};
+
+/* ---------- simulated API ---------- */
+const apiLog = [];
+function log(method, path, status, ms){
+  apiLog.unshift({t:new Date().toLocaleTimeString("en-GB"), method, path, status, ms});
+  apiLog.length = Math.min(apiLog.length, 40);
+  renderLog();
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function nextSeq(){ const n = store.get("sp_seq", 0)+1; store.set("sp_seq", n); return n; }
+const api = {
+  async getServices(location){
+    const t0=performance.now(); await wait(120);
+    const body = { location: location||"ALL", currency:"GBP", services: SERVICES.map(s=>({code:s.code,name:s.name,category:s.cat,price:s.price})) };
+    log("GET", "/v1/services"+(location?"?location="+location:""), 200, Math.round(performance.now()-t0));
+    return {status:200, body};
+  },
+  async createTransaction(p){
+    const t0=performance.now(); await wait(180);
+    const s = SVC[p.serviceCode];
+    if (!s || !LOCATIONS.includes(p.location)){ log("POST","/v1/transactions",400,Math.round(performance.now()-t0)); return {status:400, body:{error:"VALIDATION_ERROR", message:"Unknown service code or location"}}; }
+    const qty = Math.max(1, Math.min(5, p.quantity||1));
+    const d = new Date();
+    const tx = { id:"TX-"+TODAY.replace(/-/g,"")+"-L"+pad(nextSeq()), date:TODAY, hour:d.getHours(), dow:d.getDay(),
+      location:p.location, serviceCode:s.code, quantity:qty, amount:s.price*qty, listPrice:s.price*qty,
+      reference:p.reference||"", method:p.method, status:"awaiting_payment", override:false, cashVariance:false, reconciled:false,
+      channel: p.method==="qr"?"passenger":"staff", colleagueId:"STF-1042", createdAt:d.toISOString(), source:"live" };
+    log("POST","/v1/transactions",201,Math.round(performance.now()-t0));
+    return {status:201, body:tx};
+  },
+  async createPayment(tx, opts={}){
+    const t0=performance.now(); await wait(650);
+    if (opts.decline){ log("POST","/v1/payments",402,Math.round(performance.now()-t0)); return {status:402, body:{error:"PAYMENT_DECLINED", message:"Declined by issuer. Ask the passenger to try another card or method."}}; }
+    const pay = { id:"PAY-"+Math.random().toString(36).slice(2,10).toUpperCase(), transactionId:tx.id, method:tx.method,
+      providerToken:"tok_"+Math.random().toString(36).slice(2,14), result:"AUTHORISED", amount:tx.amount, currency:"GBP", authorisedAt:new Date().toISOString() };
+    log("POST","/v1/payments",201,Math.round(performance.now()-t0));
+    return {status:201, body:pay};
+  },
+  async sendReceipt(tx, to){
+    const t0=performance.now(); await wait(160);
+    const body = { number:"RCP-"+tx.id.slice(3), transactionId:tx.id, deliveredTo: to || "printed", sentAt:new Date().toISOString() };
+    log("POST","/v1/receipts",201,Math.round(performance.now()-t0));
+    return {status:201, body};
+  },
+  async getRevenue(q={}){
+    const t0=performance.now(); await wait(140);
+    const rows = filterTx(q.days||30, q.location||"ALL").filter(t=>t.status==="completed");
+    const body = { period:{days:q.days||30}, location:q.location||"ALL", currency:"GBP",
+      revenue: rows.reduce((a,t)=>a+t.amount,0), transactions: rows.length,
+      byService: SERVICES.map(s=>({code:s.code, revenue: rows.filter(t=>t.serviceCode===s.code).reduce((a,t)=>a+t.amount,0)})) };
+    log("GET","/v1/reports/revenue?days="+(q.days||30)+"&location="+(q.location||"ALL"),200,Math.round(performance.now()-t0));
+    return {status:200, body};
+  },
+  async exportFinance(date){
+    const t0=performance.now(); await wait(500);
+    const rows = all().filter(t=>t.date===date && t.status==="completed");
+    const ex = new Set(store.get("sp_exported", [])); ex.add(date); store.set("sp_exported", [...ex]);
+    const body = { date, transactionCount: rows.length, total: rows.reduce((a,t)=>a+t.amount,0), status:"DELIVERED",
+      unmatched: rows.filter(t=>t.cashVariance).map(t=>t.id) };
+    log("POST","/v1/finance/exports",201,Math.round(performance.now()-t0));
+    return {status:201, body};
+  }
+};
+function saveLive(tx){ const l = store.get("sp_live", []); const i = l.findIndex(x=>x.id===tx.id); if(i>=0) l[i]=tx; else l.push(tx); store.set("sp_live", l); }
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+function show(id){
+  tabs.forEach(t => { const on = t.id===id; t.setAttribute("aria-selected", on); t.tabIndex = on?0:-1; $("#"+t.getAttribute("aria-controls")).hidden = !on; });
+  if (id==="t-dash") renderDash();
+  if (id==="t-pax") renderPax();
+  if (id==="t-staff") { renderRecent(); }
+  try { history.replaceState(null,"","#"+id.slice(2)); } catch(e){}
+}
+tabs.forEach((t,i) => {
+  t.addEventListener("click", () => show(t.id));
+  t.addEventListener("keydown", e => {
+    if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n = tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length]; n.focus(); show(n.id); }
+  });
+});
+$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; renderStaff(); renderRecent(); renderDash(); renderPax(); });
+
+/* ---------- staff app ---------- */
+const state = { location:"T5", online:true, step:"pick", sel:null, last:null, busy:false };
+const sTerm = $("#sTerminal");
+sTerm.innerHTML = LOCATIONS.map(l=>`<option value="${l}">${LOC_NAME[l]}</option>`).join("");
+sTerm.value = state.location;
+sTerm.addEventListener("change", () => { state.location = sTerm.value; api.getServices(state.location); });
+const netSw = $("#netSw");
+netSw.addEventListener("click", async () => {
+  state.online = !state.online;
+  netSw.setAttribute("aria-checked", state.online);
+  $("#netLbl").textContent = state.online ? "Online" : "Offline";
+  if (state.online) await syncQueue();
+  renderRecent();
+});
+async function syncQueue(){
+  const q = store.get("sp_queue", []);
+  if (!q.length) return;
+  for (const tx of q){
+    const t0=performance.now(); await wait(220);
+    tx.status = "completed"; saveLive(tx);
+    log("POST","/v1/transactions (sync, Idempotency-Key "+tx.id.slice(-6)+")",201,Math.round(performance.now()-t0));
+  }
+  store.set("sp_queue", []);
+}
+
+function renderStaff(){
+  const b = $("#staffBody");
+  if (state.step==="pick" || state.step==="details"){
+    const s = state.sel ? SVC[state.sel] : null;
+    b.innerHTML = `
+      <p class="small muted" style="margin:0 0 10px">1. Choose the service</p>
+      <div class="svc">${SERVICES.map(x=>`<button type="button" data-code="${x.code}" aria-pressed="${x.code===state.sel}"><span class="cat">${esc(x.cat)}</span><span class="nm">${esc(x.name)}</span><span class="pr">${gbp2(x.price)}</span></button>`).join("")}</div>
+      ${s ? `
+      <p class="small muted" style="margin:16px 0 0">2. Add details and take payment</p>
+      <div class="fields">
+        <label>${esc(s.ref)} <input id="fRef" placeholder="Optional"></label>
+        ${s.qty ? `<label>Quantity <select id="fQty">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label>` : `<label>Passenger email for receipt <input id="fEmail" type="email" placeholder="Optional"></label>`}
+        ${s.qty ? `<label>Passenger email for receipt <input id="fEmail" type="email" placeholder="Optional"></label>` : ""}
+      </div>
+      <div class="pay" role="radiogroup" aria-label="Payment method">
+        ${["card","contactless","cash","qr"].map((m,i)=>`<label><input type="radio" name="pm" value="${m}" ${i===0?"checked":""}> ${METHOD_NAME[m]}${m==="qr"?" (QR)":""}</label>`).join("")}
+      </div>
+      <label class="small muted" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="fDecline"> Simulate a declined card (for testing)</label>
+      <div class="totalrow"><span class="muted small">Total</span><span class="amt" id="fTotal">${gbp2(s.price)}</span>
+        <button class="btn primary" id="fGo" type="button">Take payment</button></div>` : ""}
+    `;
+    b.querySelectorAll(".svc button").forEach(x => x.addEventListener("click", () => { state.sel = x.dataset.code; state.step="details"; renderStaff(); }));
+    if (s){
+      const qty = $("#fQty");
+      const upd = () => { const q = qty ? +qty.value : 1; $("#fTotal").textContent = gbp2(s.price*q); const m = (b.querySelector('input[name=pm]:checked')||{}).value; $("#fGo").textContent = m==="qr" ? "Send to passenger's phone" : m==="cash" ? "Record cash payment" : "Take payment"; };
+      qty && qty.addEventListener("change", upd);
+      b.querySelectorAll('input[name=pm]').forEach(r => r.addEventListener("change", upd));
+      $("#fGo").addEventListener("click", takePayment);
+      upd();
+    }
+  } else if (state.step==="done"){
+    const {tx, kind, receipt, msg} = state.last;
+    const s = SVC[tx.serviceCode];
+    if (kind==="ok") b.innerHTML = `<div class="result ok"><h3>✓ Payment approved</h3>
+        <p class="small" style="margin:0">${esc(s.name)} · ${LOC_NAME[tx.location]} · <b>${gbp2(tx.amount)}</b> by ${METHOD_NAME[tx.method]}</p>
+        <p class="small" style="margin:6px 0 0">Transaction <span class="mono">${tx.id}</span> · Receipt <span class="mono">${receipt.number}</span> ${receipt.deliveredTo!=="printed" ? "emailed to "+esc(receipt.deliveredTo) : "printed"}</p></div>
+        <button class="btn" id="again" type="button" style="margin-top:14px">New transaction</button>`;
+    else if (kind==="offline") b.innerHTML = `<div class="result off"><h3>⏳ Saved offline</h3>
+        <p class="small" style="margin:0">${esc(s.name)} · <b>${gbp2(tx.amount)}</b>. The network is unavailable, so this record is stored on the device and will sync automatically when the connection returns. Card payments use the provider's offline store-and-forward limit.</p></div>
+        <button class="btn" id="again" type="button" style="margin-top:14px">New transaction</button>`;
+    else if (kind==="qr") b.innerHTML = `<div class="result ok"><h3>Ask the passenger to scan this code</h3>
+        ${qrSvg(tx.id)}
+        <p class="small" style="margin:0">${esc(s.name)} · <b>${gbp2(tx.amount)}</b> · request <span class="mono">${tx.id}</span></p>
+        <p class="small muted" style="margin:6px 0 0">Open the <b>Passenger view</b> tab to see what the passenger sees.</p></div>
+        <button class="btn" id="again" type="button" style="margin-top:14px">New transaction</button>`;
+    else b.innerHTML = `<div class="result bad"><h3>✕ Payment declined</h3><p class="small" style="margin:0">${esc(msg)}</p></div>
+        <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="again" type="button">Try again</button></div>`;
+    $("#again").addEventListener("click", () => { state.step = kind==="declined" ? "details" : "pick"; if(kind!=="declined") state.sel=null; renderStaff(); });
+  }
+}
+async function takePayment(){
+  if (state.busy) return;
+  state.busy = true; const go = $("#fGo"); go.disabled = true; go.textContent = "Processing…";
+  const s = SVC[state.sel];
+  const method = $('#staffBody input[name=pm]:checked').value;
+  const qty = $("#fQty") ? +$("#fQty").value : 1;
+  const ref = $("#fRef").value.trim();
+  const email = ($("#fEmail")||{value:""}).value.trim();
+  const decline = $("#fDecline").checked;
+  try{
+    if (!state.online){
+      const d = new Date();
+      const tx = { id:"TX-"+TODAY.replace(/-/g,"")+"-L"+pad(nextSeq()), date:TODAY, hour:d.getHours(), dow:d.getDay(), location:state.location,
+        serviceCode:s.code, quantity:qty, amount:s.price*qty, listPrice:s.price*qty, reference:ref, method:method==="qr"?"card":method,
+        status:"pending_sync", override:false, cashVariance:false, reconciled:false, channel:"staff", colleagueId:"STF-1042", createdAt:d.toISOString(), source:"live" };
+      const q = store.get("sp_queue", []); q.push(tx); store.set("sp_queue", q);
+      state.last = {tx, kind:"offline"}; state.step="done";
+    } else {
+      const r = await api.createTransaction({serviceCode:s.code, location:state.location, quantity:qty, reference:ref, method});
+      const tx = r.body;
+      if (method==="qr"){
+        const reqs = store.get("sp_req", []); reqs.push(tx); store.set("sp_req", reqs);
+        state.last = {tx, kind:"qr"}; state.step="done";
+      } else {
+        const p = await api.createPayment(tx, {decline: decline && method!=="cash"});
+        if (p.status!==201){ state.last = {tx, kind:"declined", msg:p.body.message}; state.step="done"; }
+        else {
+          tx.status="completed"; saveLive(tx);
+          const rc = await api.sendReceipt(tx, email);
+          state.last = {tx, kind:"ok", receipt:rc.body}; state.step="done";
+        }
+      }
+    }
+  } finally { state.busy=false; }
+  renderStaff(); renderRecent();
+}
+function renderRecent(){
+  const mine = store.get("sp_live", []).concat(store.get("sp_queue", [])).filter(t=>t.date===TODAY).slice(-8).reverse();
+  $("#recent").innerHTML = mine.length ? mine.map(t=>`<div><span>${esc(SVC[t.serviceCode].name)}<br><span class="muted">${t.location} · ${METHOD_NAME[t.method]} · ${new Date(t.createdAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></span><span style="text-align:right"><b>${gbp2(t.amount)}</b><br>${statusChip(t.status)}</span></div>`).join("") : `<p class="small muted" style="margin:0">Nothing yet. Choose a service to log one.</p>`;
+  const q = store.get("sp_queue", []).length;
+  $("#queueNote").textContent = q ? q+" record(s) waiting to sync. Switch back online to send them." : "";
+}
+function renderLog(){
+  const el = $("#apiLog"); if (!el) return;
+  el.innerHTML = apiLog.length ? apiLog.map(l=>`<div><span class="t">${l.t}</span><span class="m">${l.method}</span><span style="flex:1">${esc(l.path)}</span><span class="${l.status<300?"s2":"s4"}">${l.status}</span><span class="t">${l.ms}ms</span></div>`).join("") : `<div class="t">No calls yet.</div>`;
+}
+function statusChip(st){
+  const m = { completed:["st-good","Completed"], pending_sync:["st-warn","Pending sync"], awaiting_payment:["st-warn","Awaiting payment"],
+    refunded:["st-serious","Refunded"], voided:["st-serious","Voided"], override:["st-warn","Price override"], variance:["st-crit","Cash variance"],
+    matched:["st-good","Matched"], unmatched:["st-crit","Unmatched"], pending:["st-warn","Pending export"] }[st] || ["","—"];
+  const icon = {"st-good":"✓","st-warn":"!","st-serious":"↺","st-crit":"✕"}[m[0]]||"";
+  return `<span class="chip ${m[0]}"><span class="dot" aria-hidden="true"></span>${icon} ${m[1]}</span>`;
+}
+function qrSvg(seedStr){
+  let h=0; for (const c of seedStr) h = (h*31 + c.charCodeAt(0))|0;
+  const r = mulberry32(h), n=21, cells=[];
+  const finder=(x,y)=>{ for(let i=0;i<7;i++)for(let j=0;j<7;j++){ const on = i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4); if(on) cells.push([x+i,y+j]); } };
+  finder(0,0); finder(n-7,0); finder(0,n-7);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){ const inF=(i<8&&j<8)||(i>n-9&&j<8)||(i<8&&j>n-9); if(!inF && r()<.48) cells.push([i,j]); }
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" role="img" aria-label="Illustrative QR code (not scannable)"><rect width="${n}" height="${n}" fill="#fff"/>${cells.map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="#14284b"/>`).join("")}</svg>`;
+}
+
+/* ---------- passenger ---------- */
+const pax = { view:"list", tx:null, receipt:null };
+function renderPax(){
+  const reqs = store.get("sp_req", []);
+  $("#reqList").innerHTML = reqs.length ? reqs.map(t=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(SVC[t.serviceCode].name)} · ${t.location}<br><span class="mono muted">${t.id}</span></span><button class="btn ghost" data-open="${t.id}" type="button" style="padding:6px 10px">Open on phone</button></div>`).join("") : `<p class="muted" style="margin:0">No open requests. Create one in the Staff app with <b>Passenger's phone (QR)</b>, or use the example below.</p>`;
+  $("#reqList").querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { pax.tx = reqs.find(t=>t.id===b.dataset.open); pax.view="pay"; renderPhone(); }));
+  if (pax.view==="list" && reqs.length){ pax.tx = reqs[reqs.length-1]; pax.view="pay"; }
+  if (pax.view==="pay" && !reqs.find(t=>pax.tx && t.id===pax.tx.id)) pax.view = reqs.length ? "pay" : "list";
+  if (pax.view==="pay" && reqs.length && !reqs.find(t=>t.id===pax.tx.id)) pax.tx = reqs[reqs.length-1];
+  renderPhone();
+}
+function renderPhone(){
+  const p = $("#phone");
+  const head = `<div class="phead"><div style="font-weight:700">ServicePoint</div><small>Secure payment · concept</small></div>`;
+  if (pax.view==="pay" && pax.tx){
+    const t = pax.tx, s = SVC[t.serviceCode];
+    p.innerHTML = head + `<div class="pbody">
+      <div class="pcard"><div class="small muted">You're paying for</div><div style="font-weight:700;font-size:17px">${esc(s.name)}</div>
+        <div class="pline"><span class="muted">Location</span><span>${LOC_NAME[t.location]}</span></div>
+        <div class="pline"><span class="muted">Quantity</span><span>${t.quantity}</span></div>
+        <div class="pline"><span class="muted">Request</span><span class="mono">${t.id}</span></div>
+        <div class="big" style="margin-top:6px">${gbp2(t.amount)}</div></div>
+      <label class="small" style="font-weight:600">Email for your receipt (optional)<input id="pEmail" type="email" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:10px"></label>
+      <button class="btn primary" id="pPay" type="button">Pay ${gbp2(t.amount)} (simulated)</button>
+      <p class="small muted" style="margin:0;text-align:center">Card, Apple Pay or Google Pay would be handled by a certified payment provider. No card details are entered in this prototype.</p>
+    </div>`;
+    $("#pPay").addEventListener("click", async () => {
+      const btn = $("#pPay"); btn.disabled = true; btn.textContent = "Processing…";
+      const pay = await api.createPayment(t);
+      if (pay.status===201){
+        t.status="completed"; t.method="qr"; saveLive(t);
+        store.set("sp_req", store.get("sp_req", []).filter(x=>x.id!==t.id));
+        const rc = await api.sendReceipt(t, $("#pEmail") ? $("#pEmail").value.trim() : "");
+        pax.receipt = rc.body; pax.view="done"; renderPax();
+      }
+    });
+  } else if (pax.view==="done" && pax.tx){
+    const t = pax.tx, s = SVC[t.serviceCode], r = pax.receipt;
+    p.innerHTML = head + `<div class="pbody">
+      <div class="pcard" style="text-align:center;background:#ecf8ee;border-color:#bfe6c6"><div style="font-size:34px">✓</div><div style="font-weight:700;font-size:18px">Payment complete</div><div class="small muted">Show this screen to the colleague</div></div>
+      <div class="pcard"><div class="small muted">Receipt</div><div class="mono" style="font-weight:700">${r.number}</div>
+        <div class="pline"><span class="muted">Service</span><span>${esc(s.name)}</span></div>
+        <div class="pline"><span class="muted">Location</span><span>${LOC_NAME[t.location]}</span></div>
+        <div class="pline"><span class="muted">Paid</span><span><b>${gbp2(t.amount)}</b></span></div>
+        <div class="pline"><span class="muted">Date</span><span>${new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</span></div>
+        <div class="pline"><span class="muted">Sent to</span><span>${r.deliveredTo==="printed"?"Not requested":esc(r.deliveredTo)}</span></div></div>
+      <p class="small muted" style="margin:0">Questions or refunds: quote your receipt number at any service desk.</p>
+      <button class="btn ghost" id="pBack" type="button">Done</button>
+    </div>`;
+    $("#pBack").addEventListener("click", () => { pax.view="list"; pax.tx=null; renderPax(); });
+  } else {
+    p.innerHTML = head + `<div class="pbody" style="justify-content:center;text-align:center">
+      <div style="font-size:40px">▦</div><div style="font-weight:700">Scan the code at the desk</div>
+      <p class="small muted" style="margin:0">Nothing to pay right now. Create a request in the Staff app with <b>Passenger's phone (QR)</b>.</p></div>`;
+  }
+}
+$("#demoReq").addEventListener("click", async () => {
+  const r = await api.createTransaction({serviceCode:"LP-ELC", location:"T5", quantity:1, reference:"LP-58213", method:"qr"});
+  const reqs = store.get("sp_req", []); reqs.push(r.body); store.set("sp_req", reqs);
+  pax.tx = r.body; pax.view="pay"; renderPax();
+});
+
+/* ---------- dashboard ---------- */
+const dash = { days:30, loc:"ALL", tables:{} };
+const fT = $("#fTerminal");
+fT.innerHTML = `<option value="ALL">All locations</option>` + LOCATIONS.map(l=>`<option value="${l}">${LOC_NAME[l]}</option>`).join("");
+fT.addEventListener("change", () => { dash.loc = fT.value; renderDash(); });
+$("#fPeriod").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  dash.days = +b.dataset.v; $("#fPeriod").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderDash();
+}));
+document.querySelectorAll("[data-table]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.table; dash.tables[k] = !dash.tables[k]; b.textContent = dash.tables[k] ? "View as chart" : "View as table"; renderDash();
+}));
+function periodStart(days){ const d = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()-(days-1)); return dkey(d); }
+function filterTx(days, loc){ const from = periodStart(days); return all().filter(t => t.date>=from && (loc==="ALL"||t.location===loc) && t.status!=="awaiting_payment" && t.status!=="pending_sync"); }
+
+function renderDash(){
+  const rows = filterTx(dash.days, dash.loc);
+  const done = rows.filter(t=>t.status==="completed");
+  const rev = done.reduce((a,t)=>a+t.amount,0);
+  const cardShare = done.length ? done.filter(t=>t.method!=="cash").length/done.length : 0;
+  const unrec = done.filter(t=>!t.reconciled).reduce((a,t)=>a+t.amount,0);
+  const refunds = rows.filter(t=>t.status==="refunded").reduce((a,t)=>a+t.amount,0);
+  const pLabel = dash.days===1 ? "today" : "last "+dash.days+" days";
+  $("#kpis").innerHTML = [
+    ["Revenue", gbp(rev), pLabel],
+    ["Transactions", done.length.toLocaleString("en-GB"), "completed"],
+    ["Average value", gbp2(done.length? rev/done.length:0), "per transaction"],
+    ["Card and digital", Math.round(cardShare*100)+"%", "of transactions (rest cash)"],
+    ["Not yet reconciled", gbp(unrec), refunds ? "Refunds: "+gbp(refunds) : "with Finance"]
+  ].map(k=>`<div><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+
+  // trend
+  const days = []; for (let i=dash.days-1;i>=0;i--){ const d=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-i); days.push(dkey(d)); }
+  const trend = days.map(k => ({k, v: done.filter(t=>t.date===k).reduce((a,t)=>a+t.amount,0), n: done.filter(t=>t.date===k).length}));
+  if (dash.days===1){
+    const hrs = [...Array(NOW.getHours()+1).keys()].map(h=>({k:pad(h)+":00", v: done.filter(t=>t.hour===h).reduce((a,t)=>a+t.amount,0), n: done.filter(t=>t.hour===h).length}));
+    drawLine("#cTrend", hrs, x=>x.k, true);
+  } else drawLine("#cTrend", trend, x=>new Date(x.k).toLocaleDateString("en-GB",{day:"numeric",month:"short"}), false);
+  $("#trendTitle").textContent = dash.days===1 ? "Revenue by hour, today so far" : "Revenue by day";
+  $("#trendCap").textContent = dash.days===1 ? "Completed transactions, £" : "Completed transactions, £. Today shows activity so far.";
+  $("#cTrend").hidden = !!dash.tables.trend; $("#tTrend").hidden = !dash.tables.trend;
+  if (dash.tables.trend) $("#tTrend").innerHTML = `<div style="max-height:300px;overflow:auto"><table><thead><tr><th>${dash.days===1?"Hour":"Date"}</th><th class="num">Transactions</th><th class="num">Revenue</th></tr></thead><tbody>${(dash.days===1? [...Array(NOW.getHours()+1).keys()].map(h=>({k:pad(h)+":00", v: done.filter(t=>t.hour===h).reduce((a,t)=>a+t.amount,0), n: done.filter(t=>t.hour===h).length})) : trend).map(r=>`<tr><td>${dash.days===1?r.k:new Date(r.k).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</td><td class="num">${r.n}</td><td class="num">${gbp(r.v)}</td></tr>`).join("")}</tbody></table></div>`;
+
+  // by service / location
+  const bySvc = SERVICES.map(s=>({label:s.name, v: done.filter(t=>t.serviceCode===s.code).reduce((a,t)=>a+t.amount,0), n: done.filter(t=>t.serviceCode===s.code).length})).sort((a,b)=>b.v-a.v);
+  drawBars("#cSvc", bySvc);
+  const locs = dash.loc==="ALL" ? LOCATIONS : [dash.loc];
+  drawBars("#cTerm", locs.map(l=>({label:LOC_NAME[l], v: done.filter(t=>t.location===l).reduce((a,t)=>a+t.amount,0), n: done.filter(t=>t.location===l).length})).sort((a,b)=>b.v-a.v));
+
+  // heatmap: avg transactions per hour by weekday
+  const hdone = filterTx(30, dash.loc).filter(t=>t.status==="completed");
+  const dayCount = {}; for (let i=1;i<30;i++){ const w=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-i).getDay(); dayCount[w]=(dayCount[w]||0)+1; }
+  const grid = [1,2,3,4,5,6,0].map(w => [...Array(24).keys()].map(h => { const c = hdone.filter(t=>t.dow===w && t.hour===h && t.date!==TODAY).length; return dayCount[w] ? c/dayCount[w] : 0; }));
+  drawHeat("#cHeat", grid);
+
+  // reconciliation
+  const matched = done.filter(t=>t.reconciled), pendingToday = done.filter(t=>!t.reconciled && !t.cashVariance), unmatched = done.filter(t=>t.cashVariance);
+  const sum = a => a.reduce((x,t)=>x+t.amount,0);
+  const exported = new Set(store.get("sp_exported", [])).has(TODAY);
+  $("#recon").innerHTML = `<table><tbody>
+    <tr><td>${statusChip("matched")}</td><td class="num">${matched.length}</td><td class="num">${gbp2(sum(matched))}</td></tr>
+    <tr><td>${statusChip("pending")}</td><td class="num">${pendingToday.length}</td><td class="num">${gbp2(sum(pendingToday))}</td></tr>
+    <tr><td>${statusChip("unmatched")}</td><td class="num">${unmatched.length}</td><td class="num">${gbp2(sum(unmatched))}</td></tr>
+    </tbody></table>
+    <p class="small muted" style="margin:10px 0">Each day's completed transactions are exported to the finance system overnight. Today's export ${exported?"<b>has run</b>":"has not run yet"}.</p>
+    <button class="btn ghost" id="runExport" type="button" ${exported?"disabled":""}>Run today's finance export now</button>
+    <div id="exportRes"></div>`;
+  const rb = $("#runExport");
+  rb && rb.addEventListener("click", async () => { rb.disabled=true; rb.textContent="Exporting…"; const r = await api.exportFinance(TODAY); renderDash(); $("#exportRes").innerHTML = `<pre>${esc(JSON.stringify(r.body,null,2))}</pre>`; });
+
+  // exceptions
+  const exc = rows.filter(t=>t.status==="refunded"||t.status==="voided"||t.override||t.cashVariance).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  $("#exc").innerHTML = exc.length ? `<table><thead><tr><th>When</th><th>What</th><th>Type</th><th class="num">£</th></tr></thead><tbody>${exc.map(t=>`<tr><td>${new Date(t.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}<br><span class="muted">${t.location}</span></td><td>${esc(SVC[t.serviceCode].name)}<br><span class="mono muted">${t.colleagueId}</span></td><td>${statusChip(t.cashVariance?"variance":t.override?"override":t.status)}</td><td class="num">${gbp2(t.amount)}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">No exceptions in this period.</p>`;
+}
+
+/* ---------- charts (plain SVG) ---------- */
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8), y = Math.min(e.clientY+14, innerHeight-tip.offsetHeight-8); tip.style.left = x+"px"; tip.style.top = y+"px"; }
+function hideTip(){ tip.style.opacity = 0; }
+function niceMax(v){ if (v<=0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+
+function drawLine(sel, data, fmt, hourly){
+  const W=1100, H=260, L=56, R=16, T=14, B=30;
+  const max = niceMax(Math.max(...data.map(d=>d.v)));
+  const x = i => L + (data.length===1 ? (W-L-R)/2 : i*(W-L-R)/(data.length-1));
+  const y = v => T + (H-T-B) * (1 - v/max);
+  const ticks = [0,.25,.5,.75,1].map(f=>f*max);
+  const path = data.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(d.v).toFixed(1)).join("");
+  const area = path + `L${x(data.length-1)},${y(0)}L${x(0)},${y(0)}Z`;
+  const every = Math.ceil(data.length/ (hourly?12:8));
+  const el = $(sel);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue trend line chart">
+    ${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e9edf3"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#66718a">${gbp(t)}</text>`).join("")}
+    ${data.map((d,i)=> (i%every===0 && (data.length-1-i>=every*0.6 || i===data.length-1)) || i===data.length-1 ? `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#66718a">${esc(fmt(d))}</text>` : "").join("")}
+    <path d="${area}" fill="#257de0" opacity=".08"/>
+    <path d="${path}" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+    <line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#9aa4b8" stroke-dasharray="3 3" opacity="0"/>
+    <circle id="xd" r="5" fill="#257de0" stroke="#fff" stroke-width="2" opacity="0"/>
+    <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>
+  </svg>`;
+  const svg = el.querySelector("svg"), hit = el.querySelector("#hit"), xh = el.querySelector("#xh"), xd = el.querySelector("#xd");
+  hit.addEventListener("mousemove", e => {
+    const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(data.length-1, Math.round((px-L)/((W-L-R)/Math.max(1,data.length-1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("opacity", 1);
+    xd.setAttribute("cx", x(i)); xd.setAttribute("cy", y(data[i].v)); xd.setAttribute("opacity", 1);
+    showTip(e, `<b>${esc(hourly ? data[i].k : new Date(data[i].k).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b>${gbp(data[i].v)} · ${data[i].n} transactions`);
+  });
+  hit.addEventListener("mouseleave", () => { xh.setAttribute("opacity",0); xd.setAttribute("opacity",0); hideTip(); });
+}
+function drawBars(sel, data){
+  const rowH = 34, W = 580, L = 236, R = 70, H = data.length*rowH + 8;
+  const max = Math.max(1, ...data.map(d=>d.v));
+  const w = v => (W-L-R) * v/max;
+  const bar = (x0,y0,len,h) => { const r = Math.min(4, len); return len<=0 ? "" : `M${x0},${y0}H${x0+len-r}Q${x0+len},${y0} ${x0+len},${y0+r}V${y0+h-r}Q${x0+len},${y0+h} ${x0+len-r},${y0+h}H${x0}Z`; };
+  $(sel).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal bar chart">
+    ${data.map((d,i)=>{ const y0 = 4 + i*rowH, h = rowH-12;
+      return `<g class="b" data-i="${i}"><rect x="0" y="${y0-4}" width="${W}" height="${rowH}" fill="transparent"/>
+        <text x="${L-10}" y="${y0+h/2+4}" text-anchor="end" font-size="12.5" fill="#3d4a63">${esc(d.label.length>34?d.label.slice(0,33)+"…":d.label)}</text>
+        <line x1="${L}" x2="${L}" y1="${y0-2}" y2="${y0+h+2}" stroke="#c9d1de"/>
+        <path d="${bar(L,y0,w(d.v),h)}" fill="#257de0"/>
+        <text x="${L+w(d.v)+6}" y="${y0+h/2+4}" font-size="12.5" fill="#14284b" font-weight="600">${gbp(d.v)}</text></g>`; }).join("")}
+  </svg>`;
+  $(sel).querySelectorAll("g.b").forEach(g => {
+    const d = data[+g.dataset.i];
+    g.addEventListener("mousemove", e => showTip(e, `<b>${esc(d.label)}</b>${gbp(d.v)} · ${d.n} transactions`));
+    g.addEventListener("mouseleave", hideTip);
+  });
+}
+function drawHeat(sel, grid){
+  const ramp = ["#f1f4f9","#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+  const max = Math.max(...grid.flat(), 0.0001);
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const cw = 40, ch = 26, L = 44, T = 20, W = L + 24*cw + 4, H = T + 7*ch + 6;
+  const col = v => v<=0 ? ramp[0] : ramp[Math.min(7, 1 + Math.floor((v/max)*6.999))];
+  $(sel).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Heatmap of average transactions by hour and weekday">
+    ${[...Array(24).keys()].map(h=> h%3===0 ? `<text x="${L+h*cw+cw/2}" y="${T-6}" text-anchor="middle" font-size="11" fill="#66718a">${pad(h)}:00</text>` : "").join("")}
+    ${grid.map((row,ri)=>`<text x="${L-8}" y="${T+ri*ch+ch/2+4}" text-anchor="end" font-size="11.5" fill="#3d4a63">${days[ri]}</text>` +
+      row.map((v,h)=>`<rect class="hc" data-r="${ri}" data-h="${h}" x="${L+h*cw+1}" y="${T+ri*ch+1}" width="${cw-2}" height="${ch-2}" rx="3" fill="${col(v)}"/>`).join("")).join("")}
+  </svg>
+  <div class="legendseq">Fewer ${ramp.slice(1).map(c=>`<span class="sw" style="background:${c}"></span>`).join("")} More transactions</div>`;
+  $(sel).querySelectorAll(".hc").forEach(c => {
+    const v = grid[+c.dataset.r][+c.dataset.h];
+    c.addEventListener("mousemove", e => showTip(e, `<b>${days[+c.dataset.r]} ${pad(+c.dataset.h)}:00–${pad(+c.dataset.h+1)}:00</b>${v.toFixed(1)} transactions on average`));
+    c.addEventListener("mouseleave", hideTip);
+  });
+}
+
+/* ---------- API page ---------- */
+const EPS = [
+  {v:"GET", p:"/v1/services?location=T5", d:"Service catalogue and prices for a location",
+   req:null, run: () => api.getServices("T5")},
+  {v:"POST", p:"/v1/transactions", d:"Log a service (colleague device or passenger request)",
+   req:{serviceCode:"LP-ELC", location:"T5", quantity:1, reference:"LP-58213", method:"card"},
+   run: () => api.createTransaction({serviceCode:"LP-ELC", location:"T5", quantity:1, reference:"LP-58213", method:"card"})},
+  {v:"POST", p:"/v1/payments", d:"Authorise payment through the payment provider",
+   req:{transactionId:"TX-20261214-L01", method:"card", providerToken:"tok_…", amount:25.00, currency:"GBP"},
+   run: async () => { const t = (await api.createTransaction({serviceCode:"CP-LTK", location:"T3", quantity:1, method:"card"})).body; return api.createPayment(t); }},
+  {v:"POST", p:"/v1/receipts", d:"Send an e-receipt by email or SMS",
+   req:{transactionId:"TX-20261214-L01", deliverTo:"passenger@example.com"},
+   run: async () => { const t = (await api.createTransaction({serviceCode:"LL-BAG", location:"T2", quantity:2, method:"contactless"})).body; return api.sendReceipt(t, "passenger@example.com"); }},
+  {v:"GET", p:"/v1/reports/revenue?days=7&location=ALL", d:"Revenue summary for dashboards",
+   req:null, run: () => api.getRevenue({days:7, location:"ALL"})},
+  {v:"POST", p:"/v1/finance/exports", d:"Daily export to the finance system",
+   req:{date:"YYYY-MM-DD"}, run: () => api.exportFinance(TODAY)}
+];
+$("#eps").innerHTML = EPS.map((e,i)=>`<details class="ep"${i===1?" open":""}>
+  <summary><span class="verb v-${e.v.toLowerCase()}">${e.v}</span><span class="path">${esc(e.p)}</span><span class="desc">${esc(e.d)}</span></summary>
+  <div class="body">
+    <div><div class="small muted">Request</div><pre>${e.req ? esc(JSON.stringify(e.req,null,2)) : "No body. Query parameters only."}</pre>
+      <button class="btn ghost try" data-ep="${i}" type="button">Try it</button></div>
+    <div><div class="small muted">Response</div><pre id="resp${i}">Press "Try it" to call the simulated API.</pre></div>
+  </div></details>`).join("");
+document.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", async () => {
+  const i = +b.dataset.ep; b.disabled = true; $("#resp"+i).textContent = "Calling…";
+  const r = await EPS[i].run();
+  let body = r.body;
+  if (body && body.services) body = {...body, services: body.services.slice(0,3).concat([{"…":"3 more"}])};
+  $("#resp"+i).textContent = "HTTP " + r.status + "\n" + JSON.stringify(body, null, 2);
+  b.disabled = false;
+}));
+
+/* ---------- init ---------- */
+renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
+const start = (location.hash||"").slice(1);
+const map = {overview:"t-overview", staff:"t-staff", pax:"t-pax", dash:"t-dash", api:"t-api"};
+show(map[start] || "t-overview");
+})();
+</script>
+</body>
+</html>
