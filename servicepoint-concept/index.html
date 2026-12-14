@@ -167,6 +167,36 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .demo>div:last-child{border-bottom:0;padding-bottom:0}
 .demo .btn{align-self:flex-start;padding:8px 12px}
 
+/* info panels */
+.info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
+.info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
+.info summary::-webkit-details-marker{display:none}
+.info .ii{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-style:italic;font-family:Georgia,serif;flex:none}
+.info .tog{margin-left:auto;color:var(--acc-ink);font-weight:600}
+.info:not([open]) .tog::before{content:"Show"} .info:not([open]) .tog{font-size:0} .info:not([open]) .tog::before{font-size:13px}
+.ibody{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr;gap:22px;padding:4px 18px 16px;border-top:1px solid var(--line)}
+.ibody h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc-ink);margin:12px 0 6px}
+.ibody p,.ibody li{font-size:13.5px;color:var(--ink-2);margin:0}
+.ibody ul,.ibody ol{margin:0;padding-left:18px}
+.ibody li{margin-bottom:4px}
+/* help */
+.helpdoc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:64px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.toc a{color:var(--ink-2);text-decoration:none;padding:3px 6px;border-radius:6px}
+.toc a:hover{background:var(--acc-bg);color:var(--acc-ink)}
+.hbody{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;max-width:900px}
+.hbody h1{font-size:28px;margin:6px 0 8px}
+.hbody h2{font-size:20px;margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:70px}
+.hbody h3{font-size:15.5px;margin:16px 0 6px}
+.hbody p,.hbody li{color:var(--ink-2)}
+.hbody ol,.hbody ul{padding-left:20px}
+.hbody li{margin-bottom:4px}
+.hbody table{margin:8px 0}
+.faq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:8px 0 0}
+@media (max-width:980px){.ibody,.helpdoc{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
+
 /* architecture */
 .arch{display:flex;flex-direction:column;gap:6px;margin-top:18px}
 .layer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -240,6 +270,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1">Revenue dashboard</button>
   <button class="tab" role="tab" id="t-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API</button>
   <button class="tab" role="tab" id="t-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Architecture</button>
+  <button class="tab" role="tab" id="t-help" aria-controls="p-help" aria-selected="false" tabindex="-1">Help</button>
   <span class="spacer"></span>
   <button class="reset" id="resetDemo" type="button">Reset demo data</button>
  </div>
@@ -412,6 +443,27 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= STAFF ================= -->
 <section class="panel" id="p-staff" role="tabpanel" aria-labelledby="t-staff" hidden>
+ <details class="info" open>
+  <summary><span class="ii" aria-hidden="true">i</span><span><b>About the Staff app</b><span class="muted small"> · purpose, capabilities and what to try</span></span><span class="tog small">Hide</span></summary>
+  <div class="ibody">
+   <div><h4>Purpose</h4><p>A simple handheld tool for airport staff to <b>record, charge for and receipt small on-site services</b> in a few taps, replacing paper logs and cash tins. Every service becomes a digital record that Finance and managers can see.</p>
+    <h4>What we're trying to achieve</h4><ul><li>Every service recorded, with no revenue lost</li><li>Card and digital payment, not cash</li><li>A receipt for every passenger</li><li>No manual re-keying for Finance</li></ul></div>
+   <div><h4>Capabilities</h4><ul>
+    <li><b>Location-aware pricing:</b> choose the terminal and the correct price appears</li>
+    <li><b>Service catalogue:</b> lost property, car park lost ticket, left luggage, porter, walk-up Fast Track</li>
+    <li><b>Four ways to pay:</b> card, contactless, cash (recorded) or the passenger's own phone by QR</li>
+    <li><b>E-receipts:</b> emailed instantly, or printed</li>
+    <li><b>Offline mode:</b> keeps working if Wi-Fi drops and syncs later without double charging</li>
+    <li><b>Declined payments:</b> clear message and retry</li>
+    <li><b>Audit trail:</b> every record tagged with staff ID, location and time</li></ul></div>
+   <div><h4>Try it</h4><ol>
+    <li>Choose <b>Lost property return: electronics</b>, add an email, then <b>Take payment</b>. Watch the <b>API activity</b> panel.</li>
+    <li>Choose <b>Left luggage</b> and pay by <b>Passenger's phone (QR)</b>, then open <b>Passenger view</b>.</li>
+    <li>Switch <b>Offline</b>, log a service, then switch back <b>Online</b> to see it sync.</li>
+    <li>Tick <b>Simulate a declined card</b> to see how errors are handled.</li>
+    <li>Open the <b>Revenue dashboard</b> and choose <b>Today</b> to see your transactions.</li></ol></div>
+  </div>
+ </details>
  <div class="staff">
   <div class="device">
    <div class="screen">
@@ -443,6 +495,23 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= PASSENGER ================= -->
 <section class="panel" id="p-pax" role="tabpanel" aria-labelledby="t-pax" hidden>
+ <details class="info" open>
+  <summary><span class="ii" aria-hidden="true">i</span><span><b>About the Passenger app</b><span class="muted small"> · purpose, capabilities and what to try</span></span><span class="tog small">Hide</span></summary>
+  <div class="ibody">
+   <div><h4>Purpose</h4><p>One front door for passengers who need help: <b>report a lost item, follow a checked bag to the reclaim belt, and pay for a service</b>, with notifications so passengers don't have to chase.</p></div>
+   <div><h4>Capabilities</h4><ul>
+    <li><b>Lost item reports</b> with progress tracking, automatic matching and a collection code</li>
+    <li><b>Bag tracking</b> from check-in to the reclaim belt, joining airline, ground handler and airport data</li>
+    <li><b>Missed-connection alerts</b> with hand-over to the airline's delayed-bag process</li>
+    <li><b>QR payments</b> with an instant e-receipt, no app download needed</li>
+    <li><b>Notifications</b> for every important update</li></ul></div>
+   <div><h4>Try it</h4><ol>
+    <li><b>Report a lost item</b> on the phone, then click <b>Log a matching found item</b>, confirm and pay.</li>
+    <li>Click <b>Next baggage event</b> until the bag is on <b>Belt 7</b>.</li>
+    <li><b>Reset bag</b>, click Next once, then <b>Bag missed its connection</b>.</li>
+    <li>Tap the <b>bell</b> to see all notifications.</li></ol></div>
+  </div>
+ </details>
  <div class="pax">
   <div class="phone"><div class="screen" id="phone"></div></div>
   <div>
@@ -483,6 +552,23 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= DASHBOARD ================= -->
 <section class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash" hidden>
+ <details class="info" open>
+  <summary><span class="ii" aria-hidden="true">i</span><span><b>About the Revenue dashboard</b><span class="muted small"> · purpose, capabilities and what to try</span></span><span class="tog small">Hide</span></summary>
+  <div class="ibody">
+   <div><h4>Purpose</h4><p>A live view for <b>managers and Finance</b> of what was earned, where and when, and whether it is reconciled, replacing month-end spreadsheets.</p></div>
+   <div><h4>Capabilities</h4><ul>
+    <li><b>Headline numbers:</b> revenue, transactions, average value, card share, unreconciled amount</li>
+    <li><b>Trends</b> by day (or by hour for today)</li>
+    <li><b>Revenue by service and location</b></li>
+    <li><b>Peak-hours heatmap</b> to plan staffing</li>
+    <li><b>Reconciliation</b> and the daily Finance export</li>
+    <li><b>Exceptions</b> to review: refunds, voids, price overrides, cash variances</li></ul></div>
+   <div><h4>Try it</h4><ol>
+    <li>Switch between <b>Today</b>, <b>7 days</b> and <b>30 days</b>, and filter by terminal.</li>
+    <li>Hover over the charts for details, or <b>View as table</b>.</li>
+    <li>Choose <b>Today</b> and click <b>Run today's finance export now</b>.</li></ol></div>
+  </div>
+ </details>
  <div class="filters">
   <div class="seg" role="group" aria-label="Period" id="fPeriod">
    <button type="button" data-v="1" aria-pressed="false">Today</button>
@@ -568,6 +654,124 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   </div>
  </div>
 </section>
+<!-- ================= HELP ================= -->
+<section class="panel" id="p-help" role="tabpanel" aria-labelledby="t-help" hidden>
+ <div class="helpdoc">
+  <nav class="toc" aria-label="Help contents">
+   <b>Help contents</b>
+   <a href="#h-start">Getting started</a><a href="#h-staff">Staff app</a><a href="#h-pax">Passenger app</a><a href="#h-dash">Revenue dashboard</a><a href="#h-api">API and architecture</a><a href="#h-demo">Demo walkthrough</a><a href="#h-faq">FAQs</a><a href="#h-gloss">Glossary</a>
+  </nav>
+  <article class="hbody">
+   <span class="kicker">Help guide</span>
+   <h1>ServicePoint help guide</h1>
+   <p class="muted">How each part of the ServicePoint concept works, who it's for and how to use it. This is a concept prototype: all services, prices and figures are illustrative and payments are simulated.</p>
+
+   <h2 id="h-start">Getting started</h2>
+   <p>ServicePoint has three parts that work together:</p>
+   <table><thead><tr><th>Part</th><th>Who uses it</th><th>What it's for</th></tr></thead><tbody>
+    <tr><td><b>Staff app</b></td><td>Airport staff at service desks</td><td>Record a service, take payment and send a receipt</td></tr>
+    <tr><td><b>Passenger app</b></td><td>Passengers</td><td>Report lost items, track a checked bag, pay on their own phone</td></tr>
+    <tr><td><b>Revenue dashboard</b></td><td>Managers and Finance</td><td>See revenue, demand and reconciliation in one place</td></tr>
+   </tbody></table>
+   <p class="small muted">Everything you do is saved in your browser only. Use <b>Reset demo data</b> (top right) to start again.</p>
+
+   <h2 id="h-staff">Staff app</h2>
+   <h3>What it does</h3>
+   <p>Lets staff record a paid service and take payment in a few taps, so every service has a digital record, a receipt and an audit trail.</p>
+   <h3>How to record a service and take payment</h3>
+   <ol>
+    <li>Check the <b>Location</b> at the top is your terminal. Prices are set per location.</li>
+    <li>Choose the <b>service</b>. The price appears automatically.</li>
+    <li>Add the <b>reference</b> (for example a lost property reference or vehicle registration), the <b>quantity</b> if needed, and the passenger's <b>email</b> for a receipt.</li>
+    <li>Choose how the passenger pays: <b>Card</b>, <b>Contactless</b>, <b>Cash</b> or <b>Passenger's phone (QR)</b>.</li>
+    <li>Select <b>Take payment</b>. When it's approved you'll see the transaction and receipt numbers.</li>
+   </ol>
+   <h3>Paying on the passenger's phone (QR)</h3>
+   <p>Choose <b>Passenger's phone (QR)</b>. A QR code appears; the passenger scans it, sees the service and price, and pays on their own phone. Useful when a card terminal isn't available.</p>
+   <h3>If the network drops</h3>
+   <p>The switch at the top right shows <b>Online</b> or <b>Offline</b>. Offline, the app saves each record on the device and shows <b>Pending sync</b>. When the connection returns, records sync automatically. Each record carries a unique key, so it is never charged twice.</p>
+   <h3>If a payment is declined</h3>
+   <p>You'll see a clear message. Ask the passenger to try another card or payment method, then select <b>Try again</b>.</p>
+   <h3>Panels beside the device</h3>
+   <ul><li><b>Logged at this device today:</b> your recent transactions and their status.</li><li><b>API activity:</b> the system calls behind each action, for technical teams.</li></ul>
+
+   <h2 id="h-pax">Passenger app</h2>
+   <h3>What it does</h3>
+   <p>Gives passengers one place to get help and updates, so they don't have to queue at desks or chase for news.</p>
+   <h3>Report a lost item</h3>
+   <ol>
+    <li>Tap <b>Report a lost item</b> and say what it is, where and when you lost it, and an email for updates.</li>
+    <li>Follow progress: <b>Reported → Searching → Possible match → Confirmed and paid → Ready to collect</b>.</li>
+    <li>When a matching item is handed in, you get a notification. Check it's yours and pay the collection fee.</li>
+    <li>Show your <b>collection code</b> and photo ID at the lost property office.</li>
+   </ol>
+   <p class="small muted">Left something on the plane? Contact your airline. Items found on board are handled by the airline.</p>
+   <h3>Track my bag</h3>
+   <p>Follow your checked bag: <b>checked in → loaded → landed → unloaded → on reclaim belt</b>. You're told which belt to go to. If your bag misses a connection, you're told before you wait at the belt and can report it to your airline in one tap.</p>
+   <h3>Pay for a service</h3>
+   <p>Scan the QR code shown by staff, check the service and price, and pay. You get an instant e-receipt.</p>
+   <h3>Notifications</h3>
+   <p>Tap the <b>bell</b> to see all updates. A red number shows unread notifications.</p>
+   <h3>Who provides each update</h3>
+   <table><tbody>
+    <tr><td>Lost item reports and matching</td><td>Airport lost property service</td></tr>
+    <tr><td>Bag checked in, loaded, unloaded</td><td>Airline and ground handler</td></tr>
+    <tr><td>Reclaim belt number</td><td>Airport operations</td></tr>
+    <tr><td>Delayed bag claims</td><td>Airline</td></tr>
+    <tr><td>Payments</td><td>Certified payment provider</td></tr>
+   </tbody></table>
+
+   <h2 id="h-dash">Revenue dashboard</h2>
+   <h3>What it does</h3>
+   <p>Shows managers and Finance what was earned, where, when and whether it has been reconciled.</p>
+   <table><thead><tr><th>Section</th><th>What it tells you</th></tr></thead><tbody>
+    <tr><td><b>Headline numbers</b></td><td>Revenue, number of transactions, average value, share paid by card or digital, amount not yet reconciled.</td></tr>
+    <tr><td><b>Revenue by day</b></td><td>The trend over time. With <b>Today</b> selected it shows revenue by hour so far.</td></tr>
+    <tr><td><b>Revenue by service / location</b></td><td>Which services and terminals earn most.</td></tr>
+    <tr><td><b>When are we busiest?</b></td><td>Average transactions by hour and day of the week. Darker means busier. Use it to plan staffing.</td></tr>
+    <tr><td><b>Reconciliation</b></td><td>Matched with Finance, pending export, or unmatched. <b>Run today's finance export now</b> sends today's transactions.</td></tr>
+    <tr><td><b>Exceptions</b></td><td>Refunds, voids, price overrides and cash variances that need a manager to review.</td></tr>
+   </tbody></table>
+   <p>Use the <b>Today / 7 days / 30 days</b> buttons and the location filter at the top. Hover over charts for details, or select <b>View as table</b>.</p>
+
+   <h2 id="h-api">API and architecture</h2>
+   <p>The <b>API</b> tab is the contract between the apps, the dashboard and other systems. Each endpoint has an example request and a <b>Try it</b> button. The <b>Architecture</b> tab shows how the service could be built for real, in five layers, with example technology and the reason for each choice.</p>
+
+   <h2 id="h-demo">Demo walkthrough (about 5 minutes)</h2>
+   <ol>
+    <li><b>Overview:</b> the problem statement and why act now.</li>
+    <li><b>Staff app:</b> log a lost property return and take payment; point out the API activity.</li>
+    <li><b>Staff app:</b> send a left luggage payment to the passenger's phone (QR).</li>
+    <li><b>Passenger view:</b> pay the request; then report a lost item, log a match, confirm and pay.</li>
+    <li><b>Passenger view:</b> track a bag to Belt 7; show a missed connection.</li>
+    <li><b>Revenue dashboard:</b> choose Today, show the new transactions, the heatmap and the finance export.</li>
+    <li><b>Architecture:</b> how it would be built, and "reuse before buy, buy before build".</li>
+   </ol>
+
+   <h2 id="h-faq">FAQs</h2>
+   <details class="faq"><summary>Is this a real system?</summary><p>No. It's a concept prototype to explore requirements. Data is illustrative and payments are simulated.</p></details>
+   <details class="faq"><summary>Where is card data stored?</summary><p>Nowhere in ServicePoint. A certified payment provider handles card details and returns a token, which keeps the service outside most PCI DSS scope.</p></details>
+   <details class="faq"><summary>What happens if the Wi-Fi drops?</summary><p>The staff app keeps working offline and syncs later. A unique key on each record prevents double charging.</p></details>
+   <details class="faq"><summary>Who owns the bag tracking data?</summary><p>Airlines and ground handlers. The airport provides the reclaim belt. The app joins these up for the passenger, which needs data-sharing agreements with each organisation.</p></details>
+   <details class="faq"><summary>Can a passenger get a refund?</summary><p>In the full design, staff refund or void a transaction with a reason, and it appears in the dashboard's exceptions list. This prototype shows example exceptions in the dashboard; the refund screen itself is planned for a later phase.</p></details>
+   <details class="faq"><summary>Why a static web prototype?</summary><p>To test the idea and requirements quickly and cheaply. A production build would follow the organisation's architecture and security standards.</p></details>
+
+   <h2 id="h-gloss">Glossary</h2>
+   <table><tbody>
+    <tr><td><b>Reconciliation</b></td><td>Checking that recorded transactions match the money received.</td></tr>
+    <tr><td><b>Finance export</b></td><td>The daily file or feed of transactions sent to the finance system.</td></tr>
+    <tr><td><b>Exception</b></td><td>A transaction needing review: refund, void, price override or cash variance.</td></tr>
+    <tr><td><b>Idempotency key</b></td><td>A unique key on each request so retries never create duplicates.</td></tr>
+    <tr><td><b>PCI DSS</b></td><td>The security standard for handling card payments.</td></tr>
+    <tr><td><b>API</b></td><td>The agreed way for systems to talk to each other.</td></tr>
+    <tr><td><b>Ground handler</b></td><td>Company that loads and unloads aircraft and bags for airlines.</td></tr>
+    <tr><td><b>Reclaim belt</b></td><td>The carousel in arrivals where checked bags are collected.</td></tr>
+    <tr><td><b>MVP</b></td><td>Minimum viable product: the smallest version that delivers value.</td></tr>
+   </tbody></table>
+  </article>
+ </div>
+</section>
+
 <!-- ================= ARCHITECTURE ================= -->
 <section class="panel" id="p-arch" role="tabpanel" aria-labelledby="t-arch" hidden>
  <span class="kicker">Potential technical architecture · for discussion</span>
@@ -1383,7 +1587,7 @@ document.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", 
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
-const map = {overview:"t-overview", staff:"t-staff", pax:"t-pax", dash:"t-dash", api:"t-api", arch:"t-arch"};
+const map = {overview:"t-overview", staff:"t-staff", pax:"t-pax", dash:"t-dash", api:"t-api", arch:"t-arch", help:"t-help"};
 show(map[start] || "t-overview");
 })();
 </script>
