@@ -136,6 +136,37 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .pline{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0}
 .pbody .btn{width:100%}
 
+/* passenger app */
+.iconbtn{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:18px;position:relative;display:grid;place-items:center}
+.bell{font-size:15px}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--crit);color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;text-align:left;font-weight:600;font-size:13.5px;cursor:pointer;position:relative;min-height:92px}
+.tile:hover,.rowbtn:hover{border-color:var(--acc)}
+.tile .ic{display:block;font-size:22px;margin-bottom:6px}
+.tile .cnt{position:absolute;top:10px;right:10px;background:var(--acc);color:#fff;font-size:11px;border-radius:999px;padding:1px 7px}
+.rowbtn{width:100%;text-align:left;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.banner{width:100%;text-align:left;border:1px solid #f5dca6;background:#fff8e8;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13px;display:flex;flex-direction:column}
+.plab{display:block;font-size:12.5px;font-weight:600}
+.plab input,.plab select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-weight:400}
+.toast{margin:10px 12px 0;background:#14284b;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:0 6px 18px rgba(20,40,75,.25)}
+.toast b{display:block;font-size:13px}
+.tl2{list-style:none;margin:0;padding:0 0 0 4px}
+.tl2 li{position:relative;padding:0 0 12px 24px;font-size:13px;color:var(--soft)}
+.tl2 li::before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid #c9d1de;background:#fff}
+.tl2 li::after{content:"";position:absolute;left:6px;top:17px;bottom:-1px;width:2px;background:#e3e7ef}
+.tl2 li:last-child::after{display:none}
+.tl2 li.done{color:var(--ink)} .tl2 li.done::before{background:var(--good);border-color:var(--good)}
+.tl2 li.cur{color:var(--ink);font-weight:600} .tl2 li.cur::before{border-color:var(--acc);background:var(--acc-bg)}
+.tl2 li.warn{color:var(--ink)} .tl2 li.warn::before{background:var(--warn);border-color:var(--warn)}
+.bagtl li b{display:block;font-weight:600}
+.found{display:flex;gap:10px;align-items:center;margin-top:6px}
+.found span{font-size:30px;background:#fff;border:1px solid var(--line);border-radius:10px;width:54px;height:54px;display:grid;place-items:center}
+.demo{display:grid;gap:14px}
+.demo>div{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.demo>div:last-child{border-bottom:0;padding-bottom:0}
+.demo .btn{align-self:flex-start;padding:8px 12px}
+
 /* dashboard */
 .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
@@ -230,6 +261,16 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <div><b>Colleague</b><span class="small muted">Logs a service on a handheld device in seconds, even when the network drops.</span></div>
    <div><b>Team manager</b><span class="small muted">Sees demand by hour and location to plan staffing.</span></div>
    <div><b>Finance</b><span class="small muted">Receives a daily automated export, already matched to payments.</span></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Extending it: one front door for passengers</h2>
+  <p class="small" style="max-width:860px">The same platform can power a passenger app. Each feature joins up data that today sits with different organisations, so the passenger gets one simple experience.</p>
+  <div class="grid g3">
+   <div class="card"><h3>Report a lost item</h3><p class="small">Passenger reports what and where. When a colleague logs a found item, it is matched automatically and the passenger is notified, confirms it's theirs, pays the fee and gets a collection code.</p></div>
+   <div class="card"><h3>Track my bag</h3><p class="small">Bag events from the airline and ground handler (checked in, loaded, unloaded) plus the reclaim belt from airport operations. If a bag misses a connection, the passenger is told early and handed over to the airline's delayed-bag process.</p></div>
+   <div class="card"><h3>Pay for a service</h3><p class="small">Payment requests from colleagues, paid on the passenger's own phone, with an instant e-receipt.</p></div>
   </div>
  </section>
 
@@ -372,22 +413,36 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
  <div class="pax">
   <div class="phone"><div class="screen" id="phone"></div></div>
   <div>
-   <span class="kicker">Passenger view</span>
-   <h2 style="font-size:24px;margin:6px 0 10px">Pay on your own phone</h2>
-   <p class="muted">When the colleague chooses <b>Passenger's phone (QR)</b> in the Staff app, the device shows a QR code. The passenger scans it and lands on this page: a simple mobile page showing what they're paying for and where, with a one-tap payment and an instant e-receipt. No app download and no account needed.</p>
+   <span class="kicker">Passenger app</span>
+   <h2 style="font-size:24px;margin:6px 0 10px">One place for help at the airport</h2>
+   <p class="muted">Passengers can report a lost item and get notified when it's found, follow their checked bag through to the reclaim belt, and pay for on-site services, all in one app. Behind each update is a different organisation's system. The app is the single front door that joins them up.</p>
+
    <div class="card" style="margin-top:16px">
-    <h3 style="font-size:15px;margin-bottom:8px">Why this matters</h3>
-    <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
-     <li>Contact-free payment, useful when a card terminal is unavailable</li>
-     <li>The passenger sees the price and service before paying, which builds trust</li>
-     <li>The receipt carries a reference for queries and refunds</li>
-     <li>The payment links back to the colleague's record automatically</li>
-    </ul>
+    <h3 style="font-size:15px;margin-bottom:4px">Behind the scenes: demo controls</h3>
+    <p class="small muted" style="margin:0 0 12px">Use these to trigger the updates that other systems would send in real life.</p>
+    <div class="demo">
+     <div><b class="small">Lost property</b><span class="small muted">A colleague logs a found item that matches the passenger's report.</span>
+      <button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
+     <div><b class="small">Checked bag</b><span class="small muted">The airline and ground handler send baggage events.</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="dBagNext" type="button">Next baggage event</button><button class="btn ghost" id="dBagDelay" type="button">Bag missed its connection</button><button class="linkbtn" id="dBagReset" type="button">Reset bag</button></span></div>
+     <div><b class="small">Pay for a service</b><span class="small muted">A colleague sends a payment request (QR) from the Staff app.</span>
+      <div id="reqList" class="small"></div>
+      <button class="btn ghost" id="demoReq" type="button">Create an example request</button></div>
+    </div>
    </div>
+
    <div class="card" style="margin-top:16px">
-    <h3 style="font-size:15px;margin-bottom:8px">Open payment requests</h3>
-    <div id="reqList" class="small"></div>
-    <button class="btn ghost" id="demoReq" type="button" style="margin-top:10px">Create an example request</button>
+    <h3 style="font-size:15px;margin-bottom:8px">Who provides each update</h3>
+    <table>
+     <thead><tr><th>Update in the app</th><th>Comes from</th></tr></thead>
+     <tbody>
+      <tr><td>Lost item report, matching, collection</td><td>Airport lost property service</td></tr>
+      <tr><td>Bag checked in, loaded, unloaded</td><td>Airline and ground handler baggage messages</td></tr>
+      <tr><td>Reclaim belt number</td><td>Airport operations (belt allocation)</td></tr>
+      <tr><td>Delayed or missing bag claim</td><td>Airline (the app hands over to its process)</td></tr>
+      <tr><td>Payments and receipts</td><td>Certified payment provider</td></tr>
+     </tbody>
+    </table>
    </div>
   </div>
  </div>
@@ -457,6 +512,10 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
      <tr><td><b>Receipt</b></td><td class="mono">number, transactionId, deliveredTo, sentAt</td></tr>
      <tr><td><b>Exception</b></td><td class="mono">transactionId, type, reason, colleagueId, at</td></tr>
      <tr><td><b>FinanceExport</b></td><td class="mono">date, transactionCount, total, status, unmatched[]</td></tr>
+     <tr><td><b>LostItemReport</b></td><td class="mono">id, category, description, location, area, lostOn, contact, status, matchedItemId</td></tr>
+     <tr><td><b>FoundItem</b></td><td class="mono">id, category, description, foundAt, loggedBy, storedAt, status</td></tr>
+     <tr><td><b>BagEvent</b></td><td class="mono">tag, flight, event, source, location, belt, at</td></tr>
+     <tr><td><b>Notification</b></td><td class="mono">id, channel, recipient, title, body, queuedAt, deliveredAt</td></tr>
     </tbody>
    </table>
   </div>
@@ -465,6 +524,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <table>
     <tbody>
      <tr><td class="mono">200 / 201</td><td>Success / created</td></tr>
+     <tr><td class="mono">202</td><td>Accepted (notification queued for delivery)</td></tr>
      <tr><td class="mono">400</td><td>Validation error, e.g. unknown service code</td></tr>
      <tr><td class="mono">401 / 403</td><td>Not signed in / not allowed at this location</td></tr>
      <tr><td class="mono">402</td><td>Payment declined by provider</td></tr>
@@ -506,7 +566,7 @@ const dkey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const store = {
   get(k, f){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch(e){ return f; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
-  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
+  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq","sp_lp","sp_bag","sp_notifs"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
 };
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function pick(r, items, weights){ let x=r()*weights.reduce((a,b)=>a+b,0); for(let i=0;i<items.length;i++){ x-=weights[i]; if(x<=0) return items[i]; } return items[items.length-1]; }
@@ -631,7 +691,7 @@ tabs.forEach((t,i) => {
     if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n = tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length]; n.focus(); show(n.id); }
   });
 });
-$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; renderStaff(); renderRecent(); renderDash(); renderPax(); });
+$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; pax.view="home"; pax.toast=null; renderStaff(); renderRecent(); renderDash(); renderPax(); });
 
 /* ---------- staff app ---------- */
 const state = { location:"T5", online:true, step:"pick", sel:null, last:null, busy:false };
@@ -730,6 +790,7 @@ async function takePayment(){
       const tx = r.body;
       if (method==="qr"){
         const reqs = store.get("sp_req", []); reqs.push(tx); store.set("sp_req", reqs);
+        pax.view = "pay"; pax.tx = tx;
         state.last = {tx, kind:"qr"}; state.step="done";
       } else {
         const p = await api.createPayment(tx, {decline: decline && method!=="cash"});
@@ -770,67 +831,255 @@ function qrSvg(seedStr){
   return `<svg class="qr" viewBox="0 0 ${n} ${n}" role="img" aria-label="Illustrative QR code (not scannable)"><rect width="${n}" height="${n}" fill="#fff"/>${cells.map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="#14284b"/>`).join("")}</svg>`;
 }
 
-/* ---------- passenger ---------- */
-const pax = { view:"list", tx:null, receipt:null };
+/* ---------- passenger app ---------- */
+const LP_CATS = [
+  {v:"electronics", label:"Phone, laptop or tablet", fee:"LP-ELC"},
+  {v:"bag", label:"Bag or suitcase", fee:"LP-SML"},
+  {v:"clothing", label:"Clothing or accessories", fee:"LP-SML"},
+  {v:"wallet", label:"Wallet or purse", fee:"LP-SML"},
+  {v:"other", label:"Something else", fee:"LP-SML"}
+];
+const LP_CAT = Object.fromEntries(LP_CATS.map(c=>[c.v,c]));
+const AREAS = ["Security search area","Departure lounge","Gate area","Arrivals hall","Baggage reclaim","Car park or forecourt","Not sure"];
+const LP_STEPS = ["Reported","Searching","Possible match","Confirmed and paid","Ready to collect"];
+const LP_STEP_IDX = {searching:1, match:2, ready:4, collected:4};
+const BAG = { tag:"XY 482913", flight:"XY 512", from:"Dubai (DXB)", terminal:"T3", belt:7, airline:"XY Airways" };
+const BAG_EVENTS = [
+  {k:"checked", label:"Checked in at Dubai", src:"Airline"},
+  {k:"loaded", label:"Loaded onto flight XY 512", src:"Ground handler"},
+  {k:"landed", label:"Flight landed at Terminal 3", src:"Airport operations"},
+  {k:"unloaded", label:"Unloaded from the aircraft", src:"Ground handler"},
+  {k:"belt", label:"On reclaim belt 7, Terminal 3", src:"Airport operations"}
+];
+const nowT = () => new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const rand4 = () => String(Math.floor(1000+Math.random()*9000));
+
+api.createLostReport = async function(p){
+  const t0=performance.now(); await wait(220);
+  if (!p.category || !p.location){ log("POST","/v1/lost-property/reports",400,Math.round(performance.now()-t0)); return {status:400, body:{error:"VALIDATION_ERROR"}}; }
+  const r = { id:"LPR-"+rand4(), category:p.category, area:p.area, location:p.location, lostOn:p.lostOn, description:p.description||"", contact:p.contact||"",
+    status:"searching", createdAt:new Date().toISOString(), history:[{t:nowT(), label:"Report received"},{t:nowT(), label:"Searching found items"}] };
+  log("POST","/v1/lost-property/reports",201,Math.round(performance.now()-t0));
+  return {status:201, body:r};
+};
+api.logFoundItem = async function(report){
+  const t0=performance.now(); await wait(260);
+  const found = { id:"FND-"+rand4(), category:report.category, foundAt:(report.area==="Not sure"?"Departure lounge":report.area)+", "+LOC_NAME[report.location],
+    description: LP_CAT[report.category].label + (report.description ? " · "+report.description : ""), office: LOC_NAME[report.location]+" lost property office",
+    matchScore: 0.92, matchedReport: report.id };
+  log("POST","/v1/lost-property/found-items (match → "+report.id+")",201,Math.round(performance.now()-t0));
+  return {status:201, body:found};
+};
+api.getBagEvents = async function(tag){
+  const t0=performance.now(); await wait(150);
+  const b = store.get("sp_bag", {step:1, delayed:false, reported:false});
+  const body = { tag, flight:BAG.flight, events: BAG_EVENTS.slice(0, b.step).map(e=>({event:e.k, description:e.label, source:e.src})), delayed:b.delayed };
+  log("GET","/v1/bags/"+tag.replace(/\s/g,"")+"/events",200,Math.round(performance.now()-t0));
+  return {status:200, body};
+};
+api.sendNotification = async function(n){
+  const t0=performance.now(); await wait(90);
+  log("POST","/v1/notifications ("+n.channel+")",202,Math.round(performance.now()-t0));
+  return {status:202, body:{id:"NTF-"+rand4(), ...n, queuedAt:new Date().toISOString()}};
+};
+
+const pax = { view:"home", tx:null, receipt:null, reportId:null, toast:null };
+async function notify(title, body){
+  await api.sendNotification({channel:"push", title, body});
+  const n = store.get("sp_notifs", []); n.unshift({t:nowT(), title, body, read:false}); store.set("sp_notifs", n.slice(0,30));
+  pax.toast = {title, body}; renderPax();
+  clearTimeout(pax.tt); pax.tt = setTimeout(()=>{ pax.toast=null; renderPhone(); }, 4500);
+}
+function go(view, extra={}){ Object.assign(pax, {view}, extra); renderPhone(); }
+
 function renderPax(){
   const reqs = store.get("sp_req", []);
-  $("#reqList").innerHTML = reqs.length ? reqs.map(t=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(SVC[t.serviceCode].name)} · ${t.location}<br><span class="mono muted">${t.id}</span></span><button class="btn ghost" data-open="${t.id}" type="button" style="padding:6px 10px">Open on phone</button></div>`).join("") : `<p class="muted" style="margin:0">No open requests. Create one in the Staff app with <b>Passenger's phone (QR)</b>, or use the example below.</p>`;
-  $("#reqList").querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { pax.tx = reqs.find(t=>t.id===b.dataset.open); pax.view="pay"; renderPhone(); }));
-  if (pax.view==="list" && reqs.length){ pax.tx = reqs[reqs.length-1]; pax.view="pay"; }
-  if (pax.view==="pay" && !reqs.find(t=>pax.tx && t.id===pax.tx.id)) pax.view = reqs.length ? "pay" : "list";
-  if (pax.view==="pay" && reqs.length && !reqs.find(t=>t.id===pax.tx.id)) pax.tx = reqs[reqs.length-1];
+  $("#reqList").innerHTML = reqs.length ? reqs.map(t=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(SVC[t.serviceCode].name)} · ${t.location}<br><span class="mono muted">${t.id}</span></span><button class="btn ghost" data-open="${t.id}" type="button" style="padding:6px 10px">Open on phone</button></div>`).join("") : `<p class="muted" style="margin:4px 0 0">No open payment requests.</p>`;
+  $("#reqList").querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => go("pay", {tx: reqs.find(t=>t.id===b.dataset.open)})));
+  const reps = store.get("sp_lp", []);
+  $("#dFound").disabled = !reps.some(r=>r.status==="searching");
+  const bag = store.get("sp_bag", {step:1, delayed:false, reported:false});
+  $("#dBagNext").disabled = bag.delayed || bag.step>=BAG_EVENTS.length;
+  $("#dBagDelay").disabled = bag.delayed || bag.step>=4;
   renderPhone();
 }
+
 function renderPhone(){
   const p = $("#phone");
-  const head = `<div class="phead"><div style="font-weight:700">ServicePoint</div><small>Secure payment · concept</small></div>`;
-  if (pax.view==="pay" && pax.tx){
-    const t = pax.tx, s = SVC[t.serviceCode];
-    p.innerHTML = head + `<div class="pbody">
-      <div class="pcard"><div class="small muted">You're paying for</div><div style="font-weight:700;font-size:17px">${esc(s.name)}</div>
+  if (pax.view==="notifs"){ const n0 = store.get("sp_notifs", []); if (n0.some(x=>!x.read)) store.set("sp_notifs", n0.map(x=>({...x, read:true}))); }
+  const unread = store.get("sp_notifs", []).filter(n=>!n.read).length;
+  const titles = {home:"Airport services", lostForm:"Report a lost item", lostList:"My lost item reports", lostDetail:"Lost item", bags:"Track my bag", pay:"Pay for a service", done:"Receipt", notifs:"Notifications"};
+  const head = `<div class="phead" style="display:flex;align-items:center;gap:10px">
+    ${pax.view!=="home" ? `<button class="iconbtn" id="pBackNav" type="button" aria-label="Back">‹</button>` : ""}
+    <div style="flex:1"><div style="font-weight:700">${titles[pax.view]||"Airport services"}</div><small>Concept passenger app</small></div>
+    <button class="iconbtn bell" id="pBell" type="button" aria-label="Notifications, ${unread} unread">🔔${unread?`<span class="badge">${unread}</span>`:""}</button></div>`;
+  const toast = pax.toast ? `<div class="toast" role="status"><b>${esc(pax.toast.title)}</b>${esc(pax.toast.body)}</div>` : "";
+  p.innerHTML = head + toast + `<div class="pbody">${phoneBody()}</div>`;
+  const bk = $("#pBackNav"); bk && bk.addEventListener("click", () => go(pax.view==="lostDetail" ? "lostList" : "home"));
+  $("#pBell").addEventListener("click", () => go("notifs"));
+  bindPhone();
+}
+
+function phoneBody(){
+  const reqs = store.get("sp_req", []), reps = store.get("sp_lp", []), bag = store.get("sp_bag", {step:1, delayed:false, reported:false});
+  if (pax.view==="home"){
+    const latest = reps[reps.length-1];
+    return `<div class="small muted">Welcome. How can we help?</div>
+      ${reqs.length ? `<button class="banner" data-go="pay" type="button"><b>Payment request waiting</b>${esc(SVC[reqs[reqs.length-1].serviceCode].name)} · ${gbp2(reqs[reqs.length-1].amount)}</button>` : ""}
+      <div class="tiles">
+        <button class="tile" data-go="lostForm" type="button"><span class="ic">🔎</span>Report a lost item</button>
+        <button class="tile" data-go="lostList" type="button"><span class="ic">📋</span>My lost item reports${reps.length?`<span class="cnt">${reps.length}</span>`:""}</button>
+        <button class="tile" data-go="bags" type="button"><span class="ic">🧳</span>Track my bag</button>
+        <button class="tile" data-go="pay" type="button"><span class="ic">💳</span>Pay for a service${reqs.length?`<span class="cnt">${reqs.length}</span>`:""}</button>
+      </div>
+      ${latest ? `<button class="pcard rowbtn" data-report="${latest.id}" type="button"><span class="small muted">Latest report · ${latest.id}</span><b>${esc(LP_CAT[latest.category].label)}</b>${lpChip(latest.status)}</button>` : ""}
+      <button class="pcard rowbtn" data-go="bags" type="button"><span class="small muted">Bag ${BAG.tag} · ${BAG.flight}</span><b>${bag.delayed ? "Delayed: rebooked on XY 514" : BAG_EVENTS[bag.step-1].label}</b></button>`;
+  }
+  if (pax.view==="lostForm"){
+    return `<p class="small muted" style="margin:0">Tell us what you lost. We check every item handed in and will notify you if we find a match.</p>
+      <label class="plab">What did you lose?<select id="lpCat">${LP_CATS.map(c=>`<option value="${c.v}">${c.label}</option>`).join("")}</select></label>
+      <label class="plab">Describe it<input id="lpDesc" placeholder="e.g. Silver laptop in a black sleeve"></label>
+      <label class="plab">Terminal<select id="lpLoc">${LOCATIONS.map(l=>`<option value="${l}" ${l==="T5"?"selected":""}>${LOC_NAME[l]}</option>`).join("")}</select></label>
+      <label class="plab">Where?<select id="lpArea">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select></label>
+      <label class="plab">Email for updates<input id="lpEmail" type="email" placeholder="you@example.com"></label>
+      <button class="btn primary" id="lpSubmit" type="button">Submit report</button>
+      <p class="small muted" style="margin:0">Left it on the plane? Contact your airline. Items found on board go through the airline.</p>`;
+  }
+  if (pax.view==="lostList"){
+    return reps.length ? reps.slice().reverse().map(r=>`<button class="pcard rowbtn" data-report="${r.id}" type="button"><span class="small muted">${r.id} · ${LOC_NAME[r.location]}</span><b>${esc(LP_CAT[r.category].label)}</b>${lpChip(r.status)}</button>`).join("")
+      : `<p class="muted small" style="margin:0">You haven't reported anything yet.</p><button class="btn primary" data-go="lostForm" type="button">Report a lost item</button>`;
+  }
+  if (pax.view==="lostDetail"){
+    const r = reps.find(x=>x.id===pax.reportId); if (!r) return "";
+    const idx = LP_STEP_IDX[r.status] ?? 1;
+    const fee = SVC[LP_CAT[r.category].fee];
+    let action = "";
+    if (r.status==="searching") action = `<div class="pcard small">We're checking items handed in across the airport. Most items appear within 24 to 48 hours. We'll notify you as soon as there's a possible match.</div>`;
+    if (r.status==="match") action = `<div class="pcard" style="border-color:#bfe6c6;background:#f3fbf4"><div class="small muted">Possible match · ${r.found.id}</div>
+        <div class="found"><span aria-hidden="true">🖼️</span><div><b>${esc(r.found.description)}</b><div class="small muted">Found: ${esc(r.found.foundAt)}</div></div></div>
+        <p class="small" style="margin:8px 0">Is this yours? Collection has a service fee of <b>${gbp2(fee.price)}</b>.</p>
+        <button class="btn primary" id="lpYes" type="button">Yes, pay ${gbp2(fee.price)} and collect</button>
+        <button class="btn ghost" id="lpNo" type="button" style="margin-top:8px">No, keep searching</button></div>`;
+    if (r.status==="ready") action = `<div class="pcard" style="text-align:center;border-color:#bfe6c6;background:#f3fbf4"><div class="small muted">Collection code</div><div class="mono" style="font-size:28px;font-weight:700">${r.collectCode}</div>
+        <div class="small">${esc(r.found.office)}<br>Show this code and photo ID. Receipt ${r.receipt}</div></div>`;
+    return `<div class="pcard"><div class="small muted">${r.id}</div><b>${esc(LP_CAT[r.category].label)}</b><div class="small muted">${esc(r.description||"")}${r.description?" · ":""}${esc(r.area)}, ${LOC_NAME[r.location]}</div></div>
+      <ol class="tl2">${LP_STEPS.map((s,i)=>`<li class="${i<idx?"done":i===idx?"cur":""}">${s}</li>`).join("")}</ol>${action}`;
+  }
+  if (pax.view==="bags"){
+    const evs = BAG_EVENTS.map((e,i)=>`<li class="${i<bag.step?"done":""}${i===bag.step-1&&!bag.delayed?" cur":""}"><b>${e.label}</b><span class="small muted">${i<bag.step ? e.src : "Waiting"}</span></li>`);
+    let status;
+    if (bag.delayed) status = `<div class="pcard" style="border-color:#f5dca6;background:#fff8e8"><b>Your bag didn't make your flight</b><div class="small">It missed its connection and is rebooked on <b>XY 514</b>, arriving tomorrow at 07:40. You don't need to wait at the belt.</div>
+        ${bag.reported ? `<div class="small" style="margin-top:8px">✓ Delayed bag report sent to ${BAG.airline}. Reference <span class="mono">LHRXY${bag.ref}</span>. The airline will deliver it to you.</div>`
+          : `<button class="btn primary" id="bagReport" type="button" style="margin-top:10px">Report to ${BAG.airline} and arrange delivery</button>`}</div>`;
+    else if (bag.step>=5) status = `<div class="pcard" style="text-align:center;border-color:#bfe6c6;background:#f3fbf4"><div class="small muted">Your bag is on</div><div style="font-size:34px;font-weight:700">Belt ${BAG.belt}</div><div class="small">Terminal 3 baggage reclaim</div></div>`;
+    else status = `<div class="pcard"><div class="small muted">Latest update</div><b>${BAG_EVENTS[bag.step-1].label}</b></div>`;
+    return `<div class="pcard"><div class="small muted">Bag tag</div><div class="mono" style="font-weight:700">${BAG.tag}</div><div class="small muted">${BAG.flight} · ${BAG.from} → Heathrow ${BAG.terminal}</div></div>
+      ${status}<ol class="tl2 bagtl">${bag.delayed ? evs.slice(0,1).join("")+`<li class="warn"><b>Not loaded at transfer</b><span class="small muted">Airline</span></li><li class="cur"><b>Rebooked on XY 514</b><span class="small muted">Airline</span></li>` : evs.join("")}</ol>`;
+  }
+  if (pax.view==="notifs"){
+    const n = store.get("sp_notifs", []);
+    if (n.some(x=>!x.read)) store.set("sp_notifs", n.map(x=>({...x, read:true})));
+    return n.length ? n.map(x=>`<div class="pcard"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.title)}</b><span class="small muted">${x.t}</span></div><div class="small">${esc(x.body)}</div></div>`).join("") : `<p class="small muted" style="margin:0">No notifications yet.</p>`;
+  }
+  if (pax.view==="pay"){
+    const t = pax.tx && reqs.find(x=>x.id===pax.tx.id) ? pax.tx : reqs[reqs.length-1];
+    if (!t) return `<div style="text-align:center;padding-top:40px"><div style="font-size:40px">▦</div><b>Scan the code at the desk</b><p class="small muted">No payment requests right now. A colleague can send one from the Staff app.</p></div>`;
+    pax.tx = t; const s = SVC[t.serviceCode];
+    return `<div class="pcard"><div class="small muted">You're paying for</div><div style="font-weight:700;font-size:17px">${esc(s.name)}</div>
         <div class="pline"><span class="muted">Location</span><span>${LOC_NAME[t.location]}</span></div>
         <div class="pline"><span class="muted">Quantity</span><span>${t.quantity}</span></div>
         <div class="pline"><span class="muted">Request</span><span class="mono">${t.id}</span></div>
         <div class="big" style="margin-top:6px">${gbp2(t.amount)}</div></div>
-      <label class="small" style="font-weight:600">Email for your receipt (optional)<input id="pEmail" type="email" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:10px"></label>
+      <label class="plab">Email for your receipt (optional)<input id="pEmail" type="email"></label>
       <button class="btn primary" id="pPay" type="button">Pay ${gbp2(t.amount)} (simulated)</button>
-      <p class="small muted" style="margin:0;text-align:center">Card, Apple Pay or Google Pay would be handled by a certified payment provider. No card details are entered in this prototype.</p>
-    </div>`;
-    $("#pPay").addEventListener("click", async () => {
-      const btn = $("#pPay"); btn.disabled = true; btn.textContent = "Processing…";
-      const pay = await api.createPayment(t);
-      if (pay.status===201){
-        t.status="completed"; t.method="qr"; saveLive(t);
-        store.set("sp_req", store.get("sp_req", []).filter(x=>x.id!==t.id));
-        const rc = await api.sendReceipt(t, $("#pEmail") ? $("#pEmail").value.trim() : "");
-        pax.receipt = rc.body; pax.view="done"; renderPax();
-      }
-    });
-  } else if (pax.view==="done" && pax.tx){
+      <p class="small muted" style="margin:0;text-align:center">Card, Apple Pay or Google Pay would be handled by a certified payment provider.</p>`;
+  }
+  if (pax.view==="done" && pax.tx){
     const t = pax.tx, s = SVC[t.serviceCode], r = pax.receipt;
-    p.innerHTML = head + `<div class="pbody">
-      <div class="pcard" style="text-align:center;background:#ecf8ee;border-color:#bfe6c6"><div style="font-size:34px">✓</div><div style="font-weight:700;font-size:18px">Payment complete</div><div class="small muted">Show this screen to the colleague</div></div>
+    return `<div class="pcard" style="text-align:center;background:#ecf8ee;border-color:#bfe6c6"><div style="font-size:34px">✓</div><b>Payment complete</b></div>
       <div class="pcard"><div class="small muted">Receipt</div><div class="mono" style="font-weight:700">${r.number}</div>
         <div class="pline"><span class="muted">Service</span><span>${esc(s.name)}</span></div>
         <div class="pline"><span class="muted">Location</span><span>${LOC_NAME[t.location]}</span></div>
-        <div class="pline"><span class="muted">Paid</span><span><b>${gbp2(t.amount)}</b></span></div>
-        <div class="pline"><span class="muted">Date</span><span>${new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</span></div>
-        <div class="pline"><span class="muted">Sent to</span><span>${r.deliveredTo==="printed"?"Not requested":esc(r.deliveredTo)}</span></div></div>
-      <p class="small muted" style="margin:0">Questions or refunds: quote your receipt number at any service desk.</p>
-      <button class="btn ghost" id="pBack" type="button">Done</button>
-    </div>`;
-    $("#pBack").addEventListener("click", () => { pax.view="list"; pax.tx=null; renderPax(); });
-  } else {
-    p.innerHTML = head + `<div class="pbody" style="justify-content:center;text-align:center">
-      <div style="font-size:40px">▦</div><div style="font-weight:700">Scan the code at the desk</div>
-      <p class="small muted" style="margin:0">Nothing to pay right now. Create a request in the Staff app with <b>Passenger's phone (QR)</b>.</p></div>`;
+        <div class="pline"><span class="muted">Paid</span><span><b>${gbp2(t.amount)}</b></span></div></div>
+      <button class="btn ghost" data-go="home" type="button">Done</button>`;
   }
+  return "";
+}
+function lpChip(st){
+  const m = {searching:["st-warn","Searching"], match:["st-good","Possible match found"], ready:["st-good","Ready to collect"]}[st] || ["","—"];
+  return `<span class="chip ${m[0]}" style="margin-top:6px"><span class="dot" aria-hidden="true"></span>${m[1]}</span>`;
+}
+function bindPhone(){
+  const p = $("#phone");
+  p.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+  p.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () => go("lostDetail", {reportId:b.dataset.report})));
+  const sub = $("#lpSubmit");
+  sub && sub.addEventListener("click", async () => {
+    sub.disabled = true; sub.textContent = "Submitting…";
+    const r = (await api.createLostReport({category:$("#lpCat").value, description:$("#lpDesc").value.trim(), location:$("#lpLoc").value, area:$("#lpArea").value, contact:$("#lpEmail").value.trim(), lostOn:TODAY})).body;
+    const reps = store.get("sp_lp", []); reps.push(r); store.set("sp_lp", reps);
+    pax.view = "lostDetail"; pax.reportId = r.id;
+    await notify("Report received", `We've logged ${r.id}. We'll let you know if a matching item is handed in.`);
+  });
+  const yes = $("#lpYes");
+  yes && yes.addEventListener("click", async () => {
+    yes.disabled = true; yes.textContent = "Processing…";
+    const reps = store.get("sp_lp", []); const r = reps.find(x=>x.id===pax.reportId);
+    const tx = (await api.createTransaction({serviceCode:LP_CAT[r.category].fee, location:r.location, quantity:1, reference:r.id, method:"qr"})).body;
+    const pay = await api.createPayment(tx);
+    if (pay.status===201){
+      tx.status="completed"; saveLive(tx);
+      const rc = (await api.sendReceipt(tx, r.contact)).body;
+      r.status="ready"; r.collectCode = "C-"+rand4(); r.receipt = rc.number; r.history.push({t:nowT(), label:"Paid and ready to collect"});
+      store.set("sp_lp", reps);
+      await notify("Ready to collect", `Your item is at the ${r.found.office}. Collection code ${r.collectCode}.`);
+    }
+  });
+  const no = $("#lpNo");
+  no && no.addEventListener("click", () => { const reps = store.get("sp_lp", []); const r = reps.find(x=>x.id===pax.reportId); r.status="searching"; delete r.found; store.set("sp_lp", reps); renderPax(); });
+  const br = $("#bagReport");
+  br && br.addEventListener("click", async () => {
+    const b = store.get("sp_bag", {step:1}); b.reported = true; b.ref = rand4()+rand4().slice(0,1); store.set("sp_bag", b);
+    log("POST","/v1/bags/"+BAG.tag.replace(/\s/g,"")+"/handover (airline delayed-bag claim)",201,240);
+    await notify("Report sent to "+BAG.airline, "Your delayed bag report is with the airline. They'll contact you to arrange delivery.");
+  });
+  const pp = $("#pPay");
+  pp && pp.addEventListener("click", async () => {
+    const t = pax.tx; pp.disabled = true; pp.textContent = "Processing…";
+    const pay = await api.createPayment(t);
+    if (pay.status===201){
+      t.status="completed"; t.method="qr"; saveLive(t);
+      store.set("sp_req", store.get("sp_req", []).filter(x=>x.id!==t.id));
+      pax.receipt = (await api.sendReceipt(t, $("#pEmail") ? $("#pEmail").value.trim() : "")).body; pax.view="done"; renderPax();
+    }
+  });
 }
 $("#demoReq").addEventListener("click", async () => {
-  const r = await api.createTransaction({serviceCode:"LP-ELC", location:"T5", quantity:1, reference:"LP-58213", method:"qr"});
+  const r = await api.createTransaction({serviceCode:"LL-BAG", location:"T5", quantity:1, reference:"BAG-2231", method:"qr"});
   const reqs = store.get("sp_req", []); reqs.push(r.body); store.set("sp_req", reqs);
-  pax.tx = r.body; pax.view="pay"; renderPax();
+  go("pay", {tx:r.body}); renderPax();
 });
+$("#dFound").addEventListener("click", async () => {
+  const reps = store.get("sp_lp", []); const r = [...reps].reverse().find(x=>x.status==="searching"); if (!r) return;
+  const f = (await api.logFoundItem(r)).body;
+  r.status = "match"; r.found = f; r.history.push({t:nowT(), label:"Possible match found"}); store.set("sp_lp", reps);
+  pax.view = "lostDetail"; pax.reportId = r.id;
+  await notify("Good news: we may have found your item", `A ${LP_CAT[r.category].label.toLowerCase()} matching report ${r.id} was handed in. Tap to check it's yours.`);
+});
+$("#dBagNext").addEventListener("click", async () => {
+  const b = store.get("sp_bag", {step:1, delayed:false, reported:false}); if (b.step>=BAG_EVENTS.length) return;
+  b.step++; store.set("sp_bag", b); pax.view = "bags";
+  await api.getBagEvents(BAG.tag);
+  if (b.step===5) await notify("Your bag is on belt "+BAG.belt, `Flight ${BAG.flight}: collect your bag from belt ${BAG.belt} in Terminal 3 baggage reclaim.`);
+  else if (b.step===3) await notify("You've landed", `Welcome to Heathrow. We'll tell you which belt your bag is on.`);
+  else renderPax();
+});
+$("#dBagDelay").addEventListener("click", async () => {
+  const b = store.get("sp_bag", {step:1, delayed:false, reported:false}); b.delayed = true; store.set("sp_bag", b); pax.view = "bags";
+  await api.getBagEvents(BAG.tag);
+  await notify("Your bag missed its connection", `Bag ${BAG.tag} is rebooked on XY 514, arriving tomorrow 07:40. Tap to arrange delivery.`);
+});
+$("#dBagReset").addEventListener("click", () => { store.set("sp_bag", {step:1, delayed:false, reported:false}); pax.view="bags"; renderPax(); });
 
 /* ---------- dashboard ---------- */
 const dash = { days:30, loc:"ALL", tables:{} };
@@ -995,7 +1244,18 @@ const EPS = [
   {v:"GET", p:"/v1/reports/revenue?days=7&location=ALL", d:"Revenue summary for dashboards",
    req:null, run: () => api.getRevenue({days:7, location:"ALL"})},
   {v:"POST", p:"/v1/finance/exports", d:"Daily export to the finance system",
-   req:{date:"YYYY-MM-DD"}, run: () => api.exportFinance(TODAY)}
+   req:{date:"YYYY-MM-DD"}, run: () => api.exportFinance(TODAY)},
+  {v:"POST", p:"/v1/lost-property/reports", d:"Passenger reports a lost item",
+   req:{category:"electronics", description:"Silver laptop, black sleeve", location:"T5", area:"Security search area", contact:"passenger@example.com"},
+   run: () => api.createLostReport({category:"electronics", description:"Silver laptop, black sleeve", location:"T5", area:"Security search area", contact:"passenger@example.com", lostOn:TODAY})},
+  {v:"POST", p:"/v1/lost-property/found-items", d:"Colleague logs a found item; matched to open reports",
+   req:{category:"electronics", description:"Silver laptop", foundAt:"Security search area, T5"},
+   run: () => api.logFoundItem({id:"LPR-1234", category:"electronics", area:"Security search area", location:"T5", description:"Silver laptop"})},
+  {v:"GET", p:"/v1/bags/XY482913/events", d:"Baggage events for a bag tag (from airline and ground handler messages)",
+   req:null, run: () => api.getBagEvents(BAG.tag)},
+  {v:"POST", p:"/v1/notifications", d:"Send a push, email or SMS update to a passenger",
+   req:{channel:"push", title:"Your bag is on belt 7", body:"Collect your bag from belt 7 in Terminal 3."},
+   run: () => api.sendNotification({channel:"push", title:"Your bag is on belt 7", body:"Collect your bag from belt 7 in Terminal 3."})}
 ];
 $("#eps").innerHTML = EPS.map((e,i)=>`<details class="ep"${i===1?" open":""}>
   <summary><span class="verb v-${e.v.toLowerCase()}">${e.v}</span><span class="path">${esc(e.p)}</span><span class="desc">${esc(e.d)}</span></summary>
