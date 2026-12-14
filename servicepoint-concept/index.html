@@ -167,6 +167,14 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .demo>div:last-child{border-bottom:0;padding-bottom:0}
 .demo .btn{align-self:flex-start;padding:8px 12px}
 
+.tile.wide{grid-column:1/-1;min-height:0}
+.segp{display:flex;gap:6px}
+.segp button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:700;cursor:pointer}
+.segp button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.meter{height:8px;border-radius:99px;background:#eef1f6;overflow:hidden;margin:10px 0 4px}
+.meter span{display:block;height:100%;border-radius:99px}
+.m-available{background:var(--good)} .m-filling{background:var(--warn)} .m-full{background:var(--crit)}
+.park .btn{padding:7px 10px;font-size:13px;flex:1}
 /* info panels */
 .info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
 .info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -334,6 +342,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   <div class="grid g3">
    <div class="card"><h3>Report a lost item</h3><p class="small">Passenger reports what and where. When a member of staff logs a found item, it is matched automatically and the passenger is notified, confirms it's theirs, pays the fee and gets a collection code.</p></div>
    <div class="card"><h3>Track my bag</h3><p class="small">Bag events from the airline and ground handler (checked in, loaded, unloaded) plus the reclaim belt from airport operations. If a bag misses a connection, the passenger is told early and handed over to the airline's delayed-bag process.</p></div>
+   <div class="card"><h3>Find parking</h3><p class="small">Live spaces at each car park from existing sensors, so drivers head to a car park with space instead of circling a full one.</p></div>
    <div class="card"><h3>Pay for a service</h3><p class="small">Payment requests from staff, paid on the passenger's own phone, with an instant e-receipt.</p></div>
   </div>
  </section>
@@ -503,12 +512,14 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
     <li><b>Lost item reports</b> with progress tracking, automatic matching and a collection code</li>
     <li><b>Bag tracking</b> from check-in to the reclaim belt, joining airline, ground handler and airport data</li>
     <li><b>Missed-connection alerts</b> with hand-over to the airline's delayed-bag process</li>
+    <li><b>Live parking</b>: spaces free at each car park, with the closest alternative when one is full</li>
     <li><b>QR payments</b> with an instant e-receipt, no app download needed</li>
     <li><b>Notifications</b> for every important update</li></ul></div>
    <div><h4>Try it</h4><ol>
     <li><b>Report a lost item</b> on the phone, then click <b>Log a matching found item</b>, confirm and pay.</li>
     <li>Click <b>Next baggage event</b> until the bag is on <b>Belt 7</b>.</li>
     <li><b>Reset bag</b>, click Next once, then <b>Bag missed its connection</b>.</li>
+    <li>Open <b>Find parking</b>, switch terminals, then click <b>Simulate a busy morning</b>.</li>
     <li>Tap the <b>bell</b> to see all notifications.</li></ol></div>
   </div>
  </details>
@@ -527,6 +538,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
       <button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
      <div><b class="small">Checked bag</b><span class="small muted">The airline and ground handler send baggage events.</span>
       <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="dBagNext" type="button">Next baggage event</button><button class="btn ghost" id="dBagDelay" type="button">Bag missed its connection</button><button class="linkbtn" id="dBagReset" type="button">Reset bag</button></span></div>
+     <div><b class="small">Parking</b><span class="small muted">Car park sensors send live space counts.</span>
+      <button class="btn ghost" id="dPark" type="button">Simulate a busy morning</button></div>
      <div><b class="small">Pay for a service</b><span class="small muted">A member of staff sends a payment request (QR) from the Staff app.</span>
       <div id="reqList" class="small"></div>
       <button class="btn ghost" id="demoReq" type="button">Create an example request</button></div>
@@ -542,6 +555,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
       <tr><td>Bag checked in, loaded, unloaded</td><td>Airline and ground handler baggage messages</td></tr>
       <tr><td>Reclaim belt number</td><td>Airport operations (belt allocation)</td></tr>
       <tr><td>Delayed or missing bag claim</td><td>Airline (the app hands over to its process)</td></tr>
+      <tr><td>Live car park spaces</td><td>Car park guidance sensors and barrier systems</td></tr>
       <tr><td>Payments and receipts</td><td>Certified payment provider</td></tr>
      </tbody>
     </table>
@@ -634,6 +648,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
      <tr><td><b>LostItemReport</b></td><td class="mono">id, category, description, location, area, lostOn, contact, status, matchedItemId</td></tr>
      <tr><td><b>FoundItem</b></td><td class="mono">id, category, description, foundAt, loggedBy, storedAt, status</td></tr>
      <tr><td><b>BagEvent</b></td><td class="mono">tag, flight, event, source, location, belt, at</td></tr>
+     <tr><td><b>CarPark</b></td><td class="mono">id, name, type, terminals[], capacity, spacesFree, status, evChargingFree, accessibleFree, updatedAt</td></tr>
      <tr><td><b>Notification</b></td><td class="mono">id, channel, recipient, title, body, queuedAt, deliveredAt</td></tr>
     </tbody>
    </table>
@@ -708,6 +723,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <p class="small muted">Left something on the plane? Contact your airline. Items found on board are handled by the airline.</p>
    <h3>Track my bag</h3>
    <p>Follow your checked bag: <b>checked in → loaded → landed → unloaded → on reclaim belt</b>. You're told which belt to go to. If your bag misses a connection, you're told before you wait at the belt and can report it to your airline in one tap.</p>
+   <h3>Find parking</h3>
+   <p>Choose your terminal to see every car park that serves it, with <b>live spaces free</b>, how full it is, EV charging and accessible spaces, and how to get to the terminal. Status shows as <b>Spaces available</b>, <b>Filling up</b> or <b>Full</b>. If the closest car park is full, the app suggests the nearest one with space. <b>Pre-book</b> hands over to the existing parking booking site.</p>
    <h3>Pay for a service</h3>
    <p>Scan the QR code shown by staff, check the service and price, and pay. You get an instant e-receipt.</p>
    <h3>Notifications</h3>
@@ -718,6 +735,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
     <tr><td>Bag checked in, loaded, unloaded</td><td>Airline and ground handler</td></tr>
     <tr><td>Reclaim belt number</td><td>Airport operations</td></tr>
     <tr><td>Delayed bag claims</td><td>Airline</td></tr>
+    <tr><td>Live car park spaces</td><td>Car park sensors and barrier systems</td></tr>
     <tr><td>Payments</td><td>Certified payment provider</td></tr>
    </tbody></table>
 
@@ -877,7 +895,7 @@ const dkey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const store = {
   get(k, f){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch(e){ return f; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
-  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq","sp_lp","sp_bag","sp_notifs"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
+  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq","sp_lp","sp_bag","sp_notifs","sp_parkbusy"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
 };
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function pick(r, items, weights){ let x=r()*weights.reduce((a,b)=>a+b,0); for(let i=0;i<items.length;i++){ x-=weights[i]; if(x<=0) return items[i]; } return items[items.length-1]; }
@@ -1002,7 +1020,7 @@ tabs.forEach((t,i) => {
     if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n = tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length]; n.focus(); show(n.id); }
   });
 });
-$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; pax.view="home"; pax.toast=null; renderStaff(); renderRecent(); renderDash(); renderPax(); });
+$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; pax.view="home"; pax.toast=null; $("#dPark").textContent="Simulate a busy morning"; renderStaff(); renderRecent(); renderDash(); renderPax(); });
 
 /* ---------- staff app ---------- */
 const state = { location:"T5", online:true, step:"pick", sel:null, last:null, busy:false };
@@ -1162,6 +1180,33 @@ const BAG_EVENTS = [
   {k:"unloaded", label:"Unloaded from the aircraft", src:"Ground handler"},
   {k:"belt", label:"On reclaim belt 7, Terminal 3", src:"Airport operations"}
 ];
+const CARPARKS = [
+  {id:"TP-T2", name:"Terminal Parking, Terminal 2", term:"T2", kind:"Terminal", cap:1800, access:"3 min walk to the terminal", ev:24, acc:60, off:.02},
+  {id:"TP-T3", name:"Terminal Parking, Terminal 3", term:"T3", kind:"Terminal", cap:2100, access:"4 min walk to the terminal", ev:20, acc:70, off:.05},
+  {id:"TP-T4", name:"Terminal Parking, Terminal 4", term:"T4", kind:"Terminal", cap:1500, access:"5 min walk via covered walkway", ev:16, acc:50, off:-.06},
+  {id:"TP-T5", name:"Terminal Parking, Terminal 5", term:"T5", kind:"Terminal", cap:3800, access:"5 min walk via covered walkway", ev:40, acc:120, off:.08},
+  {id:"PR-T23", name:"Park & Ride (Terminals 2 and 3)", term:"T2,T3", kind:"Park & Ride", cap:5200, access:"Free shuttle bus, about 10 min", ev:60, acc:140, off:-.12},
+  {id:"PR-T4", name:"Park & Ride (Terminal 4)", term:"T4", kind:"Park & Ride", cap:2500, access:"Free shuttle bus, about 8 min", ev:30, acc:70, off:-.18},
+  {id:"PR-T5", name:"Park & Ride (Terminal 5)", term:"T5", kind:"Park & Ride", cap:4000, access:"Free shuttle bus, about 10 min", ev:50, acc:110, off:-.15}
+];
+function parkOcc(cp){
+  const busy = store.get("sp_parkbusy", false);
+  const h = new Date().getHours();
+  const curve = [.55,.52,.5,.5,.55,.62,.7,.76,.8,.82,.83,.83,.82,.82,.81,.8,.79,.77,.74,.7,.66,.62,.6,.57][h];
+  let occ = curve + cp.off;
+  if (busy) occ = cp.kind==="Terminal" ? (cp.term==="T5" ? 1 : cp.term==="T3" ? .9 : occ+.12) : occ + .08;
+  occ = Math.max(.2, Math.min(1, occ));
+  const free = Math.round(cp.cap*(1-occ));
+  const pct = free/cp.cap;
+  const status = free<=0 ? "full" : pct<.12 ? "filling" : "available";
+  return { free, cap:cp.cap, pct, status, evFree: Math.max(0, Math.round(cp.ev*(1-occ*.95))), accFree: Math.max(0, Math.round(cp.acc*(1-occ*.85))) };
+}
+api.getCarParks = async function(terminal){
+  const t0=performance.now(); await wait(140);
+  const body = { terminal, updatedAt:new Date().toISOString(), carParks: CARPARKS.filter(c=>c.term.includes(terminal)).map(c=>{ const o=parkOcc(c); return {id:c.id, name:c.name, type:c.kind, capacity:c.cap, spacesFree:o.free, status:o.status, evChargingFree:o.evFree, accessibleFree:o.accFree}; }) };
+  log("GET","/v1/car-parks/availability?terminal="+terminal,200,Math.round(performance.now()-t0));
+  return {status:200, body};
+};
 const nowT = () => new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
 const rand4 = () => String(Math.floor(1000+Math.random()*9000));
 
@@ -1194,14 +1239,14 @@ api.sendNotification = async function(n){
   return {status:202, body:{id:"NTF-"+rand4(), ...n, queuedAt:new Date().toISOString()}};
 };
 
-const pax = { view:"home", tx:null, receipt:null, reportId:null, toast:null };
+const pax = { view:"home", tx:null, receipt:null, reportId:null, toast:null, parkTerm:"T5" };
 async function notify(title, body){
   await api.sendNotification({channel:"push", title, body});
   const n = store.get("sp_notifs", []); n.unshift({t:nowT(), title, body, read:false}); store.set("sp_notifs", n.slice(0,30));
   pax.toast = {title, body}; renderPax();
   clearTimeout(pax.tt); pax.tt = setTimeout(()=>{ pax.toast=null; renderPhone(); }, 4500);
 }
-function go(view, extra={}){ Object.assign(pax, {view}, extra); renderPhone(); }
+function go(view, extra={}){ Object.assign(pax, {view}, extra); if (view==="parking") api.getCarParks(pax.parkTerm); renderPhone(); }
 
 function renderPax(){
   const reqs = store.get("sp_req", []);
@@ -1219,7 +1264,7 @@ function renderPhone(){
   const p = $("#phone");
   if (pax.view==="notifs"){ const n0 = store.get("sp_notifs", []); if (n0.some(x=>!x.read)) store.set("sp_notifs", n0.map(x=>({...x, read:true}))); }
   const unread = store.get("sp_notifs", []).filter(n=>!n.read).length;
-  const titles = {home:"Airport services", lostForm:"Report a lost item", lostList:"My lost item reports", lostDetail:"Lost item", bags:"Track my bag", pay:"Pay for a service", done:"Receipt", notifs:"Notifications"};
+  const titles = {home:"Airport services", lostForm:"Report a lost item", lostList:"My lost item reports", lostDetail:"Lost item", bags:"Track my bag", pay:"Pay for a service", done:"Receipt", notifs:"Notifications", parking:"Find parking"};
   const head = `<div class="phead" style="display:flex;align-items:center;gap:10px">
     ${pax.view!=="home" ? `<button class="iconbtn" id="pBackNav" type="button" aria-label="Back">‹</button>` : ""}
     <div style="flex:1"><div style="font-weight:700">${titles[pax.view]||"Airport services"}</div><small>Concept passenger app</small></div>
@@ -1242,6 +1287,7 @@ function phoneBody(){
         <button class="tile" data-go="lostList" type="button"><span class="ic">📋</span>My lost item reports${reps.length?`<span class="cnt">${reps.length}</span>`:""}</button>
         <button class="tile" data-go="bags" type="button"><span class="ic">🧳</span>Track my bag</button>
         <button class="tile" data-go="pay" type="button"><span class="ic">💳</span>Pay for a service${reqs.length?`<span class="cnt">${reqs.length}</span>`:""}</button>
+        <button class="tile wide" data-go="parking" type="button"><span class="ic">🅿️</span>Find parking<span class="small muted" style="display:block;font-weight:400">Live spaces at each car park</span></button>
       </div>
       ${latest ? `<button class="pcard rowbtn" data-report="${latest.id}" type="button"><span class="small muted">Latest report · ${latest.id}</span><b>${esc(LP_CAT[latest.category].label)}</b>${lpChip(latest.status)}</button>` : ""}
       <button class="pcard rowbtn" data-go="bags" type="button"><span class="small muted">Bag ${BAG.tag} · ${BAG.flight}</span><b>${bag.delayed ? "Delayed: rebooked on XY 514" : BAG_EVENTS[bag.step-1].label}</b></button>`;
@@ -1287,6 +1333,28 @@ function phoneBody(){
     return `<div class="pcard"><div class="small muted">Bag tag</div><div class="mono" style="font-weight:700">${BAG.tag}</div><div class="small muted">${BAG.flight} · ${BAG.from} → Heathrow ${BAG.terminal}</div></div>
       ${status}<ol class="tl2 bagtl">${bag.delayed ? evs.slice(0,1).join("")+`<li class="warn"><b>Not loaded at transfer</b><span class="small muted">Airline</span></li><li class="cur"><b>Rebooked on XY 514</b><span class="small muted">Airline</span></li>` : evs.join("")}</ol>`;
   }
+  if (pax.view==="parking"){
+    const T = pax.parkTerm;
+    const list = CARPARKS.filter(c=>c.term.includes(T)).map(c=>({c, o:parkOcc(c)}));
+    list.sort((a,b)=> (a.c.kind==="Terminal"?0:1)-(b.c.kind==="Terminal"?0:1));
+    const best = list.find(x=>x.o.status!=="full");
+    const nearest = list[0];
+    let rec = "";
+    if (nearest.o.status==="full" && best) rec = `<div class="banner" style="cursor:default;border-color:#f3c3c3;background:#fdeeee"><b>${esc(nearest.c.name)} is full</b>Try ${esc(best.c.name)}: ${best.o.free.toLocaleString("en-GB")} spaces free. ${esc(best.c.access)}.</div>`;
+    else if (best) rec = `<div class="banner" style="cursor:default;border-color:#bfe6c6;background:#f3fbf4"><b>Closest with space: ${esc(best.c.name)}</b>${best.o.free.toLocaleString("en-GB")} spaces free · ${esc(best.c.access)}</div>`;
+    return `<div class="small muted">Which terminal are you flying from?</div>
+      <div class="segp" role="group" aria-label="Terminal">${LOCATIONS.map(l=>`<button type="button" data-term="${l}" aria-pressed="${l===T}">${l}</button>`).join("")}</div>
+      ${rec}
+      ${list.map(({c,o})=>`<div class="pcard park">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(c.name)}</b>${parkChip(o.status)}</div>
+        <div class="small muted">${esc(c.access)}</div>
+        <div class="meter" aria-hidden="true"><span class="m-${o.status}" style="width:${Math.round((1-o.pct)*100)}%"></span></div>
+        <div class="pline"><span><b>${o.free.toLocaleString("en-GB")}</b> of ${c.cap.toLocaleString("en-GB")} spaces free</span><span class="muted">${Math.round((1-o.pct)*100)}% full</span></div>
+        <div class="small muted">⚡ ${o.evFree} EV charging · ♿ ${o.accFree} accessible spaces free</div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost pk" data-pk="dir" data-name="${esc(c.name)}" type="button">Directions</button><button class="btn ghost pk" data-pk="book" data-name="${esc(c.name)}" type="button">Pre-book</button></div>
+      </div>`).join("")}
+      <p class="small muted" style="margin:0">Live counts from car park sensors and barrier systems. Updated ${nowT()}. Illustrative data.</p>`;
+  }
   if (pax.view==="notifs"){
     const n = store.get("sp_notifs", []);
     if (n.some(x=>!x.read)) store.set("sp_notifs", n.map(x=>({...x, read:true})));
@@ -1316,6 +1384,10 @@ function phoneBody(){
   }
   return "";
 }
+function parkChip(st){
+  const m = {available:["st-good","✓ Spaces available"], filling:["st-warn","! Filling up"], full:["st-crit","✕ Full"]}[st];
+  return `<span class="chip ${m[0]}"><span class="dot" aria-hidden="true"></span>${m[1]}</span>`;
+}
 function lpChip(st){
   const m = {searching:["st-warn","Searching"], match:["st-good","Possible match found"], ready:["st-good","Ready to collect"]}[st] || ["","—"];
   return `<span class="chip ${m[0]}" style="margin-top:6px"><span class="dot" aria-hidden="true"></span>${m[1]}</span>`;
@@ -1324,6 +1396,11 @@ function bindPhone(){
   const p = $("#phone");
   p.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
   p.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () => go("lostDetail", {reportId:b.dataset.report})));
+  p.querySelectorAll("[data-term]").forEach(b => b.addEventListener("click", async () => { pax.parkTerm = b.dataset.term; await api.getCarParks(pax.parkTerm); renderPhone(); }));
+  p.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => {
+    pax.toast = b.dataset.pk==="dir" ? {title:"Directions", body:"Opens directions to "+b.dataset.name+" in the passenger's maps app."} : {title:"Pre-book parking", body:"Hands over to the existing parking booking site for "+b.dataset.name+"."};
+    renderPhone(); clearTimeout(pax.tt); pax.tt = setTimeout(()=>{ pax.toast=null; renderPhone(); }, 3500);
+  }));
   const sub = $("#lpSubmit");
   sub && sub.addEventListener("click", async () => {
     sub.disabled = true; sub.textContent = "Submitting…";
@@ -1389,6 +1466,11 @@ $("#dBagDelay").addEventListener("click", async () => {
   const b = store.get("sp_bag", {step:1, delayed:false, reported:false}); b.delayed = true; store.set("sp_bag", b); pax.view = "bags";
   await api.getBagEvents(BAG.tag);
   await notify("Your bag missed its connection", `Bag ${BAG.tag} is rebooked on XY 514, arriving tomorrow 07:40. Tap to arrange delivery.`);
+});
+$("#dPark").addEventListener("click", async () => {
+  const b = !store.get("sp_parkbusy", false); store.set("sp_parkbusy", b);
+  $("#dPark").textContent = b ? "Back to a normal day" : "Simulate a busy morning";
+  pax.view = "parking"; await api.getCarParks(pax.parkTerm); renderPax();
 });
 $("#dBagReset").addEventListener("click", () => { store.set("sp_bag", {step:1, delayed:false, reported:false}); pax.view="bags"; renderPax(); });
 
@@ -1564,6 +1646,8 @@ const EPS = [
    run: () => api.logFoundItem({id:"LPR-1234", category:"electronics", area:"Security search area", location:"T5", description:"Silver laptop"})},
   {v:"GET", p:"/v1/bags/XY482913/events", d:"Baggage events for a bag tag (from airline and ground handler messages)",
    req:null, run: () => api.getBagEvents(BAG.tag)},
+  {v:"GET", p:"/v1/car-parks/availability?terminal=T5", d:"Live spaces at each car park serving a terminal",
+   req:null, run: () => api.getCarParks("T5")},
   {v:"POST", p:"/v1/notifications", d:"Send a push, email or SMS update to a passenger",
    req:{channel:"push", title:"Your bag is on belt 7", body:"Collect your bag from belt 7 in Terminal 3."},
    run: () => api.sendNotification({channel:"push", title:"Your bag is on belt 7", body:"Collect your bag from belt 7 in Terminal 3."})}
