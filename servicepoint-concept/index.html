@@ -175,6 +175,16 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .meter span{display:block;height:100%;border-radius:99px}
 .m-available{background:var(--good)} .m-filling{background:var(--warn)} .m-full{background:var(--crit)}
 .park .btn{padding:7px 10px;font-size:13px;flex:1}
+.paxbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.paxbar .linkbtn{font-size:14px}
+.pax2{display:grid;grid-template-columns:minmax(0,400px) minmax(0,320px);gap:26px;justify-content:center;align-items:start}
+.democ h3{font-size:15px;margin:0}
+.democ>p{margin:2px 0 10px}
+.dgrp{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.dgrp .dl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.dgrp .btn{padding:8px 12px;font-size:13.5px;text-align:left}
+.dgrp .linkbtn{align-self:flex-start}
+@media (max-width:980px){.pax2{grid-template-columns:minmax(0,1fr)}}
 /* info panels */
 .info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
 .info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -504,63 +514,20 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= PASSENGER ================= -->
 <section class="panel" id="p-pax" role="tabpanel" aria-labelledby="t-pax" hidden>
- <details class="info" open>
-  <summary><span class="ii" aria-hidden="true">i</span><span><b>About the Passenger app</b><span class="muted small"> · purpose, capabilities and what to try</span></span><span class="tog small">Hide</span></summary>
-  <div class="ibody">
-   <div><h4>Purpose</h4><p>One front door for passengers who need help: <b>report a lost item, follow a checked bag to the reclaim belt, and pay for a service</b>, with notifications so passengers don't have to chase.</p></div>
-   <div><h4>Capabilities</h4><ul>
-    <li><b>Lost item reports</b> with progress tracking, automatic matching and a collection code</li>
-    <li><b>Bag tracking</b> from check-in to the reclaim belt, joining airline, ground handler and airport data</li>
-    <li><b>Missed-connection alerts</b> with hand-over to the airline's delayed-bag process</li>
-    <li><b>Live parking</b>: spaces free at each car park, with the closest alternative when one is full</li>
-    <li><b>QR payments</b> with an instant e-receipt, no app download needed</li>
-    <li><b>Notifications</b> for every important update</li></ul></div>
-   <div><h4>Try it</h4><ol>
-    <li><b>Report a lost item</b> on the phone, then click <b>Log a matching found item</b>, confirm and pay.</li>
-    <li>Click <b>Next baggage event</b> until the bag is on <b>Belt 7</b>.</li>
-    <li><b>Reset bag</b>, click Next once, then <b>Bag missed its connection</b>.</li>
-    <li>Open <b>Find parking</b>, switch terminals, then click <b>Simulate a busy morning</b>.</li>
-    <li>Tap the <b>bell</b> to see all notifications.</li></ol></div>
-  </div>
- </details>
- <div class="pax">
+ <div class="paxbar">
+  <span class="kicker">Passenger app</span>
+  <button class="linkbtn" type="button" data-help="h-pax">What does the passenger app do? Read the guide →</button>
+ </div>
+ <div class="pax2">
   <div class="phone"><div class="screen" id="phone"></div></div>
-  <div>
-   <span class="kicker">Passenger app</span>
-   <h2 style="font-size:24px;margin:6px 0 10px">One place for help at the airport</h2>
-   <p class="muted">Passengers can report a lost item and get notified when it's found, follow their checked bag through to the reclaim belt, and pay for on-site services, all in one app. Behind each update is a different organisation's system. The app is the single front door that joins them up.</p>
-
-   <div class="card" style="margin-top:16px">
-    <h3 style="font-size:15px;margin-bottom:4px">Behind the scenes: demo controls</h3>
-    <p class="small muted" style="margin:0 0 12px">Use these to trigger the updates that other systems would send in real life.</p>
-    <div class="demo">
-     <div><b class="small">Lost property</b><span class="small muted">A member of staff logs a found item that matches the passenger's report.</span>
-      <button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
-     <div><b class="small">Checked bag</b><span class="small muted">The airline and ground handler send baggage events.</span>
-      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="dBagNext" type="button">Next baggage event</button><button class="btn ghost" id="dBagDelay" type="button">Bag missed its connection</button><button class="linkbtn" id="dBagReset" type="button">Reset bag</button></span></div>
-     <div><b class="small">Parking</b><span class="small muted">Car park sensors send live space counts.</span>
-      <button class="btn ghost" id="dPark" type="button">Simulate a busy morning</button></div>
-     <div><b class="small">Pay for a service</b><span class="small muted">A member of staff sends a payment request (QR) from the Staff app.</span>
-      <div id="reqList" class="small"></div>
-      <button class="btn ghost" id="demoReq" type="button">Create an example request</button></div>
-    </div>
-   </div>
-
-   <div class="card" style="margin-top:16px">
-    <h3 style="font-size:15px;margin-bottom:8px">Who provides each update</h3>
-    <table>
-     <thead><tr><th>Update in the app</th><th>Comes from</th></tr></thead>
-     <tbody>
-      <tr><td>Lost item report, matching, collection</td><td>Airport lost property service</td></tr>
-      <tr><td>Bag checked in, loaded, unloaded</td><td>Airline and ground handler baggage messages</td></tr>
-      <tr><td>Reclaim belt number</td><td>Airport operations (belt allocation)</td></tr>
-      <tr><td>Delayed or missing bag claim</td><td>Airline (the app hands over to its process)</td></tr>
-      <tr><td>Live car park spaces</td><td>Car park guidance sensors and barrier systems</td></tr>
-      <tr><td>Payments and receipts</td><td>Certified payment provider</td></tr>
-     </tbody>
-    </table>
-   </div>
-  </div>
+  <aside class="card democ" aria-label="Demo controls">
+   <h3>Demo controls</h3>
+   <p class="small muted">Trigger the updates other systems would send.</p>
+   <div class="dgrp"><span class="dl">Lost property</span><button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
+   <div class="dgrp"><span class="dl">Checked bag</span><button class="btn ghost" id="dBagNext" type="button">Next baggage event</button><button class="btn ghost" id="dBagDelay" type="button">Bag missed its connection</button><button class="linkbtn" id="dBagReset" type="button">Reset bag</button></div>
+   <div class="dgrp"><span class="dl">Parking</span><button class="btn ghost" id="dPark" type="button">Simulate a busy morning</button></div>
+   <div class="dgrp"><span class="dl">Pay for a service</span><div id="reqList" class="small"></div><button class="btn ghost" id="demoReq" type="button">Create an example request</button></div>
+  </aside>
  </div>
 </section>
 
@@ -727,6 +694,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <p>Choose your terminal to see every car park that serves it, with <b>live spaces free</b>, how full it is, EV charging and accessible spaces, and how to get to the terminal. Status shows as <b>Spaces available</b>, <b>Filling up</b> or <b>Full</b>. If the closest car park is full, the app suggests the nearest one with space. <b>Pre-book</b> hands over to the existing parking booking site.</p>
    <h3>Pay for a service</h3>
    <p>Scan the QR code shown by staff, check the service and price, and pay. You get an instant e-receipt.</p>
+   <h3>Demo controls</h3>
+   <p>In this prototype, the buttons beside the phone stand in for other systems: a staff member logging a found item, the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
    <h3>Notifications</h3>
    <p>Tap the <b>bell</b> to see all updates. A red number shows unread notifications.</p>
    <h3>Who provides each update</h3>
@@ -1668,6 +1637,10 @@ document.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", 
   b.disabled = false;
 }));
 
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-help]"); if (!b) return;
+  show("t-help"); const t = document.getElementById(b.dataset.help); t && t.scrollIntoView({behavior:"smooth", block:"start"});
+});
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
