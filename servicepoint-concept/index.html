@@ -219,6 +219,17 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .pax2[data-demo="closed"][data-mode="web"]{grid-template-columns:minmax(0,1fr)}
 .pax2[data-demo="closed"][data-mode="phone"]{grid-template-columns:minmax(0,420px)}
 .pax2[data-mode="web"]{justify-content:stretch}
+.snav{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:#fff}
+.snav button{border:0;background:none;padding:9px 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;cursor:pointer}
+.snav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.lpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.staff[data-mode="hand"] .lpgrid{grid-template-columns:minmax(0,1fr)}
+.lph{font-size:14px;margin:0 0 8px}
+.fields.lpf{grid-template-columns:1fr 1fr!important;margin-top:0}
+.mcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #bfe6c6;background:#f6fcf7;border-radius:12px;padding:12px;margin-top:8px}
+.mcard>div{flex:1;min-width:180px}
+.mcard .btn{padding:8px 12px}
+@media (max-width:980px){.lpgrid{grid-template-columns:minmax(0,1fr)}}
 /* info panels */
 .info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
 .info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -513,6 +524,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
      <span class="small muted">Staff ID <span class="mono">STF-1042</span></span>
      <div class="net"><span id="netLbl">Online</span><button class="switch" id="netSw" role="switch" aria-checked="true" aria-label="Network connection"></button></div>
     </div>
+    <div class="snav" role="tablist" aria-label="Staff app sections"><button type="button" role="tab" data-smode="pay" aria-selected="true">Services and payments</button><button type="button" role="tab" data-smode="lp" aria-selected="false">Lost property</button></div>
     <div class="sbody" id="staffBody"></div>
    </div>
   </div>
@@ -543,7 +555,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
   <aside class="card democ" id="demoPanel" aria-label="Demo controls">
    <h3>Demo controls</h3>
    <p class="small muted">Trigger the updates other systems would send.</p>
-   <div class="dgrp"><span class="dl">Lost property</span><button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
+   <div class="dgrp"><span class="dl">Lost property</span><span class="small muted">Staff log found items in Staff app → Lost property. Shortcut:</span><button class="btn ghost" id="dFound" type="button">Log a matching found item</button></div>
    <div class="dgrp"><span class="dl">Checked bag</span><button class="btn ghost" id="dBagNext" type="button">Next baggage event</button><button class="btn ghost" id="dBagDelay" type="button">Bag missed its connection</button><button class="linkbtn" id="dBagReset" type="button">Reset bag</button></div>
    <div class="dgrp"><span class="dl">Parking</span><button class="btn ghost" id="dPark" type="button">Simulate a busy morning</button></div>
    <div class="dgrp"><span class="dl">Pay for a service</span><div id="reqList" class="small"></div><button class="btn ghost" id="demoReq" type="button">Create an example request</button></div>
@@ -696,6 +708,14 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <p>You'll see a clear message. Ask the passenger to try another card or payment method, then select <b>Try again</b>.</p>
    <h3>Handheld and web views</h3>
    <p>The same staff app works on a <b>handheld device</b> for staff on the move and in a <b>web browser</b> at a service desk. Use the <b>Handheld / Web (desk)</b> switch at the top of the Staff app tab to see both.</p>
+   <h3>Lost property desk</h3>
+   <p>Open the <b>Lost property</b> section at the top of the staff app.</p>
+   <ol>
+    <li>When an item is handed in, choose the <b>item type</b>, <b>where it was found</b> and add a <b>description</b>, then select <b>Log item and check for matches</b>.</li>
+    <li>The system compares the item with open passenger reports (type, terminal, area and description) and shows <b>suggested matches</b> with a match score.</li>
+    <li>Check the details and select <b>Confirm and notify passenger</b>. The passenger gets a notification and can confirm, pay the collection fee and get a collection code.</li>
+   </ol>
+   <p>The right-hand side lists <b>open passenger reports</b> and <b>items in store</b>. Unmatched items stay in store and are matched automatically if someone reports them later.</p>
    <h3>Panels beside the device</h3>
    <ul><li><b>Logged at this device today:</b> your recent transactions and their status.</li><li><b>API activity:</b> the system calls behind each action, for technical teams.</li></ul>
 
@@ -719,7 +739,7 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <h3>Phone and web</h3>
    <p>Passengers can use the same features on their phone or on a computer. Use the <b>Phone / Web</b> switch at the top right of the Passenger app tab. The <b>i</b> button opens this guide.</p>
    <h3>Demo controls</h3>
-   <p>Select <b>Demo controls</b> at the top of the Passenger app tab to show them. In this prototype, these buttons stand in for other systems: a staff member logging a found item, the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
+   <p>Select <b>Demo controls</b> at the top of the Passenger app tab to show them. In this prototype, these buttons stand in for other systems: a staff member logging a found item (you can also do this for real in the Staff app's Lost property section), the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
    <h3>Notifications</h3>
    <p>Tap the <b>bell</b> to see all updates. A red number shows unread notifications.</p>
    <h3>Who provides each update</h3>
@@ -753,7 +773,9 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
     <li><b>Overview:</b> the problem statement and why act now.</li>
     <li><b>Staff app:</b> log a lost property return and take payment; point out the API activity.</li>
     <li><b>Staff app:</b> send a left luggage payment to the passenger's phone (QR).</li>
-    <li><b>Passenger app:</b> pay the request; then report a lost item, log a match, confirm and pay.</li>
+    <li><b>Passenger app:</b> pay the request; then report a lost item.</li>
+    <li><b>Staff app → Lost property:</b> log the found item and confirm the suggested match.</li>
+    <li><b>Passenger app:</b> the passenger is notified, confirms it's theirs, pays and gets a collection code.</li>
     <li><b>Passenger app:</b> track a bag to Belt 7; show a missed connection.</li>
     <li><b>Revenue dashboard:</b> choose Today, show the new transactions, the heatmap and the finance export.</li>
     <li><b>Architecture:</b> how it would be built, and "reuse before buy, buy before build".</li>
@@ -888,7 +910,7 @@ const dkey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const store = {
   get(k, f){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch(e){ return f; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
-  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq","sp_lp","sp_bag","sp_notifs","sp_parkbusy"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
+  clear(){ try { ["sp_live","sp_req","sp_queue","sp_exported","sp_seq","sp_lp","sp_bag","sp_notifs","sp_parkbusy","sp_found"].forEach(k => localStorage.removeItem(k)); } catch(e){} }
 };
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function pick(r, items, weights){ let x=r()*weights.reduce((a,b)=>a+b,0); for(let i=0;i<items.length;i++){ x-=weights[i]; if(x<=0) return items[i]; } return items[items.length-1]; }
@@ -1013,10 +1035,10 @@ tabs.forEach((t,i) => {
     if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n = tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length]; n.focus(); show(n.id); }
   });
 });
-$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; pax.view="home"; pax.toast=null; $("#dPark").textContent="Simulate a busy morning"; renderStaff(); renderRecent(); renderDash(); renderPax(); });
+$("#resetDemo").addEventListener("click", () => { store.clear(); SEED = seed(); apiLog.length=0; renderLog(); state.step="pick"; state.sel=null; pax.view="home"; pax.toast=null; lpDesk.lastItem=null; lpDesk.matches=[]; $("#dPark").textContent="Simulate a busy morning"; renderStaff(); renderRecent(); renderDash(); renderPax(); });
 
 /* ---------- staff app ---------- */
-const state = { location:"T5", online:true, step:"pick", sel:null, last:null, busy:false };
+const state = { location:"T5", online:true, step:"pick", sel:null, last:null, busy:false, mode:"pay" };
 const sTerm = $("#sTerminal");
 sTerm.innerHTML = LOCATIONS.map(l=>`<option value="${l}">${LOC_NAME[l]}</option>`).join("");
 sTerm.value = state.location;
@@ -1041,6 +1063,11 @@ async function syncQueue(){
 }
 
 function renderStaff(){
+  document.querySelectorAll("[data-smode]").forEach(x=>x.setAttribute("aria-selected", x.dataset.smode===state.mode));
+  if (state.mode==="lp") return renderLP();
+  return renderPayStaff();
+}
+function renderPayStaff(){
   const b = $("#staffBody");
   if (state.step==="pick" || state.step==="details"){
     const s = state.sel ? SVC[state.sel] : null;
@@ -1467,6 +1494,91 @@ $("#dPark").addEventListener("click", async () => {
 });
 $("#dBagReset").addEventListener("click", () => { store.set("sp_bag", {step:1, delayed:false, reported:false}); pax.view="bags"; renderPax(); });
 
+/* ---------- staff: lost property desk ---------- */
+function lpScore(r, f){
+  if (r.status!=="searching") return 0;
+  let sc = 0;
+  if (r.category===f.category) sc += .5;
+  if (r.location===f.location) sc += .25;
+  if (r.area===f.area || r.area==="Not sure") sc += .1;
+  const words = w => new Set(String(w).toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2));
+  const a = words(r.description), b = words(f.description); let hit = 0; a.forEach(x=>{ if (b.has(x)) hit++; });
+  if (hit) sc += Math.min(.15, hit*.05);
+  return Math.min(.99, sc);
+}
+api.createFoundItem = async function(f){
+  const t0=performance.now(); await wait(220);
+  const item = { id:"FND-"+rand4(), ...f, status:"in_store", loggedBy:"STF-1042", loggedAt:new Date().toISOString() };
+  const matches = store.get("sp_lp", []).map(r=>({reportId:r.id, score:lpScore(r,item)})).filter(m=>m.score>=.5).sort((x,y)=>y.score-x.score);
+  log("POST","/v1/lost-property/found-items",201,Math.round(performance.now()-t0));
+  return {status:201, body:{item, suggestedMatches:matches}};
+};
+api.confirmMatch = async function(itemId, reportId){
+  const t0=performance.now(); await wait(200);
+  log("POST","/v1/lost-property/matches ("+itemId+" → "+reportId+")",201,Math.round(performance.now()-t0));
+  return {status:201, body:{itemId, reportId, status:"MATCH_CONFIRMED", passengerNotified:true}};
+};
+const lpDesk = { lastItem:null, matches:[] };
+function renderLP(){
+  const b = $("#staffBody");
+  const reps = store.get("sp_lp", []);
+  const found = store.get("sp_found", []);
+  const open = reps.filter(r=>r.status==="searching");
+  const last = lpDesk.lastItem;
+  b.innerHTML = `
+    <div class="lpgrid">
+     <div>
+      <h4 class="lph">Log a found item</h4>
+      <div class="fields lpf">
+       <label>Item type <select id="fiCat">${LP_CATS.map(c=>`<option value="${c.v}">${c.label}</option>`).join("")}</select></label>
+       <label>Where it was found <select id="fiArea">${AREAS.filter(a=>a!=="Not sure").map(a=>`<option>${a}</option>`).join("")}</select></label>
+       <label style="grid-column:1/-1">Description <input id="fiDesc" placeholder="e.g. Silver laptop in a black sleeve"></label>
+      </div>
+      <p class="small muted" style="margin:8px 0 10px">Terminal: ${LOC_NAME[state.location]} · Logged by STF-1042 · Stored at the ${LOC_NAME[state.location]} lost property office</p>
+      <button class="btn primary" id="fiGo" type="button">Log item and check for matches</button>
+      <div id="fiRes">${last ? matchesHtml(last) : ""}</div>
+     </div>
+     <div>
+      <h4 class="lph">Open passenger reports <span class="muted small">(${open.length})</span></h4>
+      ${open.length ? `<table><thead><tr><th>Report</th><th>Item</th><th>Where</th></tr></thead><tbody>${open.slice().reverse().map(r=>`<tr><td class="mono">${r.id}</td><td>${esc(LP_CAT[r.category].label)}<br><span class="muted">${esc(r.description||"")}</span></td><td>${esc(r.area)}<br><span class="muted">${r.location}</span></td></tr>`).join("")}</tbody></table>`
+        : `<p class="small muted">No open reports. Passengers report lost items in the Passenger app.</p>`}
+      <h4 class="lph" style="margin-top:16px">Items in store today <span class="muted small">(${found.length})</span></h4>
+      ${found.length ? `<table><tbody>${found.slice().reverse().slice(0,6).map(f=>`<tr><td class="mono">${f.id}</td><td>${esc(LP_CAT[f.category].label)}<br><span class="muted">${esc(f.area)}, ${f.location}</span></td><td>${f.status==="matched"?statusChip("matched"):`<span class="chip"><span class="dot" style="background:#9aa4b8"></span>In store</span>`}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">Nothing logged yet.</p>`}
+     </div>
+    </div>`;
+  $("#fiGo").addEventListener("click", async () => {
+    const go = $("#fiGo"); go.disabled = true; go.textContent = "Logging…";
+    const r = await api.createFoundItem({category:$("#fiCat").value, area:$("#fiArea").value, description:$("#fiDesc").value.trim(), location:state.location});
+    const f = store.get("sp_found", []); f.push(r.body.item); store.set("sp_found", f);
+    lpDesk.lastItem = r.body.item; lpDesk.matches = r.body.suggestedMatches;
+    renderLP();
+  });
+  b.querySelectorAll("[data-confirm]").forEach(btn => btn.addEventListener("click", () => confirmLp(btn.dataset.confirm)));
+}
+function matchesHtml(item){
+  const reps = store.get("sp_lp", []);
+  const ms = lpDesk.matches.map(m=>({...m, r:reps.find(x=>x.id===m.reportId)})).filter(m=>m.r);
+  const head = `<div class="result ok" style="margin-top:14px"><b>✓ Logged ${item.id}</b> · ${esc(LP_CAT[item.category].label)}${item.description?" · "+esc(item.description):""}</div>`;
+  if (item.status==="matched") return head + `<div class="result ok" style="margin-top:8px"><b>Match confirmed.</b> The passenger has been notified and can pay and collect in the Passenger app.</div>`;
+  if (!ms.length) return head + `<p class="small muted" style="margin:8px 0 0">No matching passenger reports yet. The item stays in store and will be matched automatically if someone reports it.</p>`;
+  return head + `<h4 class="lph" style="margin-top:12px">Suggested matches</h4>` + ms.map(m=>`<div class="mcard">
+     <div><span class="mono">${m.r.id}</span> · <b>${esc(LP_CAT[m.r.category].label)}</b><div class="small muted">${esc(m.r.description||"No description")} · ${esc(m.r.area)}, ${m.r.location}</div></div>
+     <span class="chip st-good"><span class="dot"></span>${Math.round(m.score*100)}% match</span>
+     <button class="btn primary" data-confirm="${m.r.id}" type="button">Confirm and notify passenger</button></div>`).join("");
+}
+async function confirmLp(reportId){
+  const item = lpDesk.lastItem; if (!item) return;
+  await api.confirmMatch(item.id, reportId);
+  const reps = store.get("sp_lp", []); const r = reps.find(x=>x.id===reportId);
+  r.status = "match"; r.found = { id:item.id, category:item.category, foundAt:item.area+", "+LOC_NAME[item.location], description: LP_CAT[item.category].label + (item.description?" · "+item.description:""), office: LOC_NAME[item.location]+" lost property office" };
+  r.history.push({t:nowT(), label:"Possible match found"}); store.set("sp_lp", reps);
+  const f = store.get("sp_found", []); const fi = f.find(x=>x.id===item.id); if (fi) fi.status="matched"; store.set("sp_found", f);
+  item.status = "matched";
+  pax.view = "lostDetail"; pax.reportId = r.id;
+  await notify("Good news: we may have found your item", `A ${LP_CAT[r.category].label.toLowerCase()} matching report ${r.id} was handed in. Tap to check it's yours.`);
+  renderLP();
+}
+
 /* ---------- dashboard ---------- */
 const dash = { days:30, loc:"ALL", tables:{} };
 const fT = $("#fTerminal");
@@ -1677,6 +1789,7 @@ $("#demoTog").addEventListener("click", () => {
   const w = $("#paxWrap"), open = w.dataset.demo!=="open";
   w.dataset.demo = open ? "open" : "closed"; $("#demoTog").setAttribute("aria-expanded", open);
 });
+document.querySelectorAll("[data-smode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.smode; if (state.mode==="lp") renderPax(); renderStaff(); }));
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
