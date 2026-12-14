@@ -185,6 +185,31 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .dgrp .btn{padding:8px 12px;font-size:13.5px;text-align:left}
 .dgrp .linkbtn{align-self:flex-start}
 @media (max-width:980px){.pax2{grid-template-columns:minmax(0,1fr)}}
+.viewsw{margin-left:auto}
+.wbar{display:none}
+/* staff web mode */
+.staff[data-mode="web"]{grid-template-columns:minmax(0,1fr)}
+.staff[data-mode="web"] .device,.pax2[data-mode="web"] .phone{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.staff[data-mode="web"] .wbar,.pax2[data-mode="web"] .wbar{display:flex;align-items:center;gap:6px;padding:9px 14px;background:#eef1f6;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#c9d1de;display:inline-block}
+.wbar span{margin-left:12px;flex:1;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12px;color:var(--soft)}
+.staff[data-mode="web"] .screen,.pax2[data-mode="web"] .screen{border-radius:0}
+.staff[data-mode="web"] .sbody{padding:22px 26px}
+.staff[data-mode="web"] .svc{grid-template-columns:repeat(6,minmax(0,1fr))}
+.staff[data-mode="web"] .svc button{min-height:110px;padding:14px}
+.staff[data-mode="web"] .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.staff[data-mode="web"] .side{grid-template-columns:repeat(2,minmax(0,1fr))}
+.staff[data-mode="hand"]{grid-template-columns:minmax(0,520px) minmax(0,1fr);justify-content:center}
+.staff[data-mode="hand"] .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.staff[data-mode="hand"] .fields{grid-template-columns:minmax(0,1fr)}
+/* passenger web mode */
+.pax2[data-mode="web"]{grid-template-columns:minmax(0,1fr) minmax(0,300px);justify-content:stretch}
+.pax2[data-mode="web"] .screen{min-height:560px}
+.pax2[data-mode="web"] .pbody{padding:24px 28px}
+.pax2[data-mode="web"] .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pax2[data-mode="web"] .tile.wide{grid-column:auto;min-height:92px}
+.pax2[data-mode="web"] .phead{padding:18px 28px}
+@media (max-width:980px){.staff[data-mode] , .pax2[data-mode]{grid-template-columns:minmax(0,1fr)}.staff[data-mode="web"] .svc{grid-template-columns:repeat(2,minmax(0,1fr))}.pax2[data-mode="web"] .tiles{grid-template-columns:1fr 1fr}.staff[data-mode="web"] .side{grid-template-columns:minmax(0,1fr)}}
 /* info panels */
 .info{background:#fff;border:1px solid #b6d5f8;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
 .info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -462,29 +487,14 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
 
 <!-- ================= STAFF ================= -->
 <section class="panel" id="p-staff" role="tabpanel" aria-labelledby="t-staff" hidden>
- <details class="info" open>
-  <summary><span class="ii" aria-hidden="true">i</span><span><b>About the Staff app</b><span class="muted small"> · purpose, capabilities and what to try</span></span><span class="tog small">Hide</span></summary>
-  <div class="ibody">
-   <div><h4>Purpose</h4><p>A simple handheld tool for airport staff to <b>record, charge for and receipt small on-site services</b> in a few taps, replacing paper logs and cash tins. Every service becomes a digital record that Finance and managers can see.</p>
-    <h4>What we're trying to achieve</h4><ul><li>Every service recorded, with no revenue lost</li><li>Card and digital payment, not cash</li><li>A receipt for every passenger</li><li>No manual re-keying for Finance</li></ul></div>
-   <div><h4>Capabilities</h4><ul>
-    <li><b>Location-aware pricing:</b> choose the terminal and the correct price appears</li>
-    <li><b>Service catalogue:</b> lost property, car park lost ticket, left luggage, porter, walk-up Fast Track</li>
-    <li><b>Four ways to pay:</b> card, contactless, cash (recorded) or the passenger's own phone by QR</li>
-    <li><b>E-receipts:</b> emailed instantly, or printed</li>
-    <li><b>Offline mode:</b> keeps working if Wi-Fi drops and syncs later without double charging</li>
-    <li><b>Declined payments:</b> clear message and retry</li>
-    <li><b>Audit trail:</b> every record tagged with staff ID, location and time</li></ul></div>
-   <div><h4>Try it</h4><ol>
-    <li>Choose <b>Lost property return: electronics</b>, add an email, then <b>Take payment</b>. Watch the <b>API activity</b> panel.</li>
-    <li>Choose <b>Left luggage</b> and pay by <b>Passenger's phone (QR)</b>, then open <b>Passenger view</b>.</li>
-    <li>Switch <b>Offline</b>, log a service, then switch back <b>Online</b> to see it sync.</li>
-    <li>Tick <b>Simulate a declined card</b> to see how errors are handled.</li>
-    <li>Open the <b>Revenue dashboard</b> and choose <b>Today</b> to see your transactions.</li></ol></div>
-  </div>
- </details>
- <div class="staff">
+ <div class="paxbar">
+  <span class="kicker">Staff app</span>
+  <button class="linkbtn" type="button" data-help="h-staff">What does the staff app do? Read the guide →</button>
+  <div class="seg viewsw" role="group" aria-label="Staff app view"><button type="button" data-sview="hand" aria-pressed="false">Handheld</button><button type="button" data-sview="web" aria-pressed="true">Web (desk)</button></div>
+ </div>
+ <div class="staff" id="staffWrap" data-mode="web">
   <div class="device">
+   <div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>servicepoint.example/desk</span></div>
    <div class="screen">
     <div class="sbar">
      <strong>ServicePoint</strong>
@@ -517,9 +527,10 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
  <div class="paxbar">
   <span class="kicker">Passenger app</span>
   <button class="linkbtn" type="button" data-help="h-pax">What does the passenger app do? Read the guide →</button>
+  <div class="seg viewsw" role="group" aria-label="Passenger app view"><button type="button" data-pview="phone" aria-pressed="true">Phone</button><button type="button" data-pview="web" aria-pressed="false">Web</button></div>
  </div>
- <div class="pax2">
-  <div class="phone"><div class="screen" id="phone"></div></div>
+ <div class="pax2" id="paxWrap" data-mode="phone">
+  <div class="phone"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>servicepoint.example/help</span></div><div class="screen" id="phone"></div></div>
   <aside class="card democ" aria-label="Demo controls">
    <h3>Demo controls</h3>
    <p class="small muted">Trigger the updates other systems would send.</p>
@@ -674,6 +685,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <p>The switch at the top right shows <b>Online</b> or <b>Offline</b>. Offline, the app saves each record on the device and shows <b>Pending sync</b>. When the connection returns, records sync automatically. Each record carries a unique key, so it is never charged twice.</p>
    <h3>If a payment is declined</h3>
    <p>You'll see a clear message. Ask the passenger to try another card or payment method, then select <b>Try again</b>.</p>
+   <h3>Handheld and web views</h3>
+   <p>The same staff app works on a <b>handheld device</b> for staff on the move and in a <b>web browser</b> at a service desk. Use the <b>Handheld / Web (desk)</b> switch at the top of the Staff app tab to see both.</p>
    <h3>Panels beside the device</h3>
    <ul><li><b>Logged at this device today:</b> your recent transactions and their status.</li><li><b>API activity:</b> the system calls behind each action, for technical teams.</li></ul>
 
@@ -694,6 +707,8 @@ pre{background:#0f1d38;color:#d6e2f7;border-radius:10px;padding:12px;overflow:au
    <p>Choose your terminal to see every car park that serves it, with <b>live spaces free</b>, how full it is, EV charging and accessible spaces, and how to get to the terminal. Status shows as <b>Spaces available</b>, <b>Filling up</b> or <b>Full</b>. If the closest car park is full, the app suggests the nearest one with space. <b>Pre-book</b> hands over to the existing parking booking site.</p>
    <h3>Pay for a service</h3>
    <p>Scan the QR code shown by staff, check the service and price, and pay. You get an instant e-receipt.</p>
+   <h3>Phone and web</h3>
+   <p>Passengers can use the same features on their phone or on a computer. Use the <b>Phone / Web</b> switch at the top of the Passenger view tab.</p>
    <h3>Demo controls</h3>
    <p>In this prototype, the buttons beside the phone stand in for other systems: a staff member logging a found item, the airline and ground handler sending bag events, car park sensors reporting a busy morning, and staff sending a payment request.</p>
    <h3>Notifications</h3>
@@ -1641,6 +1656,14 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-help]"); if (!b) return;
   show("t-help"); const t = document.getElementById(b.dataset.help); t && t.scrollIntoView({behavior:"smooth", block:"start"});
 });
+document.querySelectorAll("[data-sview]").forEach(b => b.addEventListener("click", () => {
+  $("#staffWrap").dataset.mode = b.dataset.sview;
+  document.querySelectorAll("[data-sview]").forEach(x => x.setAttribute("aria-pressed", x===b));
+}));
+document.querySelectorAll("[data-pview]").forEach(b => b.addEventListener("click", () => {
+  $("#paxWrap").dataset.mode = b.dataset.pview;
+  document.querySelectorAll("[data-pview]").forEach(x => x.setAttribute("aria-pressed", x===b));
+}));
 /* ---------- init ---------- */
 renderStaff(); renderRecent(); renderLog(); api.getServices(state.location);
 const start = (location.hash||"").slice(1);
